@@ -737,4 +737,30 @@
     window.addEventListener("resize", onScroll, { passive: true });
     update();
   })();
+
+  /* =======================================================
+     НОВАЯ ФИНАЛЬНАЯ СЕКЦИЯ #savedayFinal: scroll-reveal ONCE.
+     Элементы скрыты (.sd-anim opacity:0), появляются ТОЛЬКО когда
+     докрутили до них (IntersectionObserver once / .sd-in), не при загрузке.
+     ======================================================= */
+  (function initSavedayFinal() {
+    var section = document.getElementById("savedayFinal");
+    if (!section) return;
+    var items = Array.prototype.slice.call(section.querySelectorAll(".sd-anim"));
+    if (!items.length) return;
+
+    function showAll() { items.forEach(function (el) { el.classList.add("sd-in"); }); }
+
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) { showAll(); return; }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;      /* только когда попали в область видимости */
+        entry.target.classList.add("sd-in");
+        io.unobserve(entry.target);             /* once */
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
 })();

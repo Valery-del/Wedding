@@ -1431,3 +1431,83 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
   /* альтернатива (аккуратно в 1 колонку, сохраняя порядок фото — текст):
      #storyNew .storynew__grid{grid-template-columns:1fr;gap:14px} */
 }
+
+/* =========================================================
+   НОВАЯ ФИНАЛЬНАЯ СЕКЦИЯ «СОХРАНИТЕ ЭТОТ ДЕНЬ» (#savedayFinal) — только этот блок
+   ========================================================= */
+#savedayFinal{width:100%;margin:0;padding:0}
+
+/* ---- 1. верхний блок: молочный фон + лёгкий градиент ---- */
+#savedayFinal .saveday-final__intro{
+  background:#ffffff;   /* светло-серый -> теплее снизу */
+  padding:clamp(36px,7vw,64px) 20px;box-sizing:border-box;text-align:center;
+}
+/* каллиграфическая надпись-картинка «Я люблю тебя до Луны и обратно...» */
+#savedayFinal .saveday-final__intro {
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f2f1ef 35%,
+    #ebe9e6 75%,
+    #ffffff 100%   /* плавно уходит обратно в белый, чтобы не было резкой границы */
+  );
+  padding: 0 20px 32px; /* увеличенный отступ снизу (76px), чтобы белая карточка красиво «наезжала» на серый фон */
+  font-family: 'Betmo';
+  font-size: clamp(50px, 7vw, 56px);
+}
+
+/* Следующий белый блок-карточка («СОХРАНИТЕ ЭТОТ ДЕНЬ») */
+#savedayFinal .saveday-final__card {
+  background: #ffffff;
+  /*border-radius: 32px 32px 0 0;*/
+ 
+  position: relative;
+  /*z-index: 2;*/
+  box-shadow: 0 -15px 32px rgba(0, 0, 0, 0.03); /* еле заметная воздушная дымка */
+}
+
+/* заголовок тонким декоративным шрифтом с засечками, большими буквами */
+#savedayFinal .saveday-final__title{
+  font-family:'Patriciana';font-weight:300;
+  text-transform:uppercase;letter-spacing:normal;text-align:center;
+  font-size:clamp(30px,5vw,28px);line-height:1.43;margin:0 0 8px;padding-top: 4.3%;color: rgb(0, 0, 0);
+}
+/* #savedayFinal .saveday-final__title::first-letter{
+  font-size:1.35em;font-family:'Patriciana';font-weight:400;  
+}*/
+
+/* картинка колец */
+#savedayFinal .saveday-final__rings{width:110px;height:auto;display:block;margin:20px auto;border:0}
+
+/* три абзаца по центру, шрифт без засечек, тёмно-серый/чёрный, комфортный интервал */
+#savedayFinal .saveday-final__text{
+  font-family:'TildaSans';font-weight:400;color:rgb(0, 0, 0);
+  text-align:center;font-size:clamp(21.07px,1.5vw,15px);line-height:1.55;
+  margin:14px auto 0;max-width:40ch;padding-bottom: 8.2%;
+}
+
+/* ================= scroll-reveal (только при прокрутке, один раз) ================= */
+#savedayFinal .sd-anim{opacity:0;will-change:transform,opacity}
+#savedayFinal .sd-anim.sd-in{opacity:1}
+
+/* картинка надписи + заголовок: zoom-out 0.5s (scale 1.12 -> 1 + opacity) */
+@keyframes sdZoomOut{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+#savedayFinal .sd-anim--zoom.sd-in{animation:sdZoomOut .5s cubic-bezier(.215,.61,.355,1) both}
+
+/* кольца: fade-up 0.6s (translateY(28px) -> 0 + opacity) */
+@keyframes sdFadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+#savedayFinal .sd-anim--fadeup.sd-in{animation:sdFadeUp .6s cubic-bezier(.215,.61,.355,1) both}
+
+/* абзацы: zoom-out 0.5s (scale 1.1 -> 1 + opacity) + лёгкая последовательная задержка */
+@keyframes sdZoomOutText{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:scale(1)}}
+#savedayFinal .sd-anim--zoom-text.sd-in{animation:sdZoomOutText .5s cubic-bezier(.215,.61,.355,1) both}
+/* лёгкая последовательная задержка между абзацами (<p> считаются отдельно от h2/img) */
+#savedayFinal .saveday-final__card p.sd-anim--zoom-text.sd-in:nth-of-type(1){animation-delay:.10s}
+#savedayFinal .saveday-final__card p.sd-anim--zoom-text.sd-in:nth-of-type(2){animation-delay:.20s}
+#savedayFinal .saveday-final__card p.sd-anim--zoom-text.sd-in:nth-of-type(3){animation-delay:.30s}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion:reduce){
+  #savedayFinal .sd-anim{opacity:1}
+  #savedayFinal .sd-anim.sd-in{animation:none}
+}
