@@ -22,7 +22,7 @@
   <!-- ================= ОБЛОЖКА ================= -->
   <header class="hero" id="top" data-trailer-src="" data-trailer-duration="5.2">
     <div class="hero__bg">
-      <img src="../photos/c45eaa_20261116152233.png" alt="Валерия и Юрий" fetchpriority="high">
+      <img src="../photos//photo_main.JPG" alt="Валерия и Юрий" fetchpriority="high">
     </div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
@@ -86,26 +86,42 @@
       <span>Дорогой</span>
       <br>
       <span>гость!</span>
-    </h2>
+    </h2>    
   </section>
 
-  <!-- ================= ПРИГЛАСИТЕЛЬНАЯ КАРТОЧКА ================= -->
-  <section class="section section--silk invite-card" id="invitation">
+  <!-- ================= ФИГУРНЫЙ ПЕРЕХОД: верхняя вогнутая арка (white -> dark) =================
+       Вогнутый вырез дугой вниз: края по бокам чуть выше, центр мягко прогибается вниз.
+       Готовый разделитель photos/arch.svg, 100% ширины, без обрезки (preserveAspectRatio=none).
+       Путь можно заменить на свой [имя_файла_арки.png].
+  =============================================================================================== -->
+  <div class="arch-sep arch-sep--top" aria-hidden="true">
+    <img src="../photos/arch.svg" alt="" data-anim-type="none"><!-- МЕСТО: [имя_файла_арки.png] -->
+  </div>
+
+  <!-- ================= ПРИГЛАСИТЕЛЬНАЯ КАРТОЧКА / КАРТОЧКА В РУКЕ =================
+       Секция 100% ширины, чёрный шёлк/бархат + рука в белой перчатке с конвертом.
+       Фоновое изображение: [имя_файла_руки_с_карточкой.jpg], background-size:cover; background-position:center.
+       Путь пропишете сами (сейчас оставлено место; есть photos/8dcfb1_20261106134624.png как пример).
+  =========================================================================================== -->
+  <section class="section section--silk invite-card invite-card--photo" id="invitation">
     <div class="invite-card__inner reveal">
-      <div class="invite-card__hand" aria-hidden="true">
-        <img src="../photos/8dcfb1_20261106134624.png" alt="">
-      </div>
-      <div class="invite-card__paper">
-        <span class="invite-card__seal" aria-hidden="true"></span>
-        <p class="invite-card__text">
-          Мы рады сообщить вам, что 28.08.2027 состоится наша свадьба!
-          Пожалуйста, сохраните эту дату в своём календаре, ведь мы будем счастливы
-          разделить с вами этот особенный день.
-        </p>
-        <p class="invite-card__date">28.08.2027</p>
-      </div>
+      <!-- фото в полный рост, пропорционально, без обрезки сверху/снизу; путь НЕ меняем -->
+      <img class="invite-card__photo" src="/Users/valery/Desktop/WEdDING/photos/a807ea_20261106120550.png" alt="Пригласительная карточка в руке" width="1086" height="1448">
+      <!-- текст поверх нарисованной карточки на фото -->
+      <p class="invite-card__text">
+        Мы рады сообщить вам, что 28.08.2027 состоится наша свадьба!
+        Пожалуйста, сохраните эту дату в своём календаре, ведь мы будем счастливы
+        разделить с вами этот особенный день.
+      </p>
     </div>
   </section>
+
+  <!-- ================= ФИГУРНЫЙ ПЕРЕХОД: нижний дугообразный край (dark -> light) =================
+       Плавный дугообразный переход к следующей светлой секции. arch.svg 100% ширины, без обрезки.
+  ============================================================================================= -->
+  <div class="arch-sep arch-sep--bottom" aria-hidden="true">
+    <img src="../photos/arch.svg" alt="" data-anim-type="none">
+  </div>
 
   <!-- ================= ЭТО ЛЮБОВЬ ================= -->
   <section class="section section--light love" id="love">

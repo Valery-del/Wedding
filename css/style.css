@@ -1284,3 +1284,56 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
   .schedule__icon{left:0}
   .hero__open{width:100%}
 }
+
+
+/* ================= фигурные арки-переходы (arch.svg, 100% ширины, без обрезки) ================= */
+.arch-sep{
+  display:block;line-height:0;overflow:hidden;
+  width:100%;margin:0;padding:0;background:none;border:0;
+  color:rgb(255, 255, 255);position:relative;z-index:2;
+}
+.arch-sep img{width:100%;height:34px;display:block;border:0;margin:0;}
+.arch-sep--top{ margin-top:0;margin-bottom:-1px; color:rgb(255, 255, 255); background:transparent; } /* strictly white top, black immediately, no gap */
+.arch-sep--top img{ transform:none; }
+.arch-sep--bottom{ margin-top:-1px; color:rgb(255, 255, 255); }        /* dark -> light */
+.arch-sep--bottom img{ transform:scaleY(-1); transform-origin:center;}  /* перевёрнутая дуга */
+
+
+/* ================= #invitation: карточка в руке, фото в полный рост + текст поверх ================= */
+#invitation.section--silk.invite-card--photo{
+  width:100%;margin-left:0;margin-right:0;padding:0;
+  background-color:rgb(255, 255, 255);background:rgb(255, 255, 255);
+  background-image:none;                 /* фото теперь через <img>, не background */
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+#invitation .invite-card__inner{ position:relative;padding:0; }
+
+/* фото: вся ширина блока, высота авто, пропорционально, без обрезки */
+#invitation .invite-card__photo{
+  display:block;
+  width:100%;height:auto;                /* full height proportional, not cropped */
+  margin:0;border:0;
+}
+
+/* текст поверх нарисованной карточки на фото */
+#invitation .invite-card__text{
+  position:absolute;
+  left:50%;top:27%;transform:translateX(-50%);
+  width:62%;max-width:420px;
+  margin:0;padding:0;box-sizing:border-box;
+  text-align:center;color:rgb(0, 0, 0);
+  font-size:clamp(12px, 2.4vw, 18px); /* меняйте эти цифры под нужный размер */
+  line-height:1.4;                    /* межстрочный интервал, чтобы строки не слипались */
+  overflow-wrap:normal;word-break:normal;hyphens:none;white-space:normal;
+  text-shadow:none;
+  font-family: 'TildaSans';
+}
+
+#invitation .invite-card__date{
+  position:absolute;left:50%;bottom:6%;transform:translateX(-50%);
+  margin:0;font-size:21.95px;letter-spacing:.2em;color:#6f6a63;
+}
+
+@media (max-width:480px){
+  #invitation .invite-card__text{ width:62%;hyphens:none;overflow-wrap:normal;word-break:normal; }
+}
