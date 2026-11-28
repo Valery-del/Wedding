@@ -46,7 +46,7 @@
 
   var pageEl = document.querySelector(".page");
   var heroEl = document.querySelector(".hero");
-  var scrollHint = document.querySelector(".hero__scroll");
+  var scrollHint = document.querySelector(".hero__open, .hero__scroll");
 
   function reduceMotionNow() {
     return reduceMotion ||
@@ -210,6 +210,54 @@
     return true;
   }
 
+  /* =======================================================
+     сердечки, вылетающие из кнопки «Открыть приглашение»
+     (по мотивам initStartscreenSparkles шаблона invent:
+      из #buttonWrapper периодически вылетают sparkle-heart)
+     ======================================================= */
+  var heartTimer = null;
+
+  function heartWrap() {
+    return document.getElementById("buttonWrapper") ||
+      (scrollHint ? scrollHint.parentNode : null);
+  }
+
+  function spawnButtonHeart() {
+    var wrap = heartWrap();
+    if (!wrap) return;
+    var h = document.createElement("span");
+    h.className = "hero-heart-spark " + (Math.random() < 0.5 ? "heart--yellow" : "heart--white");
+    h.setAttribute("aria-hidden", "true");
+    var dir = Math.random() < 0.5 ? -1 : 1;
+    h.style.setProperty("--x", (dir * (18 + Math.random() * 55)).toFixed(0) + "px");
+    h.style.setProperty("--y", (-(28 + Math.random() * 72)).toFixed(0) + "px");  /* вылетает вверх */
+    h.style.setProperty("--rot", ((Math.random() * 60) - 30).toFixed(0) + "deg");
+    h.style.setProperty("--scale", (0.7 + Math.random() * 0.9).toFixed(2));
+    var dur = 1.0 + Math.random() * 0.8;
+    h.style.setProperty("--dur", dur.toFixed(2) + "s");
+    h.style.fontSize = (11 + Math.random() * 9).toFixed(0) + "px";
+    wrap.appendChild(h);
+    window.setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, dur * 1000 + 120);
+  }
+
+  function burstHearts(count) {
+    if (reduceMotionNow()) return;
+    var n = count || 8;
+    for (var i = 0; i < n; i++) spawnButtonHeart();
+  }
+
+  function initButtonHearts() {
+    if (heartTimer || reduceMotionNow()) return;
+    if (!heartWrap()) return;
+    /* сразу несколько + периодически */
+    burstHearts(5);
+    heartTimer = window.setInterval(spawnButtonHeart, 400);   /* как в шаблоне: каждые 400 мс */
+  }
+
+  function stopButtonHearts() {
+    if (heartTimer) { window.clearInterval(heartTimer); heartTimer = null; }
+  }
+
   var invitationOpened = false;
 
   function openInvitation(event) {
@@ -218,6 +266,8 @@
     invitationOpened = true;
 
     if (scrollHint) scrollHint.setAttribute("aria-disabled", "true");
+    burstHearts(10);      /* финальный «залп» сердечек из кнопки */
+    stopButtonHearts();   /* остановить периодическую эмиссию */
 
     var revealMain = function () {
       /* показать основную часть */
@@ -255,6 +305,7 @@
     pageEl.classList.add("wp-cover-mode");
     document.body.classList.add("wp-cover-locked");
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    initButtonHearts();   /* сердечки вылетают из кнопки */
   } else if (scrollHint) {
     /* без анимации оставляем обычный переход по якорю */
   }

@@ -157,7 +157,7 @@ body::after{
   isolation:isolate;
   display:flex;
   flex-direction:column;
-  justify-content:space-between;
+  justify-content:flex-end;
   height:100svh;
   min-height:580px;
   max-height:960px;
@@ -175,13 +175,14 @@ body::after{
   animation:heroZoom 22s ease-in-out infinite alternate;
 }
 @keyframes heroZoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+/* лёгкое затемнение сверху и снизу для читаемости */
 .hero__veil{
   position:absolute;
   inset:0;
   z-index:-1;
   background:
-    linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.04) 24%,rgba(0,0,0,.12) 52%,rgba(0,0,0,.78) 100%),
-    radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 0%,rgba(0,0,0,.32) 82%);
+    linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.06) 22%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.82) 100%),
+    radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 0%,rgba(0,0,0,.30) 82%);
 }
 .hero__grain,.section--dark::after{
   content:"";
@@ -245,70 +246,98 @@ body::after{
 }
 .hero__names em{font-style:italic;font-size:.82em;letter-spacing:0;color:#cfc9c0}
 
-.hero__scroll{
+/* ================= кнопка «Открыть приглашение» ================= */
+.hero__bottom{
   position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:10px;
+  z-index:2;
   align-self:center;
-  padding:14px 26px 12px;
-  border:1px solid rgba(255,255,255,.26);
-  border-radius:999px;
-  background:rgba(255,255,255,.05);
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);
-  backdrop-filter:blur(10px) saturate(1.2);
-  color:rgba(255,255,255,.78);
-  text-decoration:none;
-  font-size:8.5px;
-  letter-spacing:.34em;
-  text-transform:uppercase;
-  cursor:pointer;
-  overflow:hidden;
-  transition:background .35s ease,border-color .35s ease,color .35s ease,box-shadow .35s ease;
+  text-align:center;
+  padding:0 24px 30px;
+  max-width:480px;
+  width:100%;
 }
-.hero__scroll:hover{
-  background:rgba(255,255,255,.12);
-  border-color:rgba(255,255,255,.5);
-  color:#fff;
-  box-shadow:0 8px 30px rgba(0,0,0,.35),inset 0 0 18px rgba(255,255,255,.06);
-}
-.hero__scroll:focus-visible{outline:2px solid rgba(255,255,255,.7);outline-offset:3px}
-/* блик, пробегающий по кнопке */
-.hero__scroll::after{
-  content:"";
-  position:absolute;
-  top:0;bottom:0;left:-60%;
-  width:45%;
-  background:linear-gradient(120deg,transparent,rgba(255,255,255,.28),transparent);
-  transform:skewX(-18deg);
-  animation:heroShine 3.4s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes heroShine{0%,60%{left:-60%}100%{left:130%}}
-.hero__scroll-line{
+.hero__open{
   position:relative;
-  width:1px;
-  height:40px;
-  overflow:hidden;
-  background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.45));
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:56px;
+  padding:16px 40px;
+  margin:0 auto;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;                 /* сильная скруглённость */
+  cursor:pointer;
+  appearance:none;
+  -webkit-appearance:none;
+  font-family:var(--sans);
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-align:center;
+  color:#fff;                          /* белый текст */
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+  /* светло-серый / серебристый градиент */
+  background:linear-gradient(180deg,#f1f1f1 0%,#d4d4d4 45%,#a9a9a9 100%);
+  background-size:100% 100%;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.42),        /* мягкая тень */
+    0 2px 6px rgba(0,0,0,.25),
+    inset 0 1px 0 rgba(255,255,255,.65),
+    inset 0 -2px 4px rgba(0,0,0,.18);
+  transition:transform .3s cubic-bezier(.215,.61,.355,1),box-shadow .35s ease,filter .3s ease;
 }
-.hero__scroll-line::after{
-  content:"";
-  position:absolute;
-  top:-40px;
-  left:0;
-  width:1px;
-  height:40px;
-  background:#fff;
-  animation:scrollLine 2.6s ease-in-out infinite;
+.hero__open:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.04);
+  box-shadow:
+    0 16px 42px rgba(0,0,0,.5),
+    0 4px 10px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.7),
+    inset 0 -2px 4px rgba(0,0,0,.18);
 }
-@keyframes scrollLine{0%{top:-40px}65%,100%{top:40px}}
+.hero__open:active{transform:translateY(0);filter:brightness(.98)}
+.hero__open:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero__open[aria-disabled="true"]{pointer-events:none;opacity:.55}
 
-.hero__top,.hero__center,.hero__scroll{animation:fadeUp 1.3s both}
-.hero__top{animation-delay:.15s}
-.hero__center{animation-delay:.45s}
-.hero__scroll{animation-delay:1s}
+.hero__note{
+  margin:18px auto 0;
+  max-width:34ch;
+  font-family:var(--serif);
+  font-size:clamp(13px,3.6vw,16px);
+  line-height:1.45;
+  letter-spacing:.02em;
+  color:rgba(255,255,255,.92);
+  text-shadow:0 1px 10px rgba(0,0,0,.55);
+}
+
+
+
+/* ================= сердечки, вылетающие из кнопки ================= */
+.hero__button-wrap{position:relative;display:inline-block;z-index:3}
+.hero-heart-spark{
+  position:absolute;
+  left:50%;top:50%;
+  z-index:4;
+  pointer-events:none;
+  line-height:1;
+  font-size:14px;
+  color:#ffd24d;                       /* жёлтые */
+  text-shadow:0 0 8px rgba(255,200,60,.55),0 1px 4px rgba(0,0,0,.3);
+  transform:translate(-50%,-50%);
+  animation:heroHeartOut var(--dur,1.2s) ease-out forwards;
+  will-change:transform,opacity;
+}
+.hero-heart-spark::before{content:"♥"}
+.hero-heart-spark.heart--white{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.6),0 1px 4px rgba(0,0,0,.3)}
+@keyframes heroHeartOut{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(0deg)}
+  15%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,-44px))) scale(var(--scale,1)) rotate(var(--rot,0deg))}
+}
+
+/* плавное появление низа обложки */
+.hero__bottom{animation:fadeUp 1.3s both;animation-delay:.5s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 /* =========================================================
@@ -896,7 +925,7 @@ body.wp-cover-locked{overflow:hidden}
 .hero.wp-cover-gone{display:none!important}
 
 /* --- красивая кнопка «Листайте» --- */
-.hero__scroll[aria-disabled="true"]{pointer-events:none;opacity:.5}
+
 
 /* =========================================================
    ВИДЕО-ПЕРЕХОД «ОЖИВШАЯ КАРТИНКА» (wp-ss-trailer)

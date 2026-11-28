@@ -23,45 +23,37 @@
 
 <div class="page">
 
-  <!-- ================= ОБЛОЖКА ================= -->
+  <!-- ================= ОБЛОЖКА =================
+     Стартовый экран в стиле шаблона invent (weddingpost.ru):
+     полноэкранное ч/б фото + затемнение + плавающие сердечки +
+     большая кнопка «Открыть приглашение» + подпись.
+========================================================= -->
   <header class="hero" id="top"
           data-trailer-src=""
           data-trailer-duration="5.2">
     <!--
-      ВИДЕО-ПЕРЕХОД «оживляется картинка в видео» (по мотивам шаблона invent):
-      вставьте путь к короткому видео в data-trailer-src, например
-      data-trailer-src="../photos/cover-alive.mp4"
-      и (по желанию) длительность в секундах в data-trailer-duration.
-      Пока data-trailer-src пустой — обложка просто плавно исчезает,
-      затем включается анимация появления основной части.
-      Постер видео берётся из фото обложки ниже.
+      ВИДЕО-ПЕРЕХОД «оживляется картинка в видео» (шаблон invent):
+      путь к короткому видео в data-trailer-src, напр. data-trailer-src="../photos/cover-alive.mp4";
+      длительность в секундах — data-trailer-duration.
+      Пустой data-trailer-src — обложка плавно исчезает (fade + лёгкий scale),
+      затем основная часть с каскадной анимацией. Постер видео = фото обложки.
     -->
     <div class="hero__bg">
-      <!--
-        МЕСТО ПОД ФОТО ОБЛОЖКИ (оставлено намеренно, путь пропишете сами):
-        ЗАМЕНИТЕ ФОТО: главное фото пары. Сейчас стоит пример из photos/.
-        Путь к видео-версии этой же картинки — в data-trailer-src выше.
-      -->
+      <!-- ЗАМЕНИТЕ ФОТО обложки: полноэкранное ч/б фото пары (путь свой) -->
       <img src="../photos/c45eaa_20261116152233.png" alt="Валерия и Юрий" fetchpriority="high">
     </div>
-    <div class="hero__veil"></div>
-    <div class="hero__grain"></div>
+    <!-- лёгкое затемнение сверху и снизу для читаемости -->
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
 
-    <div class="hero__top">
-      <div class="monogram"><span>В <i>&amp;</i> Ю</span></div>
+    <div class="hero__bottom">
+      <div class="hero__button-wrap" id="buttonWrapper">
+        <button type="button" class="hero__open" id="openContent_ss">
+          Открыть приглашение
+        </button>
+      </div>
+      <p class="hero__note">Мы решили пожениться и приглашаем на свадьбу</p>
     </div>
-
-    <div class="hero__center">
-      <p class="hero__date">28 августа 2027</p>
-      <h1 class="hero__title">Save the date</h1>
-      <div class="hero__line"></div>
-      <p class="hero__names">Валерия <em>&amp;</em> Юрий</p>
-    </div>
-
-    <a class="hero__scroll" href="#welcome">
-      <span class="hero__scroll-line" aria-hidden="true"></span>
-      <span>листайте</span>
-    </a>
   </header>
 
   <!-- ================= НАЧАЛО ОСНОВНОЙ ЧАСТИ =================
