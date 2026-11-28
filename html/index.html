@@ -24,9 +24,24 @@
 <div class="page">
 
   <!-- ================= ОБЛОЖКА ================= -->
-  <header class="hero" id="top">
+  <header class="hero" id="top"
+          data-trailer-src=""
+          data-trailer-duration="5.2">
+    <!--
+      ВИДЕО-ПЕРЕХОД «оживляется картинка в видео» (по мотивам шаблона invent):
+      вставьте путь к короткому видео в data-trailer-src, например
+      data-trailer-src="../photos/cover-alive.mp4"
+      и (по желанию) длительность в секундах в data-trailer-duration.
+      Пока data-trailer-src пустой — обложка просто плавно исчезает,
+      затем включается анимация появления основной части.
+      Постер видео берётся из фото обложки ниже.
+    -->
     <div class="hero__bg">
-      <!-- ЗАМЕНИТЕ ФОТО: главное фото пары -->
+      <!--
+        МЕСТО ПОД ФОТО ОБЛОЖКИ (оставлено намеренно, путь пропишете сами):
+        ЗАМЕНИТЕ ФОТО: главное фото пары. Сейчас стоит пример из photos/.
+        Путь к видео-версии этой же картинки — в data-trailer-src выше.
+      -->
       <img src="../photos/c45eaa_20261116152233.png" alt="Валерия и Юрий" fetchpriority="high">
     </div>
     <div class="hero__veil"></div>
@@ -43,11 +58,40 @@
       <p class="hero__names">Валерия <em>&amp;</em> Юрий</p>
     </div>
 
-    <a class="hero__scroll" href="#invitation">
+    <a class="hero__scroll" href="#welcome">
       <span class="hero__scroll-line" aria-hidden="true"></span>
       <span>листайте</span>
     </a>
   </header>
+
+  <!-- ================= НАЧАЛО ОСНОВНОЙ ЧАСТИ =================
+       Добавленный блок «Валерия & Юрий + приглашение + 3 фотографии».
+       Фото: три места под картинки ниже, путь пропишете сами в src.
+       Анимация появления (каскад) подключается автоматически,
+       при желании уточните тип через data-anim-type / data-anim-delay.
+  =============================================================== -->
+  <section class="section section--light welcome" id="welcome">
+    <h2 class="h2 welcome__names reveal">Валерия <em>&amp;</em> Юрий</h2>
+    <p class="body body--center welcome__text reveal" data-delay="1">
+      Мы будем счастливы разделить этот особенный день с вами.
+      С любовью приглашаем вас на нашу свадьбу!
+    </p>
+
+    <div class="welcome__photos">
+      <!-- МЕСТО ПОД ФОТО 1 — пропишите путь в src (например ../photos/your-1.jpg) -->
+      <figure class="welcome__photo reveal" data-anim-type="from-left" data-delay="1">
+        <img src="" alt="Фотография 1" loading="lazy" data-anim-type="from-left">
+      </figure>
+      <!-- МЕСТО ПОД ФОТО 2 — пропишите путь в src -->
+      <figure class="welcome__photo reveal" data-anim-type="zoom-in" data-delay="2">
+        <img src="" alt="Фотография 2" loading="lazy" data-anim-type="zoom-in">
+      </figure>
+      <!-- МЕСТО ПОД ФОТО 3 — пропишите путь в src -->
+      <figure class="welcome__photo reveal" data-anim-type="from-right" data-delay="3">
+        <img src="" alt="Фотография 3" loading="lazy" data-anim-type="from-right">
+      </figure>
+    </div>
+  </section>
 
   <!-- ================= ПРИГЛАШЕНИЕ В СЕРЕБРЯНОЙ РАМКЕ ================= -->
   <section class="section section--frame" id="invitation">

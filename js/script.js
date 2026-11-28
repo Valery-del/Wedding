@@ -7,11 +7,12 @@
      ======================================================= */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealItems = document.querySelectorAll(".reveal");
+  var observer = null;
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealItems.forEach(function (el) { el.classList.add("is-in"); });
   } else {
-    var observer = new IntersectionObserver(function (entries) {
+    observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add("is-in");
@@ -21,6 +22,241 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
 
     revealItems.forEach(function (el) { observer.observe(el); });
+  }
+
+  /* =======================================================
+     1b. СТАРТОВЫЙ ЭКРАН «ЛИСТАЙТЕ» + АНИМАЦИЯ ВХОДА
+     (по мотивам шаблона invent на weddingpost.ru:
+      обложка -> клик «Листайте» -> каскадная анимация
+      появления основной части пригласительного)
+     ======================================================= */
+
+  /* типы анимации (data-anim-type) -> имена @keyframes */
+  var ENTRANCE_ANIMATIONS = {
+    "": "wpAppearHeartRevers",      /* по умолчанию, как data-anim-type="" */
+    "zoom-in": "wpAppearHeart",     /* appearHeart */
+    "zoom-out": "wpAppearHeartRevers", /* appearHeartRevers */
+    "fade": "wpAppearColor",        /* appearColor */
+    "from-left": "wpAppearFromLeft",   /* appearFromLeft */
+    "from-right": "wpAppearFromRight", /* appearFromRight */
+    "from-bottom": "wpAppearFromBottom", /* appearFromBottom */
+    "from-top": "wpAppearFromTop"      /* appearFromTop */
+  };
+  var ENTRANCE_EASING = "cubic-bezier(.215,.61,.355,1)";
+
+  var pageEl = document.querySelector(".page");
+  var heroEl = document.querySelector(".hero");
+  var scrollHint = document.querySelector(".hero__scroll");
+
+  function reduceMotionNow() {
+    return reduceMotion ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* отметить элементы как показанные (без анимации) */
+  function markRevealed(root) {
+    if (!root) return;
+    var nodes = root.querySelectorAll(".reveal");
+    Array.prototype.forEach.call(nodes, function (el) {
+      el.classList.add("is-in");
+      if (observer) observer.unobserve(el);
+    });
+  }
+
+  /* собрать элементы для анимации (как .textLine/.plate_box/[module]/img.BGPlace в шаблоне) */
+  function collectEntranceTargets(root) {
+    var targets = [];
+    if (!root) return targets;
+    var selector = ".reveal, [data-anim-type], img.BGPlace, img";
+    var nodes = root.querySelectorAll(selector);
+    Array.prototype.forEach.call(nodes, function (el) {
+      /* обложка и подвал не участвуют */
+      if (heroEl && (el === heroEl || heroEl.contains(el))) return;
+      if (el.closest && (el.closest(".hero") || el.closest(".footer"))) return;
+      if (el.tagName === "FOOTER") return;
+      if (el.getAttribute("data-anim-type") === "none") return;
+      if (el.classList.contains("wp-enter")) return;
+      /* фото внутри уже анимируемого блока не дублируем */
+      if (el.tagName === "IMG" && el.closest) {
+        var anc = el.parentElement;
+        while (anc && anc !== root) {
+          if (anc !== el && anc.matches && anc.matches(".reveal, [data-anim-type]")) return;
+          anc = anc.parentElement;
+        }
+      }
+      targets.push(el);
+    });
+    return targets;
+  }
+
+  /* задержка элемента: data-anim-delay (сек) или data-delay (1->.1s ...) */
+  function readEntranceDelay(el) {
+    var animDelay = parseFloat(el.getAttribute("data-anim-delay"));
+    if (!isNaN(animDelay)) return animDelay;
+    var localDelay = parseFloat(el.getAttribute("data-delay"));
+    if (!isNaN(localDelay)) return localDelay / 10; /* data-delay=1 -> .1s */
+    return 0;
+  }
+
+  /* =======================================================
+     initMymainAnim-аналог: каскадный запуск анимации появления
+     ======================================================= */
+  function playEntrance(root) {
+    if (!root) return;
+
+    if (reduceMotionNow()) { markRevealed(root); return; }
+
+    var targets = collectEntranceTargets(root);
+    if (!targets.length) { markRevealed(root); return; }
+
+    /* спрятать цели (wp-entrance-arm), форсировать пересчёт */
+    root.classList.add("wp-entrance-arm");
+    void root.offsetWidth;
+
+    targets.forEach(function (el, index) {
+      var type = (el.getAttribute("data-anim-type") || "").toLowerCase();
+      var animName = Object.prototype.hasOwnProperty.call(ENTRANCE_ANIMATIONS, type)
+        ? ENTRANCE_ANIMATIONS[type]
+        : ENTRANCE_ANIMATIONS[""];
+
+      var isSlide = type === "fade" || type === "from-left" || type === "from-right" ||
+                    type === "from-bottom" || type === "from-top";
+      var duration = isSlide ? 2.5 : 2;            /* 2s зум / 2.5s сдвиг+fade */
+      var baseDelay = isSlide ? 0.5 : 0;           /* как в шаблоне */
+      var cascade = 0.08 * index;                  /* каскад между соседями */
+      var delay = baseDelay + readEntranceDelay(el) + cascade;
+
+      /* снять прежнюю анимацию, форсировать пересчёт, применить заново */
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.removeProperty("animation");
+
+      el.style.setProperty("--wp-anim", animName);
+      el.style.setProperty("--wp-dur", duration + "s");
+      el.style.setProperty("--wp-anim-delay", delay.toFixed(2) + "s");
+      el.style.setProperty("animation-timing-function", ENTRANCE_EASING);
+
+      el.classList.add("wp-enter");
+      if (observer) observer.unobserve(el);
+      el.classList.add("is-in");                    /* совместимость с .reveal */
+    });
+
+    /* снять «скрытое» состояние — анимация заполнит остальное */
+    root.classList.remove("wp-entrance-arm");
+  }
+
+  /* =======================================================
+     видео-переход «ожившая картинка» (порт wpPlayStartscreenTrailer):
+     поверх обложки включается <video>, потом основная часть
+     ======================================================= */
+  function playTrailer(src, duration, cover, done) {
+    src = String(src || "").trim();
+    if (!src) { done(); return false; }
+
+    var video = document.createElement("video");
+    video.className = "wp-ss-trailer";
+    video.src = src;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "true");
+    video.playsInline = true;
+    video.controls = false;
+    video.removeAttribute("controls");
+    video.muted = true;                 /* тихо: переход к видео без звука */
+    video.setAttribute("muted", "");
+    video.autoplay = true;
+    video.setAttribute("autoplay", "");
+
+    /* постер = текущее фото обложки («оживает» эта картинка) */
+    if (cover) {
+      var poster = cover.querySelector(".hero__bg img, img.contentBackground, img");
+      var posterSrc = poster ? (poster.getAttribute("src") || "") : "";
+      if (posterSrc) video.setAttribute("poster", posterSrc);
+    }
+
+    document.body.appendChild(video);
+    if (cover) cover.classList.add("wp-cover-out", "is-trailer-handoff");
+
+    var finished = false;
+    var removed = false;
+    var safety = null;
+
+    function cleanupVideo() {
+      if (removed) return;
+      removed = true;
+      try { video.pause(); } catch (e) {}
+      if (video.parentNode) video.parentNode.removeChild(video);
+    }
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      if (safety) { clearTimeout(safety); safety = null; }
+      cleanupVideo();
+      done();
+    }
+
+    video.addEventListener("ended", finish);
+    video.addEventListener("error", finish);
+
+    /* подстраховка: не зависнуть, если 'ended' не придёт */
+    var durMs = (isFinite(duration) && duration > 0 ? duration * 1000 : 30000) + 400;
+    safety = window.setTimeout(finish, durMs);
+
+    var playResult = video.play();
+    if (playResult && typeof playResult.catch === "function") {
+      playResult.catch(function () { /* ждём ended/подстраховку */ });
+    }
+
+    return true;
+  }
+
+  var invitationOpened = false;
+
+  function openInvitation(event) {
+    if (event) event.preventDefault();
+    if (invitationOpened) return;
+    invitationOpened = true;
+
+    if (scrollHint) scrollHint.setAttribute("aria-disabled", "true");
+
+    var revealMain = function () {
+      /* показать основную часть */
+      if (pageEl) pageEl.classList.remove("wp-cover-mode");
+      document.body.classList.remove("wp-cover-locked");
+      if (heroEl) heroEl.classList.add("wp-cover-gone");
+
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+      /* красивая анимация появления основной части */
+      playEntrance(pageEl);
+    };
+
+    if (!heroEl) { revealMain(); return; }
+    if (reduceMotionNow()) { revealMain(); return; }
+
+    /* видео-переход, если задан data-trailer-src («оживляется картинка в видео») */
+    var trailerSrc = (heroEl.getAttribute("data-trailer-src") || "").trim();
+    var trailerDuration = parseFloat(heroEl.getAttribute("data-trailer-duration"));
+
+    if (trailerSrc) {
+      /* обложка тает, поверх включается видео, ПОТОМ основная часть */
+      playTrailer(trailerSrc, trailerDuration, heroEl, revealMain);
+      return;
+    }
+
+    /* без видео: обложка тает (fadeOut 300ms) и слегка увеличивается */
+    heroEl.classList.add("wp-cover-out");
+    window.setTimeout(revealMain, 320);
+  }
+
+  /* включаем режим стартового экрана только если есть JS + движение разрешено */
+  if (pageEl && heroEl && scrollHint && !reduceMotionNow()) {
+    scrollHint.addEventListener("click", openInvitation);
+    pageEl.classList.add("wp-cover-mode");
+    document.body.classList.add("wp-cover-locked");
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  } else if (scrollHint) {
+    /* без анимации оставляем обычный переход по якорю */
   }
 
   /* =======================================================
