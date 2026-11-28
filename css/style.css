@@ -1337,3 +1337,58 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
 @media (max-width:480px){
   #invitation .invite-card__text{ width:62%;hyphens:none;overflow-wrap:normal;word-break:normal; }
 }
+
+/* =========================================================
+   НОВАЯ СЕКЦИЯ ПОСЛЕ .arch-sep--bottom (#loveSplit) — только этот блок
+   ========================================================= */
+.loveblock{padding:0;margin:0;width:100%}
+
+/* ---- 1. центральное фото на паттерн-фоне с параллаксом ---- */
+.loveblock__part--photo{
+  position:relative;width:100%;min-height:70vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:48px 20px;box-sizing:border-box;background:#fff;
+}
+.loveblock__bg{
+  position:absolute;inset:-15% 0;z-index:0;pointer-events:none;will-change:background-position;
+  /* ФОН: [путь_к_картинке_фона]  <-- подключите вашу картинку-паттерн (повторяющаяся каллиграфическая «это любовь») */
+  background-image:url("../photos/\ -4.jpg");
+  background-color:#fbfaf8;
+  background-repeat:repeat;              /* повторяющийся паттерн */
+  /* или вместо repeat: background-size:cover; background-position:center; */
+  background-position:center 0;
+}
+.loveblock__photo{
+  position:relative;z-index:1;margin:0;
+  width:62%;max-width:420px;               /* 60–65% от контейнера */
+  aspect-ratio:1/1;                        /* вертикальное/почти квадратное */
+  border-radius:0;                         /* ровные прямые углы */
+  overflow:hidden;background:#eee;
+}
+.loveblock__photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:0;filter:grayscale(1) contrast(1.02)}
+@media (max-width:480px){ .loveblock__photo{width:60%} }
+
+/* ---- 2. два портретных фото рядом с лёгким наклоном и подписями ---- */
+.loveblock__part--portraits{width:100%;background:#ffffff;padding:48px 24px 56px;box-sizing:border-box}
+.loveblock__portraits{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:560px;margin:0 auto;align-items:start}
+.loveblock__portrait{margin:0;text-align:center}
+.loveblock__portrait img{
+  width:100%;aspect-ratio:3/4;object-fit:cover;display:block;
+  border-radius:0;                         /* ровные прямые углы */
+  border:4px solid #ffffff;                /* тонкие белые поля/рамка */
+  outline:1px solid rgba(0,0,0,.08);
+  box-sizing:border-box;
+  filter:grayscale(1) contrast(1.02);      /* чёрно-белые */
+  background:#eee;
+}
+/* лёгкий наклон (на фото, чтобы не конфликтовать с анимацией появления карточки) */
+.loveblock__portrait--left img{ transform:rotate(-3deg); }   /* слегка влево */
+.loveblock__portrait--right img{ transform:rotate(3deg); }   /* слегка вправо */
+
+/* подписи строго под фото, рукописный кириллический шрифт */
+.loveblock__name{
+  display:block;margin-top:14px;
+  font-family:'Betmo',var(--font-script,cursive);
+  font-size:clamp(60px,5vw,32px);line-height:1.1;color:#1c1a17;letter-spacing:.01em;font-weight:400;
+}
+@media (max-width:480px){ .loveblock__portraits{gap:12px} .loveblock__name{margin-top:10px} }

@@ -704,4 +704,37 @@
 
     photos.forEach(function (fig) { io.observe(fig); });
   })();
+
+  /* =======================================================
+     SCROLL-PARALLAX для фона новой секции #loveSplit:
+     паттерн-фон плавно смещается по вертикали в направлении прокрутки
+     (scroll + requestAnimationFrame + background-position-y).
+     ======================================================= */
+  (function initLoveParallax() {
+    var section = document.getElementById("loveSplit");
+    var bg = document.getElementById("loveParallaxBg");
+    if (!section || !bg) return;
+    if (reduceMotionNow()) return;          /* уважаем prefers-reduced-motion */
+
+    var ticking = false;
+    var speed = 0.22;                        /* сила параллакса */
+    var basePx = 0;                          /* стартовое смещение фона */
+
+    function update() {
+      ticking = false;
+      var rect = section.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
+      /* прогресс прохождения секции; +при скролле вниз -> фон вниз, -при скролле вверх -> фон вверх */
+      var center = rect.top + rect.height / 2;
+      var offsetFromCenter = (vh / 2) - center;     /* >0 когда секция ниже центра */
+      var shift = offsetFromCenter * speed;          /* в направлении прокрутки */
+      bg.style.backgroundPositionY = (basePx + shift).toFixed(1) + "px";
+    }
+
+    function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  })();
 })();

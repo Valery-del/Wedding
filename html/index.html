@@ -49,15 +49,15 @@
 
     <div class="savedate__photos">
       <figure class="savedate__photo savedate__photo--1" data-anim-type="none" data-shine="right">
-        <img src="../photos/c45eaa_20261116152233.png" alt="Валерия и Юрий" loading="lazy" data-anim-type="none">
+        <img src="../photos/IMG_6026.jpg" alt="Валерия и Юрий" loading="lazy" data-anim-type="none">
         <span class="savedate__num savedate__num--28" aria-hidden="true" data-num="28" data-shine="right" data-anim-type="from-bottom" data-anim-delay="0.7">28</span>
       </figure>
       <figure class="savedate__photo savedate__photo--2" data-anim-type="none" data-shine="right">
-        <img src="../photos/photo_y.jpg" alt="Юрий" loading="lazy" data-anim-type="none">
+        <img src="../photos/IMG_5545.HEIC" alt="Юрий" loading="lazy" data-anim-type="none">
         <span class="savedate__num savedate__num--08" aria-hidden="true" data-num="08" data-shine="right" data-anim-type="from-bottom" data-anim-delay="0.7">08</span>
       </figure>
       <figure class="savedate__photo savedate__photo--3" data-anim-type="none" data-shine="right">
-        <img src="../photos/3de8ff_20261106120551.gif" alt="Валерия и Юрий" loading="lazy" data-anim-type="none">
+        <img src="../photos/20260523-DSC06739 2.jpg.JPEG" alt="Валерия и Юрий" loading="lazy" data-anim-type="none">
         <span class="savedate__num savedate__num--27" aria-hidden="true" data-num="27" data-shine="right" data-anim-type="from-bottom" data-anim-delay="0.7">27</span>
       </figure>
     </div>
@@ -123,11 +123,43 @@
     <img src="../photos/arch.svg" alt="" data-anim-type="none">
   </div>
 
+  <!-- ================= НОВАЯ СЕКЦИЯ ПОСЛЕ НИЖНЕЙ БЕЛОЙ АРКИ =================
+       Два подблока. Другие блоки не затрагиваются. -->
+  <section class="section loveblock" id="loveSplit">
+
+    <!-- ===== 1. центральное фото на паттерн-фоне с параллаксом ===== -->
+    <div class="loveblock__part loveblock__part--photo">
+      <!-- ФОН: положите путь к картинке-паттерну (повторяющаяся каллиграфическая «это любовь») в .loveblock__bg -->
+      <div class="loveblock__bg" id="loveParallaxBg" aria-hidden="true"></div>
+      <figure class="loveblock__photo reveal">
+        <!-- МЕСТО ПОД ФОТО: вставьте путь к вертикальному/почти квадратному ч/б фото пары в src -->
+        <img src="../photos/IMG_7858 3.heic" alt="Валерия и Юрий" loading="lazy" data-anim-type="none"><!-- ЗАМЕНИТЕ: [путь_к_фото] -->
+      </figure>
+    </div>
+
+    <!-- ===== 2. два портретных фото рядом с лёгким наклоном и подписями ===== -->
+    <div class="loveblock__part loveblock__part--portraits">
+      <div class="loveblock__portraits">
+        <figure class="loveblock__portrait loveblock__portrait--left reveal" data-anim-type="none">
+          <!-- МЕСТО ПОД ФОТО жениха: вставьте путь в src -->
+          <img src="../photos/photo_his.jpeg" alt="Юрий" loading="lazy" data-anim-type="none"><!-- ЗАМЕНИТЕ: [путь_к_фото_юрия] -->
+          <figcaption class="loveblock__name">Юрий</figcaption>
+        </figure>
+        <figure class="loveblock__portrait loveblock__portrait--right reveal" data-anim-type="none" data-delay="1">
+          <!-- МЕСТО ПОД ФОТО невесты: вставьте путь в src -->
+          <img src="../photos/photo_me.JPG" alt="Валерия" loading="lazy" data-anim-type="none"><!-- ЗАМЕНИТЕ: [путь_к_фото_валерии] -->
+          <figcaption class="loveblock__name">Валерия</figcaption>
+        </figure>
+      </div>
+    </div>
+
+  </section>
+
   <!-- ================= ЭТО ЛЮБОВЬ ================= -->
   <section class="section section--light love" id="love">
     <h2 class="section-title reveal">Это любовь</h2>
     <div class="love__photo reveal">
-      <img src="../photos/3de8ff_20261106120551.gif" alt="Валерия и Юрий" loading="lazy">
+      <img src="../photos/IMG_7858.heic" alt="Валерия и Юрий" loading="lazy">
       <span class="love__script" aria-hidden="true">это любовь</span>
     </div>
     <div class="love__portraits">
