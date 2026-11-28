@@ -313,28 +313,29 @@
   /* =======================================================
      2. ОБРАТНЫЙ ОТСЧЁТ
      ======================================================= */
-  var countdown = document.getElementById("countdown");
   var weddingDate = "2027-08-28T15:00:00+03:00";
+  var countdowns = Array.prototype.slice.call(document.querySelectorAll(".countdown[data-date], #countdown"));
 
-  if (countdown) {
-    weddingDate = countdown.getAttribute("data-date") || weddingDate;
+  var countdownForms = {
+    weeks: ["неделя", "недели", "недель"],
+    days: ["день", "дня", "дней"],
+    hours: ["час", "часа", "часов"],
+    minutes: ["минута", "минуты", "минут"],
+    seconds: ["секунда", "секунды", "секунд"]
+  };
 
-    var target = new Date(weddingDate).getTime();
-    var forms = {
-      weeks: ["неделя", "недели", "недель"],
-      days: ["день", "дня", "дней"],
-      hours: ["час", "часа", "часов"],
-      minutes: ["минута", "минуты", "минут"],
-      seconds: ["секунда", "секунды", "секунд"]
-    };
+  var countdownPlural = function (n, list) {
+    var m10 = n % 10;
+    var m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return list[0];
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return list[1];
+    return list[2];
+  };
 
-    var plural = function (n, list) {
-      var m10 = n % 10;
-      var m100 = n % 100;
-      if (m10 === 1 && m100 !== 11) return list[0];
-      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return list[1];
-      return list[2];
-    };
+  countdowns.forEach(function (countdown) {
+    var wd = countdown.getAttribute("data-date") || weddingDate;
+    var target = new Date(wd).getTime();
+    var forms = countdownForms;
 
     var setUnit = function (unit, value) {
       var cell = countdown.querySelector('[data-unit="' + unit + '"]');
@@ -342,18 +343,16 @@
       var num = cell.querySelector(".countdown__num");
       var label = cell.querySelector(".countdown__label");
       if (num) num.textContent = String(value).padStart(2, "0");
-      if (label) label.textContent = plural(value, forms[unit]);
+      if (label) label.textContent = countdownPlural(value, forms[unit]);
     };
 
     var tick = function () {
       var diff = target - Date.now();
       if (diff < 0) diff = 0;
-
       var totalSeconds = Math.floor(diff / 1000);
       var totalMinutes = Math.floor(totalSeconds / 60);
       var totalHours = Math.floor(totalMinutes / 60);
       var totalDays = Math.floor(totalHours / 24);
-
       setUnit("weeks", Math.floor(totalDays / 7));
       setUnit("days", totalDays % 7);
       setUnit("hours", totalHours % 24);
@@ -363,7 +362,7 @@
 
     tick();
     setInterval(tick, 1000);
-  }
+  });
 
   /* =======================================================
      3. УВЕДОМЛЕНИЕ
@@ -463,6 +462,97 @@
   }
 
   /* =======================================================
+     СВАДЕБНОЕ РАСПИСАНИЕ: сердечко по изогнутой линии
+     - при скролле вниз едет вниз, при скролле вверх — обратно вверх;
+     - цветная полоска (stroke-dashoffset) заполняется по позиции;
+     - позиция обратима (зависит от scrollY, а не от истории).
+     ======================================================= */
+  (function initScheduleHeart() {
+    var section = document.getElementById("schedule");
+    var track = document.getElementById("scheduleTrack");
+    var heart = document.getElementById("schedHeart");
+    var progress = document.getElementById("schedProgress");
+    var linePath = document.getElementById("schedLine");
+    if (!section || !track || !heart || !progress) return;
+    if (reduceMotionNow()) {
+      /* без анимации: показать заполненную полоску */
+      progress.style.strokeDashoffset = "0";
+      return;
+    }
+
+    var lineLength = 1;
+    try { lineLength = linePath.getTotalLength() || 1; } catch (e) { lineLength = 1; }
+
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
+    var direction = 1;                 /* 1 = вниз, -1 = вверх */
+    var rafId = null;
+    var targetProgress = 0;
+    var currentProgress = 0;
+
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+    function computeProgress() {
+      var rect = track.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
+      /* 0 когда блок только входит снизу, 1 когда он прошёл вверх */
+      var total = rect.height + vh;
+      var p = (vh - rect.top) / total;
+      return clamp(p, 0, 1);
+    }
+
+    function pointAt(p) {
+      var len = clamp(p, 0, 1) * lineLength;
+      var pt;
+      try { pt = linePath.getPointAtLength(len); }
+      catch (e) { pt = { x: 50, y: p * 100 }; }
+      return pt;
+    }
+
+    function render() {
+      rafId = null;
+      /* плавное сглаживание, но направление сохраняется (обратимо) */
+      currentProgress += (targetProgress - currentProgress) * 0.18;
+      if (Math.abs(targetProgress - currentProgress) < 0.0008) currentProgress = targetProgress;
+
+      var p = clamp(currentProgress, 0, 1);
+      var pt = pointAt(p);
+
+      /* точка в координатах viewBox 0..100 -> проценты контейнера */
+      var xPct = clamp(pt.x / 100, 0, 1) * 100;
+      var yPct = clamp(pt.y / 100, 0, 1) * 100;
+
+      heart.style.left = xPct.toFixed(2) + "%";
+      heart.style.top = yPct.toFixed(2) + "%";
+      heart.style.transform = "translate(-50%,-50%)";
+
+      progress.style.strokeDashoffset = (1 - p).toFixed(4);
+
+      if (Math.abs(targetProgress - currentProgress) > 0.0008) schedule();
+    }
+
+    function schedule() { if (rafId == null) rafId = window.requestAnimationFrame(render); }
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var dy = y - lastScrollY;
+      if (dy > 0) direction = 1;         /* скролл вниз -> сердечко вниз */
+      else if (dy < 0) direction = -1;   /* скролл вверх -> сердечко вверх */
+      lastScrollY = y;
+      targetProgress = computeProgress();
+      schedule();
+    }
+
+    function onResize() { targetProgress = computeProgress(); schedule(); }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    /* инициализация */
+    targetProgress = computeProgress();
+    currentProgress = targetProgress;
+    render();
+  })();
+
+  /* =======================================================
      6. АНКЕТА ГОСТЯ
      ======================================================= */
   var RSVP_ENDPOINT = ""; /* например: "https://formspree.io/f/xxxxxxx" */
@@ -541,4 +631,77 @@
       }
     });
   }
+
+  /* =======================================================
+     КАЛЕНДАРЬ АВГУСТА с выделенным 28 числом (сердечко)
+     ======================================================= */
+  (function renderCalendar() {
+    var cal = document.getElementById("calendar");
+    var grid = document.getElementById("calendarGrid");
+    if (!cal || !grid) return;
+    var iso = cal.getAttribute("data-date") || "2027-08-28";
+    var parts = iso.split("-");
+    var year = parseInt(parts[0], 10) || 2027;
+    var month = (parseInt(parts[1], 10) || 8) - 1;   /* август */
+    var markDay = parseInt(parts[2], 10) || 28;
+
+    var first = new Date(year, month, 1);
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    /* Monday-first: 0=Пн ... 6=Вс */
+    var startDow = (first.getDay() + 6) % 7;
+
+    var html = "";
+    for (var i = 0; i < startDow; i++) html += '<span class="muted"></span>';
+    for (var d = 1; d <= daysInMonth; d++) {
+      var cls = "";
+      if (d === markDay) cls = "mark";
+      html += '<span class="' + cls + '">' + (d === markDay ? "" : d) + "</span>";
+    }
+    grid.innerHTML = html;
+
+    var head = cal.querySelector(".calendar__month");
+    if (head) {
+      var months = ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+      head.textContent = months[month] + " " + year;
+    }
+  })();
+
+  /* =======================================================
+     SAVE THE DATE: 3 фото zoom-out + цифры снизу-вверх + блеск
+     (каскад слева направо, цифры чуть позже фото; обратимо не нужно)
+     ======================================================= */
+  (function initSavedate() {
+    var photos = Array.prototype.slice.call(document.querySelectorAll(".savedate__photo"));
+    if (!photos.length) return;
+
+    function revealAll() {
+      photos.forEach(function (fig) {
+        fig.classList.add("is-in");
+        var num = fig.querySelector(".savedate__num");
+        if (num) num.classList.add("is-in");
+      });
+    }
+
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) { revealAll(); return; }
+
+    photos.forEach(function (fig, i) {
+      var delay = (i * 0.12).toFixed(2);            /* каскад слева направо */
+      fig.style.setProperty("--sd-delay", delay + "s");
+      var num = fig.querySelector(".savedate__num");
+      if (num) num.style.setProperty("--num-delay", (parseFloat(delay) + 0.18).toFixed(2) + "s");  /* цифры чуть позже */
+    });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var fig = entry.target;
+        fig.classList.add("is-in");
+        var num = fig.querySelector(".savedate__num");
+        if (num) num.classList.add("is-in");
+        io.unobserve(fig);
+      });
+    }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
+
+    photos.forEach(function (fig) { io.observe(fig); });
+  })();
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0b">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Приглашение на свадьбу Валерии и Юрия — 28 августа 2027 года">
 <title>Валерия &amp; Юрий — 28.08.2027</title>
 <meta property="og:type" content="website">
@@ -12,319 +12,314 @@
 <meta property="og:image" content="../photos/c45eaa_20261116152233.png">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='23' font-size='22' text-anchor='middle' fill='%23111'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Montserrat:wght@300;400;500&amp;display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<noscript><style>.reveal{opacity:1;transform:none}.page.wp-cover-mode .hero ~ *{display:block!important}</style></noscript>
 
 <div class="page">
 
-  <!-- ================= ОБЛОЖКА =================
-     Стартовый экран в стиле шаблона invent (weddingpost.ru):
-     полноэкранное ч/б фото + затемнение + плавающие сердечки +
-     большая кнопка «Открыть приглашение» + подпись.
-========================================================= -->
-  <header class="hero" id="top"
-          data-trailer-src=""
-          data-trailer-duration="5.2">
-    <!--
-      ВИДЕО-ПЕРЕХОД «оживляется картинка в видео» (шаблон invent):
-      путь к короткому видео в data-trailer-src, напр. data-trailer-src="../photos/cover-alive.mp4";
-      длительность в секундах — data-trailer-duration.
-      Пустой data-trailer-src — обложка плавно исчезает (fade + лёгкий scale),
-      затем основная часть с каскадной анимацией. Постер видео = фото обложки.
-    -->
+  <!-- ================= ОБЛОЖКА ================= -->
+  <header class="hero" id="top" data-trailer-src="" data-trailer-duration="5.2">
     <div class="hero__bg">
-      <!-- ЗАМЕНИТЕ ФОТО обложки: полноэкранное ч/б фото пары (путь свой) -->
       <img src="../photos/c45eaa_20261116152233.png" alt="Валерия и Юрий" fetchpriority="high">
     </div>
-    <!-- лёгкое затемнение сверху и снизу для читаемости -->
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
-
     <div class="hero__bottom">
       <div class="hero__button-wrap" id="buttonWrapper">
-        <button type="button" class="hero__open" id="openContent_ss">
-          Открыть приглашение
-        </button>
+        <button type="button" class="hero__open" id="openContent_ss">Открыть приглашение</button>
       </div>
       <p class="hero__note">Мы решили пожениться и приглашаем на свадьбу</p>
     </div>
   </header>
 
-  <!-- ================= НАЧАЛО ОСНОВНОЙ ЧАСТИ =================
-       Добавленный блок «Валерия & Юрий + приглашение + 3 фотографии».
-       Фото: три места под картинки ниже, путь пропишете сами в src.
-       Анимация появления (каскад) подключается автоматически,
-       при желании уточните тип через data-anim-type / data-anim-delay.
-  =============================================================== -->
-  <section class="section section--light welcome" id="welcome">
-    <h2 class="h2 welcome__names reveal">Валерия <em>&amp;</em> Юрий</h2>
-    <p class="body body--center welcome__text reveal" data-delay="1">
+  <!-- ================= ВЕРХНЯЯ ПАНЕЛЬ ================= -->
+  <div class="topbar reveal">
+    <div class="topbar__left">
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
+      <button class="icon-btn" id="playBtn" type="button" aria-label="Музыка">&#9654;</button>
+    </div>
+    <button class="btn btn--pill reveal" id="addToCalendar" type="button">Добавить в календарь</button>
+  </div>
+
+  <!-- ================= SAVE THE DATE + 3 ФОТО ================= -->
+  <section class="section section--light savedate" id="savedate">
+    <h1 class="savedate__title reveal">SAVE THE DATE</h1>
+
+    <div class="savedate__photos">
+      <figure class="savedate__photo savedate__photo--1" data-anim-type="none" data-shine="right">
+        <img src="../photos/c45eaa_20261116152233.png" alt="Валерия и Юрий" loading="lazy" data-anim-type="none">
+        <span class="savedate__num savedate__num--28" aria-hidden="true" data-num="28" data-shine="right" data-anim-type="from-bottom" data-anim-delay="0.7">28</span>
+      </figure>
+      <figure class="savedate__photo savedate__photo--2" data-anim-type="none" data-shine="right">
+        <img src="../photos/photo_y.jpg" alt="Юрий" loading="lazy" data-anim-type="none">
+        <span class="savedate__num savedate__num--08" aria-hidden="true" data-num="08" data-shine="right" data-anim-type="from-bottom" data-anim-delay="0.7">08</span>
+      </figure>
+      <figure class="savedate__photo savedate__photo--3" data-anim-type="none" data-shine="right">
+        <img src="../photos/3de8ff_20261106120551.gif" alt="Валерия и Юрий" loading="lazy" data-anim-type="none">
+        <span class="savedate__num savedate__num--27" aria-hidden="true" data-num="27" data-shine="right" data-anim-type="from-bottom" data-anim-delay="0.7">27</span>
+      </figure>
+    </div>
+
+    <p class="savedate__names reveal" data-delay="1">ВАЛЕРИЯ <span>&amp;</span> ЮРИЙ</p>
+    <!-- <div class="savedate__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>-->
+
+    <!-- ТЕКСТ-ПРИГЛАШЕНИЕ -->
+    <p class="invite-text reveal" data-delay="1">
       Мы будем счастливы разделить этот особенный день с вами.
       С любовью приглашаем вас на нашу свадьбу!
     </p>
+    <!-- <button class="btn btn--ghost reveal" id="addToCalendarMini" type="button" data-delay="2">Добавить в календарь</button>-->
 
-    <div class="welcome__photos">
-      <!-- МЕСТО ПОД ФОТО 1 — пропишите путь в src (например ../photos/your-1.jpg) -->
-      <figure class="welcome__photo reveal" data-anim-type="from-left" data-delay="1">
-        <img src="" alt="Фотография 1" loading="lazy" data-anim-type="from-left">
-      </figure>
-      <!-- МЕСТО ПОД ФОТО 2 — пропишите путь в src -->
-      <figure class="welcome__photo reveal" data-anim-type="zoom-in" data-delay="2">
-        <img src="" alt="Фотография 2" loading="lazy" data-anim-type="zoom-in">
-      </figure>
-      <!-- МЕСТО ПОД ФОТО 3 — пропишите путь в src -->
-      <figure class="welcome__photo reveal" data-anim-type="from-right" data-delay="3">
-        <img src="" alt="Фотография 3" loading="lazy" data-anim-type="from-right">
-      </figure>
-    </div>
-  </section>
-
-  <!-- ================= ПРИГЛАШЕНИЕ В СЕРЕБРЯНОЙ РАМКЕ ================= -->
-  <section class="section section--frame" id="invitation">
-    <div class="frame reveal">
-      <div class="frame__paper">
-        <p class="frame__mono">В <i>&amp;</i> Ю</p>
-        <p class="frame__text">
-          Дорогие друзья!<br>
-          В этот день мы хотим быть рядом с самыми близкими.
-          Будем счастливы разделить с вами радость нашего праздника.
-        </p>
-        <p class="frame__date">28 · 08 · 2027</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ДАТА И ОБРАТНЫЙ ОТСЧЁТ ================= -->
-  <section class="section section--dark date" id="date">
-    <p class="eyebrow">сохраните эту дату</p>
-    <div class="bigdate reveal">
-      <span>28</span><span class="dot" aria-hidden="true"></span><span>08</span><span class="dot" aria-hidden="true"></span><span>27</span>
-    </div>
-    <p class="weekday reveal" data-delay="1">суббота · начало в 15:00</p>
-
-    <!-- Дата для отсчёта: 28 августа 2027, 15:00 по Москве -->
+    <!-- ОБРАТНЫЙ ОТСЧЁТ -->
     <div class="countdown reveal" id="countdown" data-date="2027-08-28T15:00:00+03:00" data-delay="2" aria-label="До свадьбы осталось">
-      <div class="countdown__cell" data-unit="weeks">
-        <span class="countdown__num">00</span>
-        <span class="countdown__label">недель</span>
-      </div>
-      <div class="countdown__cell" data-unit="days">
-        <span class="countdown__num">00</span>
-        <span class="countdown__label">дней</span>
-      </div>
-      <div class="countdown__cell" data-unit="hours">
-        <span class="countdown__num">00</span>
-        <span class="countdown__label">часов</span>
-      </div>
-      <div class="countdown__cell" data-unit="minutes">
-        <span class="countdown__num">00</span>
-        <span class="countdown__label">минут</span>
-      </div>
-      <div class="countdown__cell" data-unit="seconds">
-        <span class="countdown__num">00</span>
-        <span class="countdown__label">секунд</span>
-      </div>
+      <div class="countdown__cell" data-unit="weeks"><span class="countdown__num">00</span><span class="countdown__label">недель</span></div>
+      <div class="countdown__cell" data-unit="days"><span class="countdown__num">00</span><span class="countdown__label">дней</span></div>
+      <div class="countdown__cell" data-unit="hours"><span class="countdown__num">00</span><span class="countdown__label">часов</span></div>
+      <div class="countdown__cell" data-unit="minutes"><span class="countdown__num">00</span><span class="countdown__label">минут</span></div>
+      <div class="countdown__cell" data-unit="seconds"><span class="countdown__num">00</span><span class="countdown__label">секунд</span></div>
     </div>
-    <p class="countdown__note reveal" data-delay="2">до нашего праздника</p>
-    <button class="btn btn--ghost reveal" id="addToCalendar" type="button" data-delay="3">Добавить в календарь</button>
+
+    <!-- сразу после таймера -->
+    <h2 class="invite__greeting reveal" data-delay="1">
+      <span>Дорогой</span>
+      <br>
+      <span>гость!</span>
+    </h2>
   </section>
 
-  <!-- ================= О НАС ================= -->
-  <section class="section section--light couple" id="couple">
-    <!-- ЗАМЕНИТЕ: рукописная надпись «Это любовь» -->
-    <img class="script-img reveal" src="../photos/43eeff_20261106120551.png" alt="Это любовь" loading="lazy">
-    <h2 class="couple__names reveal" data-delay="1">Валерия <em>&amp;</em> Юрий</h2>
-    <p class="body body--center reveal" data-delay="2">
-      Два сердца, одна история. Мы прошли вместе много дорог и теперь хотим
-      сказать друг другу самое важное «да».
+  <!-- ================= ПРИГЛАСИТЕЛЬНАЯ КАРТОЧКА ================= -->
+  <section class="section section--silk invite-card" id="invitation">
+    <div class="invite-card__inner reveal">
+      <div class="invite-card__hand" aria-hidden="true">
+        <img src="../photos/8dcfb1_20261106134624.png" alt="">
+      </div>
+      <div class="invite-card__paper">
+        <span class="invite-card__seal" aria-hidden="true"></span>
+        <p class="invite-card__text">
+          Мы рады сообщить вам, что 28.08.2027 состоится наша свадьба!
+          Пожалуйста, сохраните эту дату в своём календаре, ведь мы будем счастливы
+          разделить с вами этот особенный день.
+        </p>
+        <p class="invite-card__date">28.08.2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЭТО ЛЮБОВЬ ================= -->
+  <section class="section section--light love" id="love">
+    <h2 class="section-title reveal">Это любовь</h2>
+    <div class="love__photo reveal">
+      <img src="../photos/3de8ff_20261106120551.gif" alt="Валерия и Юрий" loading="lazy">
+      <span class="love__script" aria-hidden="true">это любовь</span>
+    </div>
+    <div class="love__portraits">
+      <figure class="love__portrait reveal" data-anim-type="from-left">
+        <img src="../photos/photo_y.jpg" alt="Юрий" loading="lazy">
+        <figcaption class="love__sign">Юрий</figcaption>
+      </figure>
+      <figure class="love__portrait reveal" data-anim-type="from-right" data-delay="1">
+        <img src="../photos/c45eaa_20261116152233.png" alt="Валерия" loading="lazy">
+        <figcaption class="love__sign">Валерия</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= НАША ИСТОРИЯ ================= -->
+  <section class="section section--light story" id="story">
+    <div class="story__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">НАША ИСТОРИЯ</h2>
+
+    <article class="story__row reveal">
+      <div class="story__media"><img src="../photos/4aff00_20261118170430.png" alt="" loading="lazy"></div>
+      <div class="story__text"><p>Наша история началась со встречи, которая навсегда изменила привычный ход жизни.</p></div>
+    </article>
+    <article class="story__row story__row--rev reveal" data-delay="1">
+      <div class="story__media"><img src="../photos/4d64da_20261118170406.png" alt="" loading="lazy"></div>
+      <div class="story__text"><p>С каждым днём мы становились ближе, собирая вместе маленькие моменты и мечты.</p></div>
+    </article>
+    <article class="story__row reveal" data-delay="1">
+      <div class="story__media"><img src="../photos/0b88ad_20261106194114.png" alt="" loading="lazy"></div>
+      <div class="story__text"><p>А теперь открываем новую главу нашей истории — уже как одна семья.</p></div>
+    </article>
+    <article class="story__row story__row--rev reveal" data-delay="2">
+      <div class="story__media"><img src="../photos/021094_20261118170413.png" alt="" loading="lazy"></div>
+      <div class="story__text"><p>Самое главное для нас — разделить этот особенный день с вами!</p></div>
+    </article>
+  </section>
+
+  <!-- ================= СОХРАНИТЕ ЭТОТ ДЕНЬ ================= -->
+  <section class="section section--light saveday" id="saveday">
+    <div class="saveday__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <p class="saveday__quote reveal">«Я люблю тебя до Луны… и обратно»</p>
+    <h2 class="section-title reveal">СОХРАНИТЕ ЭТОТ ДЕНЬ</h2>
+    <div class="saveday__rings reveal"><img src="../photos/2dc899_20261106120551.png" alt="Обручальные кольца" loading="lazy"></div>
+    <p class="saveday__text reveal" data-delay="1">
+      Самое главное для нас — разделить этот особенный день с вами.
+      Мы будем рады видеть каждого из вас. Ваше присутствие — лучший подарок.
     </p>
-
-    <div class="collage reveal" data-delay="2">
-      <div class="collage__frame">
-        <!-- ЗАМЕНИТЕ: живое фото или короткое видео пары -->
-        <img src="../photos/3de8ff_20261106120551.gif" alt="Валерия и Юрий" loading="lazy">
-      </div>
-      <p class="collage__caption">история, которая продолжается</p>
-    </div>
-
-    <p class="body body--center reveal" data-delay="1">
-      И этот день станет по-настоящему полным, только если рядом будете вы.
-    </p>
   </section>
 
-  <!-- ================= МЕСТО ================= -->
-  <section class="venue" id="venue">
-    <div class="venue__media">
-      <!-- ЗАМЕНИТЕ: фото площадки -->
-      <img src="../photos/ae183f_20261106080757.png" alt="Банкетный зал" loading="lazy">
+  <!-- ================= МЫ ЖДЁМ ВАС + КАЛЕНДАРЬ ================= -->
+  <section class="section section--light wait" id="wait">
+    <div class="wait__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">МЫ ЖДЁМ ВАС</h2>
+    <div class="calendar reveal" id="calendar" data-date="2027-08-28">
+      <div class="calendar__head"><span class="calendar__month">Август 2027</span></div>
+      <div class="calendar__weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="calendar__grid" id="calendarGrid"></div>
     </div>
-
-    <div class="venue__card reveal">
-      <p class="eyebrow">место встречи</p>
-      <!-- ЗАМЕНИТЕ: название и адрес площадки -->
-      <h2 class="h2">Загородный клуб<br><em>«Лесная усадьба»</em></h2>
-      <p class="body venue__address">
-        Московская область, Одинцовский район,
-        деревня Раздоры, Липовая аллея, 12
-      </p>
-      <p class="venue__time">сбор гостей — 15:00</p>
-      <a class="btn btn--dark" href="https://yandex.ru/maps/?text=%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D1%83%D0%B1%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0" target="_blank" rel="noopener">Открыть на карте</a>
-      <p class="venue__note">Для гостей организован трансфер — детали пришлём ближе к дате.</p>
-    </div>
+    <p class="wait__date reveal" data-delay="1">28 августа 2027 · суббота · 15:00</p>
   </section>
 
-  <!-- ================= ПРОГРАММА ДНЯ ================= -->
-  <section class="section section--dark timeline" id="timeline">
-    <!-- ЗАМЕНИТЕ: декоративное изображение колец (можно убрать) -->
-    <img class="rings reveal" src="../photos/2dc899_20261106120551.png" alt="" loading="lazy">
-    <p class="eyebrow reveal" data-delay="1">программа дня</p>
-    <h2 class="h2 h2--light reveal" data-delay="1">Хроника вечера</h2>
-
-    <ol class="timeline__list">
-      <li class="timeline__item reveal">
-        <span class="timeline__time">15:00</span>
-        <div class="timeline__body"><b>Сбор гостей</b><small>welcome-зона, шампанское и первые кадры</small></div>
-      </li>
-      <li class="timeline__item reveal" data-delay="1">
-        <span class="timeline__time">16:00</span>
-        <div class="timeline__body"><b>Церемония</b><small>самое важное «да» в этот день</small></div>
-      </li>
-      <li class="timeline__item reveal" data-delay="1">
-        <span class="timeline__time">17:00</span>
-        <div class="timeline__body"><b>Фуршет</b><small>лёгкие закуски, музыка и фотографии</small></div>
-      </li>
-      <li class="timeline__item reveal" data-delay="2">
-        <span class="timeline__time">18:30</span>
-        <div class="timeline__body"><b>Банкет</b><small>ужин, тосты и танцы до ночи</small></div>
-      </li>
-      <li class="timeline__item reveal" data-delay="2">
-        <span class="timeline__time">23:00</span>
-        <div class="timeline__body"><b>Финал вечера</b><small>объятия и обещание встретиться снова</small></div>
-      </li>
-    </ol>
+  <!-- ================= КОНТАКТЫ ================= -->
+  <section class="section section--light contacts" id="contacts">
+    <div class="contacts__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">Контакты</h2>
+    <p class="contacts__text reveal">Если у вас возникнут вопросы, пожалуйста, свяжитесь с нами по номеру ниже:</p>
+    <a class="contacts__phone reveal" href="tel:+79000000000">+7-900-000-00-00</a>
   </section>
 
   <!-- ================= ДРЕСС-КОД ================= -->
   <section class="section section--light dress" id="dresscode">
-    <p class="eyebrow reveal">дресс-код</p>
-    <h2 class="h2 reveal" data-delay="1">Чёрный, белый<br>и немного серебра</h2>
-    <p class="body reveal" data-delay="2">
-      Нам будет очень приятно, если вы поддержите палитру нашего вечера.
+    <div class="dress__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">Дресс-код</h2>
+    <p class="body body--center reveal" data-delay="1">
+      Будем благодарны, если при выборе нарядов на наше торжество вы придержитесь следующей палитры.
       Формат — black tie optional: вечерние платья и костюмы.
     </p>
-    <div class="swatches reveal" data-delay="2" aria-label="Палитра вечера">
-      <span class="swatch" style="--c:#141210" title="Чёрный"></span>
-      <span class="swatch" style="--c:#f7f4ef" title="Белый"></span>
-      <span class="swatch" style="--c:#8a847b" title="Графит"></span>
-      <span class="swatch" style="--c:#c9c4bc" title="Серебро"></span>
+    <div class="dress__palette reveal" data-delay="2" aria-label="Палитра вечера">
+      <span class="swatch" style="--c:#f3ecdd" title="светло-бежевый"></span>
+      <span class="swatch" style="--c:#c9c4bc" title="серебро"></span>
+      <span class="swatch" style="--c:#8a847b" title="графит"></span>
+      <span class="swatch" style="--c:#3a3530" title="тёмный"></span>
+      <span class="swatch" style="--c:#111111" title="чёрный"></span>
     </div>
   </section>
 
-  <!-- ================= ДЕТАЛИ ================= -->
-  <section class="section section--light details" id="details">
-    <!-- ЗАМЕНИТЕ: декоративная записка (можно убрать) -->
-    <div class="note-wrap reveal">
-      <img class="note" src="../photos/8dcfb1_20261106134624.png" alt="" loading="lazy">
-      <p class="note__text"><span class="note__mono">В <i>&amp;</i> Ю</span><span class="note__date">28 · 08 · 2027</span></p>
+  <!-- ================= ОБРАТНЫЙ ОТСЧЁТ + RSVP ================= -->
+  <section class="section section--light rsvp" id="rsvp">
+    <div class="rsvp__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">До нашего дня осталось</h2>
+    <div class="countdown countdown--lg reveal" id="countdown2" data-date="2027-08-28T15:00:00+03:00" data-delay="1" aria-label="До свадьбы осталось">
+      <div class="countdown__cell" data-unit="weeks"><span class="countdown__num">00</span><span class="countdown__label">недель</span></div>
+      <div class="countdown__cell" data-unit="days"><span class="countdown__num">00</span><span class="countdown__label">дней</span></div>
+      <div class="countdown__cell" data-unit="hours"><span class="countdown__num">00</span><span class="countdown__label">часов</span></div>
+      <div class="countdown__cell" data-unit="minutes"><span class="countdown__num">00</span><span class="countdown__label">минут</span></div>
+      <div class="countdown__cell" data-unit="seconds"><span class="countdown__num">00</span><span class="countdown__label">секунд</span></div>
     </div>
 
-    <p class="eyebrow reveal" data-delay="1">детали</p>
-    <h2 class="h2 reveal" data-delay="1">Несколько просьб</h2>
-
-    <ul class="details__list">
-      <li class="details__item reveal">
-        <b>Вместо цветов</b>
-        <p>Просим не дарить нам букеты — мы не успеем насладиться их красотой.
-        Будем рады бутылке хорошего вина для нашей коллекции.</p>
-      </li>
-      <li class="details__item reveal" data-delay="1">
-        <b>О подарках</b>
-        <p>Самый ценный подарок — ваше присутствие. Если захочется большего,
-        будем благодарны за вклад в наше свадебное путешествие.</p>
-      </li>
-      <li class="details__item reveal" data-delay="1">
-        <b>Тосты и сюрпризы</b>
-        <p>Если вы готовите поздравление, напишите нам заранее — мы согласуем
-        тайминг, чтобы вечер прошёл легко и красиво.</p>
-      </li>
-    </ul>
-  </section>
-
-  <!-- ================= АНКЕТА ГОСТЯ ================= -->
-  <section class="section section--dark rsvp" id="rsvp">
-    <img class="envelope reveal" src="../photos/9cdd00_20261106120551.png" alt="" loading="lazy">
-    <p class="eyebrow reveal" data-delay="1">анкета гостя</p>
-    <h2 class="h2 h2--light reveal" data-delay="1">Будете с нами?</h2>
-    <p class="body body--light reveal" data-delay="2">
-      Пожалуйста, ответьте до 1 августа 2027 года — так мы сможем позаботиться
-      о каждом госте.
-    </p>
-
-    <!--
-      ОТПРАВКА ОТВЕТОВ:
-      По умолчанию ответ сохраняется в браузере гостя (localStorage).
-      Чтобы получать ответы на почту или в Telegram, вставьте ссылку сервиса
-      (Formspree, Getform, Google Apps Script) в RSVP_ENDPOINT в файле js/script.js.
-    -->
+    <h3 class="rsvp__title reveal" data-delay="1">Пожалуйста, подтвердите своё участие до 01.01.2027</h3>
     <form class="form" id="rsvpForm" novalidate>
       <div class="field">
         <label class="field__label" for="rsvpName">Ваше имя и фамилия</label>
-        <input class="input" id="rsvpName" name="name" type="text" autocomplete="name" placeholder="Анна Иванова" required>
+        <input class="input" id="rsvpName" name="name" type="text" autocomplete="name" required>
       </div>
-
       <div class="field">
-        <span class="field__label">Вы будете с нами?</span>
-        <div class="segmented">
-          <label><input type="radio" name="attend" value="yes" required><span>Да, с радостью</span></label>
-          <label><input type="radio" name="attend" value="no"><span>К сожалению, нет</span></label>
-        </div>
+        <label class="field__label" for="rsvpMessage">Сообщение жениху и невесте</label>
+        <textarea class="textarea" id="rsvpMessage" name="wishes" rows="3"></textarea>
       </div>
+      <button class="btn btn--dark form__submit" type="submit">Подтвердить</button>
+      <label class="check"><input type="checkbox" name="moneyGift"><span>денежный подарок</span></label>
+    </form>
 
-      <div class="field">
-        <label class="field__label" for="rsvpCompanion">С кем вы придёте?</label>
-        <input class="input" id="rsvpCompanion" name="companion" type="text" placeholder="Имя спутника или «буду один / одна»">
+    <!-- ПОДРОБНАЯ АНКЕТА ГОСТЯ -->
+    <div class="guestform reveal" data-delay="1">
+      <h3 class="guestform__title">Анкета гостя</h3>
+      <div class="field"><label class="field__label">Вы будете с нами?</label>
+        <div class="segmented"><label><input type="radio" name="attend" value="yes"><span>Да, с радостью</span></label><label><input type="radio" name="attend" value="no"><span>К сожалению, нет</span></label></div>
       </div>
-
-      <div class="field">
-        <span class="field__label">Предпочтения по напиткам</span>
-        <div class="chips">
-          <label class="chip"><input type="checkbox" name="drinks" value="Вино"><span>Вино</span></label>
-          <label class="chip"><input type="checkbox" name="drinks" value="Шампанское"><span>Шампанское</span></label>
-          <label class="chip"><input type="checkbox" name="drinks" value="Виски"><span>Виски</span></label>
-          <label class="chip"><input type="checkbox" name="drinks" value="Джин"><span>Джин</span></label>
-          <label class="chip"><input type="checkbox" name="drinks" value="Безалкогольное"><span>Без алкоголя</span></label>
-        </div>
+      <div class="field"><label class="field__label" for="rsvpCompanion">С кем вы придёте?</label><input class="input" id="rsvpCompanion" name="companion"></div>
+      <div class="field"><label class="field__label">Трансфер</label>
+        <div class="segmented"><label><input type="radio" name="transfer" value="yes"><span>Нужен</span></label><label><input type="radio" name="transfer" value="no"><span>Не нужен</span></label></div>
       </div>
-
-      <div class="field">
-        <label class="field__label" for="rsvpWishes">Пожелания и аллергии</label>
-        <textarea class="textarea" id="rsvpWishes" name="wishes" rows="3" placeholder="Всё, о чём нам важно знать"></textarea>
+      <div class="field"><label class="field__label">Предпочтения по еде</label>
+        <div class="chips"><label class="chip"><input type="checkbox" name="food" value="мясо"><span>Мясо</span></label><label class="chip"><input type="checkbox" name="food" value="рыба"><span>Рыба</span></label><label class="chip"><input type="checkbox" name="food" value="вегетарианское"><span>Вегетарианское</span></label></div>
       </div>
-
-      <button class="btn btn--light form__submit" type="submit">Отправить ответ</button>
-      <p class="form__note">Ответы принимаются до 1 августа 2027 года</p>
+      <div class="field"><label class="field__label">Алкоголь</label>
+        <div class="chips"><label class="chip"><input type="checkbox" name="drinks" value="Вино"><span>Вино</span></label><label class="chip"><input type="checkbox" name="drinks" value="Шампанское"><span>Шампанское</span></label><label class="chip"><input type="checkbox" name="drinks" value="Безалкогольное"><span>Без алкоголя</span></label></div>
+      </div>
+      <div class="field"><label class="field__label">Будет ли ребёнок?</label>
+        <div class="segmented"><label><input type="radio" name="child" value="yes"><span>Да</span></label><label><input type="radio" name="child" value="no"><span>Нет</span></label></div>
+      </div>
     </form>
 
     <div class="thanks" id="thanks" hidden aria-live="polite">
       <p class="thanks__title" id="thanksTitle">Спасибо!</p>
       <p class="thanks__text" id="thanksText"></p>
-      <button class="btn btn--ghost" id="addToCalendar2" type="button">Добавить в календарь</button>
     </div>
+  </section>
+
+  <!-- ================= СВАДЕБНОЕ РАСПИСАНИЕ ================= -->
+  <section class="section section--light schedule" id="schedule">
+    <div class="schedule__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">Свадебное расписание</h2>
+
+    <div class="schedule__track" id="scheduleTrack">
+      <!-- вертикальная изогнутая линия + цветная полоска + бегущее сердечко -->
+      <svg class="schedule__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="schedule__line" id="schedLine" pathLength="1"
+              d="M50,2 C 78,18 22,30 50,50 C 78,70 22,82 50,98"
+              fill="none" vector-effect="non-scaling-stroke"/>
+        <path class="schedule__progress" id="schedProgress" pathLength="1"
+              d="M50,2 C 78,18 22,30 50,50 C 78,70 22,82 50,98"
+              fill="none" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span class="schedule__heart" id="schedHeart" aria-hidden="true">&#9829;</span>
+
+      <ol class="schedule__items">
+        <li class="schedule__item reveal" data-icon="rings">
+          <span class="schedule__icon" aria-hidden="true">&#9813;</span>
+          <span class="schedule__time">12:00</span>
+          <b>Торжественная регистрация</b>
+          <p>Наша регистрация пройдёт в залах ЗАГСа, приглашаем всех разделить с нами такой торжественный момент.</p>
+        </li>
+        <li class="schedule__item reveal" data-icon="glass" data-delay="1">
+          <span class="schedule__icon" aria-hidden="true">&#9749;</span>
+          <span class="schedule__time">14:00</span>
+          <b>Фуршет</b>
+          <p>Время пролетит незаметно за фуршетом и лёгкими закусками.</p>
+        </li>
+        <li class="schedule__item reveal" data-icon="photo" data-delay="1">
+          <span class="schedule__icon" aria-hidden="true">&#128247;</span>
+          <span class="schedule__time">15:00</span>
+          <b>Фотосессия</b>
+          <p>Снимем вместе самые яркие кадры этого дня.</p>
+        </li>
+        <li class="schedule__item reveal" data-icon="dinner" data-delay="2">
+          <span class="schedule__icon" aria-hidden="true">&#127869;</span>
+          <span class="schedule__time">17:00</span>
+          <b>Праздничный банкет</b>
+          <p>Здесь пройдёт наш праздничный банкет: ужин, тосты и танцы.</p>
+        </li>
+        <li class="schedule__item reveal" data-icon="fireworks" data-delay="2">
+          <span class="schedule__icon" aria-hidden="true">&#127878;</span>
+          <span class="schedule__time">23:00</span>
+          <b>Окончание праздничного дня</b>
+          <p>Даже такой день может закончиться с объятиями и обещанием встретиться снова.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= КАРТА ================= -->
+  <section class="section section--light venue" id="venue">
+    <div class="venue__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
+    <h2 class="section-title reveal">Загородный клуб «Лесная усадьба»</h2>
+    <p class="body body--center reveal" data-delay="1">Московская область, Одинцовский район, деревня Раздоры, Липовая аллея, 12</p>
+    <div class="venue__map reveal" data-delay="1">
+      <!-- Яндекс.Карты или статичная карта. Вставьте iframe Яндекс.Карт или <img>. -->
+      <iframe title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://yandex.ru/map-widget/v1/?text=%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D1%83%D0%B1%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0"></iframe>
+    </div>
+    <a class="btn btn--dark" href="https://yandex.ru/maps/?text=%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D1%83%D0%B1%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0" target="_blank" rel="noopener">Открыть на карте</a>
   </section>
 
   <!-- ================= ПОДВАЛ ================= -->
   <footer class="footer">
-    <div class="monogram"><span>В <i>&amp;</i> Ю</span></div>
-    <p class="footer__names">Валерия <em>&amp;</em> Юрий</p>
+    <p class="footer__names">Валерия &amp; Юрий</p>
     <p class="footer__date">28 · 08 · 2027</p>
-    <button class="footer__share" id="shareBtn" type="button">Поделиться приглашением</button>
-    <p class="footer__note">с любовью и нетерпением ждём встречи</p>
   </footer>
 
 </div>

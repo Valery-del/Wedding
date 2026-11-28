@@ -68,7 +68,7 @@ body::after{
 .section--dark{background:#0b0b0b;color:#f3f0ea}
 .section--light{
   background-color:#f6f3ee;
-  background-image:url("../photos/0a318e_20261106120551.png");
+  background-image:url("../photos/fon.png");
   background-size:cover;
   background-position:center;
   color:var(--ink);
@@ -480,27 +480,28 @@ body::after{
 }
 .countdown__num{
   display:block;
-  font-family:var(--serif);
+  font-family:'Particiana', 'Patriciana', serif !important;
   font-weight:300;
-  font-size:clamp(23px,7vw,34px);
-  line-height:1;
+  font-size:clamp(32px, 6.5vw, 56px) !important; /* оптимальный размер цифр для одной строки */
+  line-height:1 !important;
   letter-spacing:.02em;
   font-variant-numeric:tabular-nums;
 }
 .countdown__label{
   display:block;
-  margin-top:9px;
-  font-size:7.5px;
-  letter-spacing:.13em;
+  margin-top:32px;
+  font-size:clamp(10px, 2vw, 15px) !important; /* аккуратные подписи без переносов */
+  font-family:'Particiana', 'Patriciana', serif !important;
   text-transform:uppercase;
-  color:#8f8a83;
+  letter-spacing:.08em; /* небольшой воздух между буквами */
+  color:rgb(0, 0, 0);
 }
 .countdown__note{
   margin:0 0 32px;
-  font-family:var(--serif);
-  font-style:italic;
+  font-family:'Patriciana';
+  /*font-style:italic;*/
   font-size:15px;
-  color:#a8a29a;
+  color:rgb(0, 0, 0);
 }
 
 /* =========================================================
@@ -985,3 +986,301 @@ video.wp-ss-trailer{
   .reveal{opacity:1;transform:none}
 }
 
+
+/* =========================================================
+   ЛОКАЛЬНЫЕ ШРИФТЫ (папка fonts)
+   ========================================================= */
+@font-face{font-family:'Montserrat';src:url(../fonts/Montserrat-normal-400-cyrillic-79ee104ccf.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(../fonts/Montserrat-normal-400-latin-e56e84e540.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(../fonts/Montserrat-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(../fonts/Montserrat-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(../fonts/Montserrat-800.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'CormorantInfant';src:url(../fonts/CormorantInfant-Light.woff) format('woff');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Patriciana';src:url(../fonts/Patriciana.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Rotonda';src:url(../fonts/Rotonda.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'RotondaC';src:url(../fonts/RotondaC.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Betmo';src:url(../fonts/Betmo.otf) format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'TildaSans';src:url(../fonts/TildaSans-L.ttf) format('truetype');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'TildaSans';src:url(../fonts/TildaSans-R.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lobster';src:url(../fonts/Lobster-normal-400-latin-9205197f73.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+/* каллиграфия */
+@font-face{font-family:'annabelle';src:url(../fonts/annabelle.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'heinrichscript';src:url(../fonts/heinrichscript.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Zing';src:url(../fonts/Zing.woff) format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Particiana';src: url(../fonts/Patriciana.woff) format('woff');letter-spacing: normal;animation-delay: 0.7s;text-align: left;}
+/* =========================================================
+   СВЕТЛАЯ МИНИМАЛИСТИЧНАЯ ТЕМА (в духе invent)
+   ========================================================= */
+:root{
+  --font-sans:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  --font-serif:'CormorantInfant','Patriciana','Cormorant Garamond',Georgia,serif;
+  --font-script:'annabelle','heinrichscript','Lobster',cursive;
+  --ink:#1c1a17;
+  --muted:#6b665f;
+  --line:rgba(0,0,0,.12);
+  --paper:#fff;
+  --page-bg:#fff;
+}
+body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
+.page{background:var(--page-bg);max-width:560px;box-shadow:none}
+
+/* белый квадрат как фон (fon.png) */
+.section--light{
+  background-color:#fff;
+  background-image:url("../photos/fon.png");
+  background-repeat:repeat;
+  color:var(--ink);
+}
+.section--dark{background:#0b0b0b;color:#f3f0ea}
+
+/* тонкие крупные заголовки */
+.section-title{
+  font-family:var(--font-serif);
+  font-weight:300;
+  letter-spacing:.06em;
+  font-size:clamp(22px,5.4vw,30px);
+  line-height:1.15;
+  text-align:center;
+  margin:0 0 26px;
+  color:var(--ink);
+  text-transform:uppercase;
+}
+.savedate__title{
+  font-family:'Particiana';font-weight:300;font-size: 68px;
+  text-align:center;margin:0 0 24px;color:rgb(0, 0, 0);
+}
+.body--center{text-align:center;color:var(--muted);max-width:34ch;margin-left:auto;margin-right:auto}
+
+/* каллиграфические акценты */
+.love__script,.saveday__quote,.love__sign,.hero__note,.story__text p{font-family:var(--font-serif)}
+.love__script,.saveday__quote{font-family:var(--font-script);color:var(--muted)}
+
+/* ================= волнообразные / шёлковые разделители ================= */
+.savedate__sep,.story__sep,.saveday__sep,.wait__sep,.contacts__sep,.dress__sep,.rsvp__sep,.schedule__sep,.venue__sep,.wait__sep{
+  display:block;line-height:0;overflow:hidden;margin:26px 0;color:#fff;
+}
+.savedate__sep img,.story__sep img,.saveday__sep img,.wait__sep img,.contacts__sep img,.dress__sep img,.rsvp__sep img,.schedule__sep img,.venue__sep img{
+  width:100%;height:34px;display:block;
+}
+
+/* ================= ВЕРХНЯЯ ПАНЕЛЬ ================= */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;gap:12px;
+}
+.topbar__left{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;
+  font-size:11px;line-height:1;transition:background .25s ease,transform .25s ease;
+}
+.icon-btn:hover{background:#f4f1ec;transform:translateY(-1px)}
+#menuBtn{display:inline-flex;flex-direction:column;gap:3px}
+#menuBtn span{display:block;width:15px;height:1px;background:var(--ink)}
+.btn--pill{border-radius:999px;padding:10px 18px;font-size:12px;letter-spacing:.04em}
+
+/* ================= SAVE THE DATE ================= */
+.savedate{padding-bottom:36px}
+.savedate__photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px;align-items:stretch}
+.savedate__photo{
+  position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:0;background:#eee;
+  opacity:0;transform:scale(1.08);transition:none;will-change:transform,opacity;
+}
+.savedate__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;filter:grayscale(1) contrast(1.02)}
+/* фото: zoom-out ~0.5s, каскад слева направо */
+.savedate__photo.is-in{animation:savedatePhotoZoomOut .5s cubic-bezier(.215,.61,.355,1) var(--sd-delay,0s) both}
+@keyframes savedatePhotoZoomOut{0%{opacity:0;transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+
+/* БЛЕСК: световой блик по поверхности (data-shine, по мотивам triggerSsShine invent) */
+.savedate__photo::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:0;
+  background-image:linear-gradient(var(--tg-shine-angle,115deg),transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);
+  background-size:250% 100%;background-position:-120% 0;background-repeat:no-repeat;
+  opacity:0;
+}
+.savedate__photo.is-in::after{opacity:1;animation:savedateShineSweep 1.4s ease-out var(--sd-delay,0s) both}
+.savedate__photo[data-shine="right"].is-in::after{--tg-shine-angle:115deg}
+.savedate__photo[data-shine="left"].is-in::after{--tg-shine-angle:115deg;animation-direction:reverse}
+.savedate__photo[data-shine="down"].is-in::after{--tg-shine-angle:90deg}
+.savedate__photo[data-shine="up"].is-in::after{--tg-shine-angle:90deg;animation-direction:reverse}
+@keyframes savedateShineSweep{0%{background-position:-120% 0;opacity:0}15%{opacity:1}100%{background-position:220% 0;opacity:0}}
+
+/* крупная тонкая белая цифра по центру + снизу вверх + блеск */
+.savedate__num{
+  position:absolute;left:0;right:0;bottom:0;top:auto;inset:auto 0 0;z-index:3;
+  display:flex;align-items:flex-end;justify-content:center;
+  margin:0;padding:0 0 clamp(8px,2.5vw,16px);pointer-events:none;
+  font-family:'Patriciana',var(--font-serif);font-weight:400;
+  font-size:clamp(30px,13vw,57px);line-height:1;letter-spacing:normal;text-align:center;
+  /* белая + блеск через background-clip:text */
+  color:transparent;
+  background:linear-gradient(115deg,
+    rgba(255,255,255,.72) 0%, rgba(255,255,255,.98) 42%,
+    rgba(255,255,255,.55) 50%, rgba(255,255,255,.98) 58%, rgba(255,255,255,.72) 100%);
+  background-size:220% 100%;background-position:120% 0;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 2px 10px rgba(0,0,0,.45));
+  opacity:0;transform:translateY(26px);will-change:transform,opacity,background-position;
+  transition:none;
+}
+/* цифра: снизу вверх ~0.7s + блеск (чуть позже фото); data-anim-type="from-bottom" data-anim-delay="0.7" data-shine="right" */
+.savedate__num.is-in{
+  animation:
+    savedateNumUp 0.7s cubic-bezier(.215,.61,.355,1) var(--num-delay,0s) both,
+    savedateShine 1.5s ease var(--num-delay,0s) both;
+}
+@keyframes savedateNumUp{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes savedateShine{0%{background-position:120% 0}100%{background-position:-20% 0}}
+.savedate__names{text-align:center;letter-spacing:.2em;font-family:'TildaSans',var(--font-sans);font-size:20pt;line-height:2em;font-weight:400;margin:34px -14% 18px;color:#000!important;text-transform:uppercase}
+.savedate__names span{font-family:var(--font-script);color:var(--muted);margin:0 4px}
+.invite-text{text-align:center;color:rgb(0, 0, 0);margin:34px auto 16px;line-height:1.5em; font-family: 'TildaSans',var(--font-sans);font-size: 15pt;}
+
+/* ================= ОБРАТНЫЙ ОТСЧЁТ ================= */
+.countdown{display:flex;justify-content:center;gap:clamp(8px,3vw,18px);margin:20px auto 0;flex-wrap:wrap}
+.countdown__cell{display:flex;flex-direction:column;align-items:center;min-width:54px}
+.countdown__num{font-family:var(--font-serif);font-weight:300;font-size:clamp(22px,6vw,34px);line-height:1;color:var(--ink)}
+.countdown__label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.countdown--lg .countdown__num{font-size:clamp(28px,7vw,44px)}
+
+/* заголовок сразу после таймера: аккуратный сбалансированный отступ 40–60px */
+.invite__greeting{
+  font-family:'Patriciana';font-weight:300;
+  font-size:39.16px;line-height:1.15;letter-spacing:0em;
+  text-align:center;color:rgb(0, 0, 0);text-transform:uppercase;
+  margin:48px auto 0;max-width:34ch;
+}
+
+/* ================= ПРИГЛАСИТЕЛЬНАЯ КАРТОЧКА ================= */
+.section--silk{background:#0b0b0b;background-image:none;color:#f3f0ea;position:relative;overflow:hidden;
+  background-size:cover;background-position:center;}
+.section--silk::before{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.05),transparent 60%),
+    linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.55));pointer-events:none;}
+.invite-card__inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 0}
+.invite-card__hand{width:min(52vw,220px);filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.invite-card__hand img{width:100%;display:block}
+.invite-card__paper{
+  position:relative;max-width:420px;margin:0 auto;padding:34px 26px 28px;
+  background:#fff;color:#1c1a17;border-radius:6px;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+.invite-card__seal{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  width:30px;height:30px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#b33a2e 0%,#7a1f18 70%,#5a1610 100%);
+  box-shadow:0 4px 10px rgba(0,0,0,.4);
+}
+.invite-card__seal::after{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.invite-card__text{font-family:var(--font-serif);font-size:15px;line-height:1.55;margin:0 0 14px}
+.invite-card__date{letter-spacing:.2em;color:var(--muted);font-size:12px;margin:0}
+
+/* ================= ЭТО ЛЮБОВЬ ================= */
+.love__photo{position:relative;border-radius:8px;overflow:hidden;margin:0 0 22px;aspect-ratio:4/5;background:#eee}
+.love__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02)}
+.love__script{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(28px,9vw,52px);color:rgba(255,255,255,.82);text-shadow:0 2px 14px rgba(0,0,0,.5);
+  transform:rotate(-8deg);pointer-events:none;
+}
+.love__portraits{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.love__portrait{margin:0;text-align:center}
+.love__portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;filter:grayscale(1) contrast(1.02)}
+.love__sign{font-family:var(--font-script);font-size:22px;margin-top:10px;color:var(--ink)}
+
+/* ================= НАША ИСТОРИЯ ================= */
+.story__row{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:22px 0}
+.story__row--rev .story__media{order:2}
+.story__media{border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:#eee}
+.story__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02)}
+.story__text p{font-family:var(--font-serif);font-size:16px;line-height:1.5;color:var(--ink);margin:0}
+
+/* ================= СОХРАНИТЕ ЭТОТ ДЕНЬ ================= */
+.saveday{text-align:center}
+.saveday__quote{font-size:clamp(18px,4.5vw,24px);color:var(--muted);margin:0 0 14px;font-style:italic}
+.saveday__rings{max-width:220px;margin:18px auto}
+.saveday__rings img{width:100%;display:block}
+.saveday__text{color:var(--muted);max-width:34ch;margin:14px auto 0;line-height:1.55}
+
+/* ================= КАЛЕНДАРЬ ================= */
+.calendar{max-width:360px;margin:0 auto;border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.calendar__head{text-align:center;margin-bottom:12px;font-family:var(--font-serif);font-size:18px;letter-spacing:.04em}
+.calendar__weekdays,.calendar__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.calendar__weekdays{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.calendar__grid span{padding:7px 0;font-size:13px;border-radius:8px}
+.calendar__grid .muted{color:#c9c4bc}
+.calendar__grid .today{background:#f4f1ec}
+.calendar__grid .mark{
+  background:#fff;color:#b33a2e;position:relative;font-weight:600;
+}
+.calendar__grid .mark::after{content:"♥";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;color:rgba(179,58,46,.5)}
+.wait__date{text-align:center;color:var(--muted);letter-spacing:.06em;margin-top:14px}
+
+/* ================= КОНТАКТЫ ================= */
+.contacts{text-align:center}
+.contacts__text{color:var(--muted);max-width:34ch;margin:0 auto 14px}
+.contacts__phone{font-family:var(--font-serif);font-size:clamp(20px,5vw,26px);color:var(--ink);text-decoration:none;letter-spacing:.04em}
+
+/* ================= ДРЕСС-КОД ================= */
+.dress{text-align:center}
+.dress__palette{display:flex;justify-content:center;gap:12px;margin:20px auto 0;flex-wrap:wrap}
+.swatch{width:34px;height:34px;border-radius:50%;background:var(--c);border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+
+/* ================= АНКЕТА ================= */
+.guestform{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}
+.guestform__title{font-family:var(--font-serif);font-weight:300;text-align:center;margin:0 0 16px}
+.check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);cursor:pointer}
+
+/* ================= СВАДЕБНОЕ РАСПИСАНИЕ + СЕРДЕЧКО ================= */
+.schedule{--sched-color:#b33a2e;}
+.schedule__track{position:relative;margin:30px auto;padding:10px 0 10px 0;max-width:520px;min-height:60vh}
+.schedule__svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.schedule__line{stroke:var(--line);stroke-width:1.4;stroke-dasharray:none}
+.schedule__progress{
+  stroke:var(--sched-color);stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .08s linear;
+}
+/* цветная полоска рядом с линией уже часть svg; дополнительно слева */
+.schedule__heart{
+  position:absolute;left:50%;top:0;z-index:3;transform:translate(-50%,-50%);
+  font-size:20px;color:var(--sched-color);pointer-events:none;
+  filter:drop-shadow(0 2px 5px rgba(179,58,46,.45));
+  transition:filter .2s ease;will-change:left,top;transform-origin:center;
+}
+.schedule__items{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.schedule__item{
+  position:relative;display:grid;grid-template-columns:34px 1fr;column-gap:14px;row-gap:4px;
+  padding:18px 0 18px 46px;border-bottom:1px solid var(--line);
+}
+.schedule__item:last-child{border-bottom:0}
+.schedule__icon{
+  position:absolute;left:0;top:18px;width:30px;height:30px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--sched-color);
+}
+.schedule__time{grid-column:2;font-family:var(--font-serif);font-size:18px;color:var(--sched-color);letter-spacing:.04em}
+.schedule__item b{grid-column:2;font-weight:600;color:var(--ink);font-size:15px}
+.schedule__item p{grid-column:2;margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+
+/* ================= КАРТА ================= */
+.venue{text-align:center}
+.venue__map{margin:20px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#eee}
+.venue__map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1)}
+
+/* ================= ПОДВАЛ ================= */
+.footer{text-align:center;padding:46px 24px;border-top:1px solid var(--line);background:#fff;color:var(--ink)}
+.footer__names{font-family:var(--font-script);font-size:24px;margin:0 0 8px}
+.footer__date{color:var(--muted);letter-spacing:.18em;font-size:12px;margin:0}
+
+/* ================= кнопки ================= */
+.btn{border-radius:999px}
+.btn--ghost{border-color:var(--line);color:var(--ink);background:transparent}
+.btn--dark{background:#1c1a17;border-color:#1c1a17;color:#fff}
+
+/* ================= мобильное ================= */
+@media (max-width:480px){
+  .savedate__photos{gap:7px}
+  .story__row{grid-template-columns:1fr 1fr;gap:12px}
+  .schedule__item{padding-left:42px}
+  .schedule__icon{left:0}
+  .hero__open{width:100%}
+}
