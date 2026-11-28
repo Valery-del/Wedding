@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 60" preserveAspectRatio="none">
+  <path d="M0,0 C200,0 200,35 600,35 C1000,35 1000,0 1200,0 L1200,60 L0,60 Z" fill="currentColor"/>
+</svg>
