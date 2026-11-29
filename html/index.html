@@ -94,16 +94,15 @@
        Готовый разделитель photos/arch.svg, 100% ширины, без обрезки (preserveAspectRatio=none).
        Путь можно заменить на свой [имя_файла_арки.png].
   =============================================================================================== -->
-  <div class="arch-sep arch-sep--top" aria-hidden="true">
-    <img src="../photos/arch.svg" alt="" data-anim-type="none"><!-- МЕСТО: [имя_файла_арки.png] -->
-  </div>
-
-  <!-- ================= ПРИГЛАСИТЕЛЬНАЯ КАРТОЧКА / КАРТОЧКА В РУКЕ =================
+    <!-- ================= ПРИГЛАСИТЕЛЬНАЯ КАРТОЧКА / КАРТОЧКА В РУКЕ =================
        Секция 100% ширины, чёрный шёлк/бархат + рука в белой перчатке с конвертом.
        Фоновое изображение: [имя_файла_руки_с_карточкой.jpg], background-size:cover; background-position:center.
        Путь пропишете сами (сейчас оставлено место; есть photos/8dcfb1_20261106134624.png как пример).
   =========================================================================================== -->
   <section class="section section--silk invite-card invite-card--photo" id="invitation">
+    <div class="arch-sep arch-sep--top" aria-hidden="true">
+    <img src="../photos/arch.svg" alt="" data-anim-type="none"><!-- МЕСТО: [имя_файла_арки.png] -->
+  </div>
     <div class="invite-card__inner reveal">
       <!-- фото в полный рост, пропорционально, без обрезки сверху/снизу; путь НЕ меняем -->
       <img class="invite-card__photo" src="/Users/valery/Desktop/WEdDING/photos/a807ea_20261106120550.png" alt="Пригласительная карточка в руке" width="1086" height="1448">
@@ -114,15 +113,15 @@
         разделить с вами этот особенный день.
       </p>
     </div>
+      <div class="arch-sep arch-sep--bottom" aria-hidden="true">
+    <img src="../photos/arch.svg" alt="" data-anim-type="none">
+  </div>
   </section>
 
   <!-- ================= ФИГУРНЫЙ ПЕРЕХОД: нижний дугообразный край (dark -> light) =================
        Плавный дугообразный переход к следующей светлой секции. arch.svg 100% ширины, без обрезки.
   ============================================================================================= -->
-  <div class="arch-sep arch-sep--bottom" aria-hidden="true">
-    <img src="../photos/arch.svg" alt="" data-anim-type="none">
-  </div>
-
+  
   <!-- ================= НОВАЯ СЕКЦИЯ ПОСЛЕ НИЖНЕЙ БЕЛОЙ АРКИ =================
        Два подблока. Другие блоки не затрагиваются. -->
   <section class="section loveblock" id="loveSplit">
@@ -209,6 +208,79 @@
       <p class="saveday-final__text sd-anim sd-anim--zoom-text" data-anim-type="none">Сейчас мы с любовью готовимся к торжеству и уточняем все организационные моменты. Совсем скоро мы обязательно поделимся с вами подробностями о месте, времени и программе праздника.</p>
       <p class="saveday-final__text sd-anim sd-anim--zoom-text" data-anim-type="none">А пока просто сохраните эту дату — впереди нас ждёт незабываемый день!</p>
 
+    </div>
+  </section>
+
+  <!-- ================= НОВАЯ СЕКЦИЯ «МЫ ЖДЕМ ВАС» + КАЛЕНДАРЬ (строго после «СОХРАНИТЕ ЭТОТ ДЕНЬ») =================
+       Предыдущие секции/стили/шрифты/код не затрагиваются. Белые арки сверху/снизу (.arch-sep). Scroll-reveal once. -->
+
+  <section class="waitcal" id="waitCal">
+
+    <div class="arch-sep waitcal__arch waitcal__arch--top" aria-hidden="true" data-anim-type="none">
+      <img class="waitcal__wave" src="../photos/arch.svg" alt="" data-anim-type="none">
+    </div>    
+
+    <div class="waitcal__inner">
+
+      <h2 class="waitcal__title wc-anim wc-anim--zoom" data-anim-type="none">МЫ ЖДЕМ ВАС</h2>
+      <p class="waitcal__sub wc-anim wc-anim--zoom" data-anim-type="none">На первом празднике нашей семьи</p>
+
+      <div class="waitcal__card wc-anim wc-anim--fade" data-anim-type="none">
+        <p class="waitcal__month">Август</p>
+        <div class="waitcal__grid" role="grid">
+        <span class="waitcal__wd">ПН</span>
+        <span class="waitcal__wd">ВТ</span>
+        <span class="waitcal__wd">СР</span>
+        <span class="waitcal__wd">ЧТ</span>
+        <span class="waitcal__wd">ПТ</span>
+        <span class="waitcal__wd">СБ</span>
+        <span class="waitcal__wd">ВС</span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day">1</span>
+        <span class="waitcal__day">2</span>
+        <span class="waitcal__day">3</span>
+        <span class="waitcal__day">4</span>
+        <span class="waitcal__day">5</span>
+        <span class="waitcal__day">6</span>
+        <span class="waitcal__day">7</span>
+        <span class="waitcal__day">8</span>
+        <span class="waitcal__day">9</span>
+        <span class="waitcal__day">10</span>
+        <span class="waitcal__day">11</span>
+        <span class="waitcal__day">12</span>
+        <span class="waitcal__day">13</span>
+        <span class="waitcal__day">14</span>
+        <span class="waitcal__day">15</span>
+        <span class="waitcal__day">16</span>
+        <span class="waitcal__day">17</span>
+        <span class="waitcal__day">18</span>
+        <span class="waitcal__day">19</span>
+        <span class="waitcal__day">20</span>
+        <span class="waitcal__day">21</span>
+        <span class="waitcal__day">22</span>
+        <span class="waitcal__day">23</span>
+        <span class="waitcal__day">24</span>
+        <span class="waitcal__day">25</span>
+        <span class="waitcal__day">26</span>
+        <span class="waitcal__day">27</span>
+        <span class="waitcal__day waitcal__day--mark" aria-label="28 суббота">28<img class="waitcal__heart-img" src="../photos/Heart.svg" alt="" aria-hidden="true" data-anim-type="none"><!-- ЗАМЕНИТЕ: [путь_к_картинке_сердечка] --></span>
+        <span class="waitcal__day">29</span>
+        <span class="waitcal__day">30</span>
+        <span class="waitcal__day">31</span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        <span class="waitcal__day waitcal__day--empty"></span>
+        </div>
+      </div>
+
+      <p class="waitcal__date wc-anim wc-anim--zoom" data-anim-type="none">28.08.2027</p>
     </div>
   </section>
 

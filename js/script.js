@@ -763,4 +763,28 @@
 
     items.forEach(function (el) { io.observe(el); });
   })();
+
+  /* =======================================================
+     НОВАЯ СЕКЦИЯ #waitCal: scroll-reveal ONCE (только при прокрутке до блока)
+     ======================================================= */
+  (function initWaitCal() {
+    var section = document.getElementById("waitCal");
+    if (!section) return;
+    var items = Array.prototype.slice.call(section.querySelectorAll(".wc-anim"));
+    if (!items.length) return;
+
+    function showAll() { items.forEach(function (el) { el.classList.add("wc-in"); }); }
+
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) { showAll(); return; }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("wc-in");
+        io.unobserve(entry.target);   /* once */
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
 })();

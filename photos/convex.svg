@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 60" preserveAspectRatio="none">
+  <rect width="1200" height="60" fill="#FFFFFF"/>
   <path d="M0,35 C200,35 200,0 600,0 C1000,0 1000,35 1200,35 L1200,60 L0,60 Z" fill="currentColor"/>
 </svg>
