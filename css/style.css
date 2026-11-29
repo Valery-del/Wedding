@@ -2643,3 +2643,187 @@ html.loc-js #locationNew .loc-reveal.is-in{opacity:1;transform:translateY(0);}
   background:#ffffff!important;visibility:visible!important;opacity:1!important;
   pointer-events:auto!important;
 }
+
+/* =========================================================
+   ПОЛНАЯ МОБИЛЬНАЯ АДАПТАЦИЯ (телефоны 320–480px, планшеты до 768px)
+   Ничего не ломает на десктопе; НИЧЕГО не удаляется; анимации/скрипты/пути к картинкам и музыке НЕ трогаем.
+   ВСЕ изменения — только внутри @media (max-width:768px) + @media (max-width:480px); базовые правила не изменены.
+   ========================================================= */
+
+/* ---------- телефоны + планшеты: 320–768px ---------- */
+@media (max-width:768px){
+
+  /* 1) общие настройки страницы: нет горизонтальной прокрутки; отступы по бокам; ничего не прилипает к краям */
+  html,body{overflow-x:hidden;max-width:100%;}
+  html{-webkit-text-size-adjust:100%;}
+  *,*::before,*::after{box-sizing:border-box;}
+  img,video,svg,canvas{max-width:100%;}
+  .page{max-width:100%;width:100%;margin:0 auto;overflow-x:hidden;}
+  .section{padding-left:16px;padding-right:16px;}                 /* padding 0 16px по бокам */
+  /* отдельные секции тоже получают боковые отступы, где их не было */
+  #contactsNew.cnr,#rsvpNew.cnr,#schedNew.schednew,#locationNew.loc,#moodboard.moodboard{padding-left:16px;padding-right:16px;}
+
+  /* 2) шапка + выпадающее меню */
+  .topbar{padding-left:14px;padding-right:14px;gap:8px;}
+  /* удобно нажимать пальцем, не наезжать на заголовки */
+  #menuBtn.icon-btn,#playBtn.icon-btn{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 auto;}
+  #menuBtn span{width:22px;height:2px;}
+  #playBtn .playbtn__icon{width:22px;height:22px;}
+  .topbar__left{gap:8px;}
+  /* меню помещается по ширине экрана смартфона */
+  #topnav.topnav{left:10px!important;right:10px!important;max-width:calc(100vw - 20px)!important;min-width:0!important;}
+  #topnav .topnav__item{padding:12px 14px;font-size:15px;}
+
+  /* 3) обложка (первый экран) */
+  .hero{height:100svh;height:100dvh;min-height:0;padding-left:18px;padding-right:18px;}
+  .hero__bg{inset:0;}
+  /* размеры шрифтов имён/даты; длинные слова не переносятся по буквам и не вылезают за экран */
+  .hero__title{font-size:min(9vw,40px);white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:100%;}
+  .hero__names{font-size:clamp(17px,5.4vw,26px);white-space:nowrap;overflow-wrap:normal;word-break:normal;max-width:100%;letter-spacing:.08em;}
+  .hero__date{font-size:9px;letter-spacing:.32em;}
+  .hero__note{font-size:clamp(12px,3.4vw,15px);max-width:30ch;}
+  /* кнопка «Открыть приглашение» */
+  .hero__open{width:100%;max-width:100%;min-height:52px;padding:14px 24px;font-size:12px;white-space:nowrap;overflow-wrap:normal;word-break:normal;}
+  .hero__button-wrap{width:100%;}
+
+  /* 4) Свадебное расписание (#schedNew): шахматный порядок сохранён; шрифты/иконки/отступы уменьшены; линия+точки+сердечко работают как раньше */
+  #schedNew.schednew{padding-left:14px;padding-right:14px;}
+  #schedNew .schednew__title{font-size:clamp(22px,5.5vw,32px);margin-bottom:clamp(18px,4vw,26px);}
+  #schedNew .schednew__item{min-height:104px;padding:clamp(12px,2.6vw,18px) 0;}
+  #schedNew .schednew__item .schednew__cell:first-of-type{padding-right:clamp(12px,3vw,22px);}
+  #schedNew .schednew__item .schednew__cell:last-of-type{padding-left:clamp(12px,3vw,22px);}
+  #schedNew .schednew__item--text-left .schednew__imgcell{padding-left:clamp(10px,2.4vw,18px);padding-right:6px;}
+  #schedNew .schednew__item--img-left .schednew__imgcell{padding-right:clamp(10px,2.4vw,18px);padding-left:6px;}
+  #schedNew .schednew__time{font-size:clamp(16px,4.4vw,22px);}
+  #schedNew .schednew__name{font-size:clamp(13px,3.6vw,16px);}
+  #schedNew .schednew__desc{font-size:clamp(11px,3vw,13px);line-height:1.4;}
+  /* размер иконок/картинок 55–65px */
+  #schedNew .schednew__img{width:60px;height:60px;max-width:60px;border-radius:8px;}
+  /* текст не сжимается в узкую колонку в 1–2 слова */
+  #schedNew .schednew__text{min-width:0;}
+
+  /* 5) дресс-код: кружочки цветов в один ряд по центру; коллаж-мудборд пропорционально уменьшается, «лесенка» сохранена */
+  #rsvpNew .cnr__palette{flex-wrap:nowrap;justify-content:center;gap:clamp(6px,2vw,12px);max-width:100%;}
+  #rsvpNew .cnr__swatch{width:clamp(30px,8.5vw,42px);height:clamp(30px,8.5vw,42px);}
+  #moodboard.moodboard{max-width:100%;}
+  #moodboard .moodboard__img{border-radius:0;}
+
+  /* 6) Локация: стопка карточек под ширину экрана; свайп пальцем плавный; вылетающая карточка не растягивает страницу по горизонтали */
+  #locationNew .loc__stackwrap{width:90%;max-width:360px;margin:0 auto;}
+  #locationNew .loc__stack{width:100%;max-width:360px;margin:0 auto;overflow:hidden;touch-action:pan-y;}
+  #locationNew .loc__card{will-change:transform;}
+  #locationNew.loc{padding-left:16px;padding-right:16px;}
+}
+
+/* ---------- узкие телефоны: 320–480px ---------- */
+@media (max-width:480px){
+
+  .page{max-width:100%;}
+  .section{padding-left:16px;padding-right:16px;}                 /* padding 0 16px */
+  .topbar{padding-left:12px;padding-right:12px;}
+
+  /* шрифты ещё компактнее, но читаемо */
+  .hero__title{font-size:min(10vw,34px);}
+  .hero__names{font-size:clamp(16px,5vw,22px);letter-spacing:.06em;}
+  .hero__open{min-height:50px;font-size:11px;padding:12px 18px;}
+
+  #schedNew .schednew__title{font-size:clamp(20px,5vw,28px);}
+  #schedNew .schednew__img{width:56px;height:56px;max-width:56px;}
+  #schedNew .schednew__item .schednew__cell:first-of-type{padding-right:10px;}
+  #schedNew .schednew__item .schednew__cell:last-of-type{padding-left:10px;}
+  #schedNew .schednew__item--text-left .schednew__imgcell{padding-left:8px;padding-right:4px;}
+  #schedNew .schednew__item--img-left .schednew__imgcell{padding-right:8px;padding-left:4px;}
+  #schedNew .schednew__desc{font-size:11px;}
+
+  #rsvpNew .cnr__swatch{width:clamp(28px,8vw,36px);height:clamp(28px,8vw,36px);}
+  #moodboard.moodboard{aspect-ratio:10/13.5;}
+
+  #locationNew .loc__stackwrap{width:92%;max-width:340px;}
+  #locationNew .loc__stack{max-width:340px;}
+}
+
+/* доступность */
+@media (prefers-reduced-motion:reduce){ /* существующее правило гасит анимации; мобильные правки выше анимации не трогают */ }
+
+/* =========================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ (телефоны до 600px, проверка 375–430px)
+   Версия для компьютера НЕ меняется; НИЧЕГО не удаляется; анимации/скрипты/картинки не трогаем.
+   ВСЕ правки — ТОЛЬКО внутри @media (max-width:600px); базовые правила не изменены.
+   ========================================================= */
+@media (max-width:600px){
+
+  /* ---------- общее: нет горизонтальной прокрутки; текст не выходит за границы; ничего не прилипает к краям ---------- */
+  html,body{overflow-x:hidden;max-width:100%;}
+  *,*::before,*::after{box-sizing:border-box;}
+  img,video,svg,canvas{max-width:100%;height:auto;}
+  .page{max-width:100%;width:100%;overflow-x:hidden;margin:0 auto;}
+  .section{padding-left:16px;padding-right:16px;}
+
+  /* =============================================================
+     1) БЛОК «НАША ИСТОРИЯ» #storyNew (фото пары + тексты
+        «...становились ближе, собирая вместе маленькие моменты и мечты» /
+        «А теперь открываем новую главу нашей истории — уже как одна семья»):
+        УБРАТЬ абсолютное наложение текста на фото; строго ВЕРТИКАЛЬНО в 1 колонку:
+        фото -> текст (чистый белый фон, padding 20px 16px) -> фото -> текст.
+        Текст НИКОГДА не перекрывает фото; нормальная читаемость, не сжат в узкую колонку.
+     ============================================================= */
+  #storyNew .storynew__grid{
+    display:grid!important;
+    grid-template-columns:1fr!important;     /* одна колонка */
+    gap:14px!important;
+    max-width:100%!important;
+  }
+  /* убрать абсолютное позиционирование/наложение внутри пунктов */
+  #storyNew .storynew__photo,
+  #storyNew .storynew__text{position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;margin:0!important;}
+  /* порядок: фото -> текст (сбросить шахматный order), чтобы чередование было строго вертикальным */
+  #storyNew .storynew__photo,#storyNew .storynew__text{order:0!important;}
+  /* фото на всю ширину, не обрезается, не наезжает */
+  #storyNew .storynew__photo{width:100%!important;aspect-ratio:auto!important;}
+  #storyNew .storynew__photo img{position:static!important;width:100%!important;height:auto!important;object-fit:cover!important;}
+  /* текст: чистый белый фон, нормальные отступы, НЕ поверх фото */
+  #storyNew .storynew__text{
+    align-self:stretch!important;justify-self:stretch!important;
+    text-align:center!important;padding:20px 16px!important;box-sizing:border-box!important;
+    background:#ffffff!important;max-width:none!important;
+    font-size:clamp(14px,4vw,17px)!important;line-height:1.5!important;
+  }
+
+  /* =============================================================
+     2) БЛОК «фото на фоне рукописного текста» + детские фото «Юрий»/«Валерия» (#loveSplit):
+        фото НЕ обрезается по краям; детские фото + подписи масштабируются под ширину телефона
+        без смещения и обрезки.
+     ============================================================= */
+  #loveSplit.loveblock{width:100%!important;}
+  #loveSplit .loveblock__part--photo{min-height:0!important;padding:24px 16px!important;overflow:visible!important;}
+  /* фон-паттерн с рукописным текстом не обрезается (inset убираем наезд) */
+  #loveSplit .loveblock__bg{inset:0!important;overflow:visible!important;background-size:cover!important;background-position:center!important;}
+  /* центральное фото: не обрезается по краям, помещается по ширине */
+  #loveSplit .loveblock__photo{width:100%!important;max-width:100%!important;aspect-ratio:auto!important;margin:0 auto!important;overflow:visible!important;}
+  #loveSplit .loveblock__photo img{width:100%!important;height:auto!important;object-fit:contain!important;object-fit:cover!important;border:0!important;max-width:100%!important;}
+
+  /* детские фото «Юрий»/«Валерия»: 1 колонка под ширину телефона, без смещения/обрезки, подписи видны */
+  #loveSplit .loveblock__part--portraits{padding:24px 16px!important;}
+  #loveSplit .loveblock__portraits{grid-template-columns:1fr!important;gap:16px!important;max-width:100%!important;margin:0 auto!important;}
+  #loveSplit .loveblock__portrait{margin:0 auto!important;width:100%!important;max-width:320px!important;text-align:center!important;}
+  #loveSplit .loveblock__portrait img{
+    width:100%!important;height:auto!important;aspect-ratio:3/4!important;object-fit:cover!important;
+    max-width:100%!important;margin:0 auto!important;
+    transform:none!important;border-radius:0!important;border:4px solid #fff!important;   /* без смещения/обрезки */
+  }
+  #loveSplit .loveblock__name{font-size:clamp(20px,5.5vw,30px)!important;margin-top:10px!important;}
+
+  /* =============================================================
+     3) остальные блоки: на ширине 375–430px текст НЕ наезжает на картинки и НЕ выходит за границы
+     ============================================================= */
+  /* карточки/коллажи/стопки */
+  #moodboard.moodboard,#locationNew .loc__stack,#locationNew .loc__stackwrap{max-width:100%!important;}
+  #locationNew .loc__stackwrap{width:92%!important;max-width:340px!important;margin:0 auto!important;}
+  #locationNew .loc__stack{overflow:hidden!important;}
+  /* текстовые блоки получают боковые отступы и не вылезают за экран */
+  .section-title,.body,.story__text p,.schednew__desc,.cnr__text,.cnr-msg-text,.cnr__rsvp,.cnr__name,.cnr__address,.loc__name,.loc__address{overflow-wrap:break-word;word-break:normal;max-width:100%;}
+  .body{padding-left:16px;padding-right:16px;}
+  /* #schedNew: текст и иконки не наезжают на линию/картинку, не сжимаются в 1–2 слова */
+  #schedNew .schednew__text{min-width:0!important;}
+  #schedNew .schednew__img{width:56px!important;height:56px!important;max-width:56px!important;}
+}
