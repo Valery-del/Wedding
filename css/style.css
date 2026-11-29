@@ -1942,3 +1942,240 @@ html.cnr-js #rsvpNew .cnr-anim--fadeup.cnr-in{animation:cnrFadeUp .5s cubic-bezi
 
 /* fade 0.5s opacity 0->1 строго один раз при прокрутке (класс .cnr-anim + .cnr-anim--fade, .cnr-in через IntersectionObserver) */
 /* используется уже добавленное правило `html.cnr-js #rsvpNew .cnr-anim--fade.cnr-in{animation:cnrFade .5s ease both;}` */
+
+/* =========================================================
+   ДВУХЭТАПНОЕ ПОДТВЕРЖДЕНИЕ + АНКЕТА ГОСТЯ (триггер #openRsvpBtn)
+   Шаг 1: модалка #cnrModal; Шаг 2: #cnrStep2 (плашка + анкета)
+   (добавлено в конец файла; существующие стили НЕ изменяются; разметка — только в HTML)
+   ========================================================= */
+
+/* общие поля/подписи (Cormorant над полем) */
+.cnr-field{margin:0 0 16px;text-align:left;}
+.cnr-label{
+  display:block;margin:0 0 6px;
+  font-family:'Cormorant','Cormorant Garamond','CormorantInfant',Georgia,serif;
+  font-style:italic;font-weight:400;font-size:clamp(15px,4vw,18px);line-height:1.3;color:#000000;
+}
+.cnr-input{
+  width:100%;box-sizing:border-box;
+  padding:11px 13px;border:1px solid #d8d8d8;border-radius:10px;
+  background:#ffffff;color:#000000;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:16px;line-height:1.3;
+}
+.cnr-input:focus{outline:none;border-color:#999999;}
+.cnr-input--phone{min-width:0;flex:1 1 auto;}
+
+/* ---------- ШАГ 1: модальное окно ---------- */
+body.cnr-modal-open{overflow:hidden;}
+
+.cnr-modal[hidden]{display:none!important;}
+.cnr-modal{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(14px,4vw,28px);box-sizing:border-box;
+}
+.cnr-modal__backdrop{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.55);            /* затемнённый фон вокруг */
+}
+.cnr-modal__card{
+  position:relative;z-index:1;
+  width:min(92vw,440px);max-height:90vh;overflow:auto;box-sizing:border-box;
+  background:#ffffff;border-radius:20px;                 /* скруглённые углы */
+  padding:clamp(26px,5vw,36px) clamp(20px,5vw,30px) clamp(24px,5vw,32px);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  text-align:center;
+}
+.cnr-modal__close{
+  position:absolute;top:12px;right:12px;
+  width:34px;height:34px;border:0;background:none;background-color:transparent;
+  font-size:18px;line-height:1;color:#555555;cursor:pointer;border-radius:50%;
+}
+.cnr-modal__close:hover{background:#f2f2f2;color:#000000;}
+.cnr-modal__close:focus-visible{outline:2px solid #999999;outline-offset:2px;}
+.cnr-modal__title{
+  margin:0 0 22px;
+  font-family:'Cormorant','Cormorant Garamond','CormorantInfant',Georgia,serif;
+  font-style:italic;font-weight:400;color:#000000;text-align:center;
+  font-size:clamp(20px,5vw,26px);line-height:1.3;
+}
+
+/* выбор кода страны/оператора + поле телефона */
+.cnr-phone-row{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;}
+.cnr-phone-country,.cnr-phone-op{
+  box-sizing:border-box;padding:11px 10px;border:1px solid #d8d8d8;border-radius:10px;
+  background:#ffffff;color:#000000;font-family:'TildaSans',var(--font-sans,sans-serif);font-size:15px;
+}
+.cnr-phone-country{flex:1 1 150px;min-width:0;}
+.cnr-phone-op{flex:0 0 auto;width:78px;}
+.cnr-phone-op[hidden]{display:none!important;}
+.cnr-phone-hint{
+  display:block;margin-top:6px;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:12px;color:#808080;
+}
+
+/* кнопка в окне: тёмно-коричневая овальная #3b1e0e, border-radius 999px, белая галочка + Cormorant */
+.cnr-modal__submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:320px;min-height:50px;padding:12px 26px;margin:8px auto 0;box-sizing:border-box;
+  border:0;border-radius:999px;cursor:pointer;
+  background:#3b1e0e;color:#ffffff;
+  font-family:'Cormorant','Cormorant Garamond','CormorantInfant',Georgia,serif;
+  font-style:italic;font-weight:400;font-size:clamp(17px,4.4vw,20px);line-height:1;
+  box-shadow:0 4px 14px rgba(59,30,14,.28);
+  transition:filter .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.cnr-modal__submit:hover{filter:brightness(1.08);box-shadow:0 6px 18px rgba(59,30,14,.34);}
+.cnr-modal__submit:active{transform:translateY(1px);}
+.cnr-modal__submit:focus-visible{outline:2px solid #3b1e0e;outline-offset:3px;}
+.cnr-modal__check{color:#ffffff;font-weight:700;}
+.cnr-modal__submit-text{color:#ffffff;}
+
+/* ---------- ШАГ 2: зелёная плашка + анкета ---------- */
+.cnr-step2[hidden]{display:none!important;}
+#rsvpNew .cnr-step2{
+  width:100%;max-width:480px;margin:22px auto 0;box-sizing:border-box;text-align:left;
+  /* плавное раскрытие */
+  animation:cnrReveal .45s cubic-bezier(.215,.61,.355,1) both;
+}
+@keyframes cnrReveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* зелёная плашка подтверждения */
+#rsvpNew .cnr-ok{
+  display:flex;align-items:flex-start;gap:12px;
+  background:#dcecd6;border-radius:14px;                 /* светло-зелёный фон */
+  padding:16px 16px 16px 16px;margin:0 0 16px;box-sizing:border-box;
+}
+#rsvpNew .cnr-ok-icon{flex:0 0 auto;font-size:22px;line-height:1.2;}
+#rsvpNew .cnr-ok-body{flex:1 1 auto;min-width:0;}
+#rsvpNew .cnr-ok-text{
+  margin:0 0 12px;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:15px;line-height:1.45;
+  color:#2f6b3a;                                         /* зелёный текст */
+}
+/* белая кнопка «Отменить подтверждение» внутри плашки */
+#rsvpNew .cnr-ok-cancel{
+  display:inline-block;padding:9px 16px;border:1px solid #c4dcc0;border-radius:10px;
+  background:#ffffff;color:#2f6b3a;cursor:pointer;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:14px;line-height:1.2;
+  transition:background .25s ease;
+}
+#rsvpNew .cnr-ok-cancel:hover{background:#f3faf1;}
+#rsvpNew .cnr-ok-cancel:focus-visible{outline:2px solid #2f6b3a;outline-offset:2px;}
+
+/* белая карточка-анкета */
+#rsvpNew .cnr-form-card{
+  background:#ffffff;border-radius:16px;padding:0 0 20px;box-sizing:border-box;
+  border:1px solid #ececec;box-shadow:0 8px 24px rgba(0,0,0,.06);overflow:hidden;
+}
+/* верхняя плашка: бледно-голубой #ebf2f7 + оранжевая полоска слева + текст по центру */
+#rsvpNew .cnr-form-intro{
+  background:#ebf2f7;border-left:3px solid #e05a3a;             /* border-left:3px solid #e05a3a */
+  padding:14px 16px;margin:0 0 18px;box-sizing:border-box;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:15px;line-height:1.45;
+  color:#000000;text-align:center;
+}
+#rsvpNew .cnr-form{padding:0 18px;}
+
+/* вопросы: заголовок Cormorant + круглые радиокнопки TildaSans */
+#rsvpNew .cnr-q{border:0;margin:0 0 18px;padding:0;min-width:0;}
+#rsvpNew .cnr-q-title{
+  display:block;margin:0 0 10px;padding:0;
+  font-family:'Cormorant','Cormorant Garamond','CormorantInfant',Georgia,serif;
+  font-style:italic;font-weight:400;font-size:clamp(17px,4.4vw,20px);line-height:1.3;color:#000000;
+}
+#rsvpNew .cnr-radio{display:flex;align-items:center;gap:10px;margin:0 0 9px;cursor:pointer;}
+#rsvpNew .cnr-radio input[type="radio"]{
+  flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:#3b1e0e;cursor:pointer;
+}
+#rsvpNew .cnr-radio span{
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:15px;line-height:1.3;color:#000000;
+}
+
+/* +1 поля (плавное раскрытие) */
+#rsvpNew .cnr-plus1[hidden]{display:none!important;}
+#rsvpNew .cnr-plus1{margin:6px 0 0;animation:cnrReveal .4s cubic-bezier(.215,.61,.355,1) both;}
+
+/* кнопка «Отправить ответы» */
+#rsvpNew .cnr-form-submit{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:100%;min-height:50px;padding:12px 22px;margin:8px 0 0;box-sizing:border-box;
+  border:0;border-radius:12px;cursor:pointer;
+  background:#3b1e0e;color:#ffffff;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:16px;line-height:1;
+  transition:filter .25s ease;
+}
+#rsvpNew .cnr-form-submit:hover{filter:brightness(1.08);}
+#rsvpNew .cnr-form-submit:focus-visible{outline:2px solid #3b1e0e;outline-offset:3px;}
+
+/* сообщение «ответы сохранены» */
+#rsvpNew .cnr-form-msg[hidden]{display:none!important;}
+#rsvpNew .cnr-form-msg{
+  margin:14px 0 0;padding:11px 14px;border-radius:10px;background:#ebf2f7;color:#2f6b3a;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:14px;line-height:1.4;text-align:center;
+  animation:cnrReveal .4s ease both;
+}
+
+/* ---------- лёгкое конфетти по краям ---------- */
+.cnr-confetti{
+  position:fixed;z-index:10001;width:8px;height:12px;border-radius:2px;pointer-events:none;
+  animation:cnrConfettiFall .9s cubic-bezier(.215,.61,.355,1) forwards;
+}
+@keyframes cnrConfettiFall{
+  0%{opacity:1;transform:translate(0,0) rotate(0) scale(1);}
+  100%{opacity:0;transform:translate(var(--cnr-dx,0),120px) rotate(240deg) scale(.6);}
+}
+
+@media (prefers-reduced-motion:reduce){
+  #rsvpNew .cnr-step2,#rsvpNew .cnr-plus1,#rsvpNew .cnr-form-msg,.cnr-modal__card{animation:none!important;}
+  .cnr-confetti{display:none!important;animation:none!important;}
+}
+
+/* =========================================================
+   ДОРАБОТКА АНКЕТЫ #cnrStep2: canvas-конфетти + мультивыбор + fade-up вопросов + «Изменить анкету»
+   (добавлено в конец; существующие стили НЕ изменяются)
+   ========================================================= */
+
+/* canvas поверх экрана */
+.cnr-confetti-canvas{
+  position:fixed;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:9999;border:0;margin:0;
+}
+
+/* множественный выбор (checkbox) в том же стиле, что остальные пункты */
+#rsvpNew .cnr-check input[type="checkbox"]{
+  flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:#3b1e0e;cursor:pointer;
+  border-radius:4px;                                   /* аккуратные квадратные чекбоксы */
+}
+#rsvpNew .cnr-check span{font-family:'TildaSans',var(--font-sans,sans-serif);font-size:15px;line-height:1.3;color:#000000;}
+
+/* плавный fade-up 0.5s для каждого блока вопроса при прокрутке, один раз */
+#rsvpNew .cnr-q-anim{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s cubic-bezier(.215,.61,.355,1);}
+#rsvpNew .cnr-q-anim.cnr-q-in{opacity:1;transform:translateY(0);}
+
+/* плавное сворачивание анкеты после отправки */
+#rsvpNew .cnr-form-card[hidden]{display:none!important;}
+#rsvpNew .cnr-form-card{transition:opacity .42s ease,transform .42s cubic-bezier(.215,.61,.355,1);}
+#rsvpNew .cnr-form-card--out{opacity:0;transform:translateY(-8px) scale(.98);}
+
+/* «Ваши ответы сохранены!» + «Изменить анкету» внутри зелёной плашки */
+#rsvpNew .cnr-ok-saved[hidden]{display:none!important;}
+#rsvpNew .cnr-ok-saved{
+  margin:12px 0 0;font-family:'TildaSans',var(--font-sans,sans-serif);
+  font-size:15px;line-height:1.4;color:#2f6b3a;font-weight:400;
+}
+#rsvpNew .cnr-ok-edit[hidden]{display:none!important;}
+#rsvpNew .cnr-ok-edit{
+  display:inline-block;margin:10px 0 0;padding:9px 16px;border:1px solid #c4dcc0;border-radius:10px;
+  background:#ffffff;color:#2f6b3a;cursor:pointer;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:14px;line-height:1.2;
+  transition:background .25s ease;
+}
+#rsvpNew .cnr-ok-edit:hover{background:#f3faf1;}
+#rsvpNew .cnr-ok-edit:focus-visible{outline:2px solid #2f6b3a;outline-offset:2px;}
+
+@media (prefers-reduced-motion:reduce){
+  .cnr-confetti-canvas{display:none!important;}
+  #rsvpNew .cnr-q-anim{opacity:1!important;transform:none!important;transition:none!important;}
+  #rsvpNew .cnr-form-card{transition:none!important;}
+}

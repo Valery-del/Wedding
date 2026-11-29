@@ -927,4 +927,397 @@
     tick();
     window.setInterval(tick, 1000);
   })();
+
+  /* =======================================================
+     ДВУХЭТАПНОЕ ПОДТВЕРЖДЕНИЕ + АНКЕТА ГОСТЯ (триггер #openRsvpBtn)
+     Шаг 1: модалка #cnrModal (Имя/Фамилия/телефон + код страны BY/RU)
+     Шаг 2: #cnrStep2 (зелёная плашка + анкета) + лёгкое конфетти + localStorage
+     (добавлено в конец; существующий код, включая #rsvpForm и initRsvpNew, не изменён)
+     ======================================================= */
+  (function initCnrRsvp() {
+    var STORAGE_KEY = "cnrRsvp";
+
+    var openBtn = document.getElementById("openRsvpBtn");
+    var modal = document.getElementById("cnrModal");
+    var modalForm = document.getElementById("cnrModalForm");
+    var nameInput = document.getElementById("cnrName");
+    var surnameInput = document.getElementById("cnrSurname");
+    var phoneInput = document.getElementById("cnrPhone");
+    var countrySel = document.getElementById("cnrPhoneCountry");
+    var opSel = document.getElementById("cnrPhoneOp");
+    var hintEl = document.getElementById("cnrPhoneHint");
+    var step2 = document.getElementById("cnrStep2");
+    var cancelBtn = document.getElementById("cnrCancelBtn");
+    var form = document.getElementById("cnrForm");
+    var formMsg = document.getElementById("cnrFormMsg");
+    var plus1Fields = document.getElementById("cnrPlus1Fields");
+    var formCard = document.getElementById("cnrFormCard");
+    var savedMsg = document.getElementById("cnrSavedMsg");
+    var editBtn = document.getElementById("cnrEditBtn");
+
+    if (!openBtn || !modal || !modalForm || !step2) return;
+
+    /* ---------- localStorage ---------- */
+    function readStore() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch (e) { return null; } }
+    function writeStore(v) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(v)); } catch (e) {} }
+    function clearStore() { try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+
+    /* ---------- модалка ---------- */
+    function openModal() {
+      modal.hidden = false;
+      document.body.classList.add("cnr-modal-open");
+      if (nameInput) { try { nameInput.focus(); } catch (e) {} }
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove("cnr-modal-open");
+    }
+
+    openBtn.addEventListener("click", function (event) { event.preventDefault(); openModal(); });
+    modal.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.hasAttribute && t.hasAttribute("data-cnr-close")) closeModal();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    /* ---------- выбор кода страны / оператора ---------- */
+    function digits(s) { return String(s || "").replace(/\D+/g, ""); }
+
+    function syncPhoneCountry() {
+      if (!countrySel || !opSel || !phoneInput) return;
+      var isRU = countrySel.value === "RU";
+      opSel.hidden = isRU;                       /* код оператора только для Беларуси */
+      if (isRU) {
+        phoneInput.placeholder = "XXX XXX-XX-XX";
+        if (hintEl) hintEl.textContent = "Россия +7 XXX XXX-XX-XX";
+      } else {
+        phoneInput.placeholder = "XXX-XX-XX";
+        if (hintEl) hintEl.textContent = "Беларусь +375 (29/33/44/25) XXX-XX-XX · выбранный код +375 (" + opSel.value + ")";
+      }
+    }
+    if (countrySel) countrySel.addEventListener("change", syncPhoneCountry);
+    if (opSel) opSel.addEventListener("change", syncPhoneCountry);
+    syncPhoneCountry();
+
+    /* собрать телефон */
+    function readPhone() {
+      var country = countrySel ? countrySel.value : "BY";
+      var num = digits(phoneInput ? phoneInput.value : "");
+      if (country === "RU") return { country: "RU", operator: null, full: "+7" + num, national: num, raw: phoneInput ? phoneInput.value : "" };
+      var op = opSel ? opSel.value : "29";
+      return { country: "BY", operator: op, full: "+375" + op + num, national: num, raw: phoneInput ? phoneInput.value : "" };
+    }
+
+    /* ---------- ШАГ 1 -> ШАГ 2 ---------- */
+    function confirmRsvp(info) {
+      var saved = readStore() || {};
+      var state = {
+        status: "confirmed",
+        name: info.name,
+        surname: info.surname,
+        phone: info.phone,
+        answers: saved.answers || null,
+        submitted: !!saved.submitted,
+        confirmedAt: new Date().toISOString()
+      };
+      writeStore(state);
+
+      closeModal();
+      openBtn.hidden = true;                     /* пока подтверждено — прячем исходную кнопку */
+      showStep2(state);
+      fireConfetti();
+
+      /* точка подключения: отправка подтверждения в Telegram-бот / Google Таблицу (пока no-op) */
+      sendToTelegramOrSheet(buildConfirmPayload(state));
+    }
+
+    modalForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var name = nameInput ? nameInput.value.trim() : "";
+      var surname = surnameInput ? surnameInput.value.trim() : "";
+      var phone = readPhone();
+
+      if (!name || !surname) {                   /* Имя/Фамилия обязательны */
+        if (!name && nameInput) nameInput.focus();
+        else if (surnameInput) surnameInput.focus();
+        return;
+      }
+      var need = phone.country === "RU" ? 10 : 7;
+      if (phone.national.length < need) { if (phoneInput) phoneInput.focus(); return; }   /* телефон обязателен */
+
+      confirmRsvp({ name: name, surname: surname, phone: phone });
+    });
+
+    /* ---------- ШАГ 2: плашка + анкета ---------- */
+    function showStep2(state) {
+      step2.hidden = false;
+      if (form) restoreAnswers(form, (state && state.answers) || null);
+      if (formMsg) formMsg.hidden = true;
+    }
+
+    if (cancelBtn) cancelBtn.addEventListener("click", function () {
+      clearStore();                              /* очистить статус */
+      step2.hidden = true;                       /* скрыть анкету + зелёную плашку */
+      openBtn.hidden = false;                    /* вернуть исходную кнопку «Подтвердить» */
+      if (form) form.reset();
+      if (plus1Fields) plus1Fields.hidden = true;
+      if (formMsg) formMsg.hidden = true;
+      if (formCard) { formCard.hidden = false; formCard.classList.remove("cnr-form-card--out"); }   /* снова показать анкету */
+      if (savedMsg) savedMsg.hidden = true;      /* скрыть «Ваши ответы сохранены!» */
+      if (editBtn) editBtn.hidden = true;        /* скрыть «Изменить анкету» */
+    });
+
+    /* +1: при «Да» плавно показать поля спутника */
+    if (form) form.addEventListener("change", function (event) {
+      var t = event.target;
+      if (t && t.name === "plus1" && plus1Fields) plus1Fields.hidden = (t.value !== "Да");
+    });
+
+    function collectAnswers() {
+      if (!form) return {};
+      function val(n) { var el = form.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
+      function getAll(n) { var els = form.querySelectorAll('input[name="' + n + '"]:checked'); return Array.prototype.map.call(els, function (el) { return el.value; }); }
+      function txt(n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ""; }
+      var plus1 = val("plus1");
+      return {
+        transfer: val("transfer"),
+        food: val("food"),
+        alcohol: getAll("alcohol"),               /* множественный выбор: массив */
+        plus1: plus1,
+        plus1Name: plus1 === "Да" ? txt("plus1Name") : "",
+        plus1Surname: plus1 === "Да" ? txt("plus1Surname") : ""
+      };
+    }
+
+    function restoreAnswers(formEl, answers) {
+      if (!answers) return;
+      ["transfer", "food", "alcohol", "plus1"].forEach(function (n) {
+        var sel = answers[n];
+        var match = Array.isArray(sel) ? sel : (sel != null ? [sel] : []);   /* алкоголь — массив */
+        var inputs = formEl.querySelectorAll('input[name="' + n + '"]');
+        Array.prototype.forEach.call(inputs, function (inp) { inp.checked = match.indexOf(inp.value) !== -1; });
+      });
+      function setTxt(n, v) { var el = formEl.querySelector('[name="' + n + '"]'); if (el) el.value = v || ""; }
+      setTxt("plus1Name", answers.plus1Name);
+      setTxt("plus1Surname", answers.plus1Surname);
+      if (plus1Fields) plus1Fields.hidden = !(answers.plus1 === "Да");
+    }
+
+    if (form) form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var answers = collectAnswers();
+
+      var s = readStore() || {};
+      s.status = "confirmed";
+      s.answers = answers;
+      s.submitted = true;
+      s.answersAt = new Date().toISOString();
+      writeStore(s);                             /* сохранить в localStorage */
+
+      if (formMsg) formMsg.hidden = false;       /* «ответы сохранены» */
+
+      /* точка подключения: отправка анкеты в Telegram-бот / Google Таблицу (пока no-op) */
+      sendToTelegramOrSheet(buildAnswersPayload(s));
+
+      showSavedView();                           /* свернуть анкету + «Ваши ответы сохранены!» + «Изменить анкету» */
+    });
+
+    /* сохранённый вид: скрыть карточку-анкету, показать сообщение + «Изменить анкету» внутри зелёной плашки */
+    function showSavedView() {
+      if (formCard) {
+        formCard.classList.add("cnr-form-card--out");      /* плавное сворачивание */
+        window.setTimeout(function () { formCard.hidden = true; formCard.classList.remove("cnr-form-card--out"); }, 420);
+      }
+      if (savedMsg) savedMsg.hidden = false;               /* «Ваши ответы сохранены!» */
+      if (editBtn) editBtn.hidden = false;                 /* «Изменить анкету» */
+    }
+
+    /* «Изменить анкету»: снова открыть анкету со всеми ранее выбранными ответами */
+    if (editBtn) editBtn.addEventListener("click", function () {
+      if (formCard) { formCard.hidden = false; formCard.classList.remove("cnr-form-card--out"); }
+      if (savedMsg) savedMsg.hidden = true;
+      editBtn.hidden = true;
+      if (formMsg) formMsg.hidden = true;
+      var s = readStore();
+      if (form && s) restoreAnswers(form, s.answers || null);   /* восстановить ранее выбранные ответы */
+    });
+
+    /* ---------- восстановление статуса при обновлении страницы ---------- */
+    function restoreCnrState() {
+      var s = readStore();
+      if (s && s.status === "confirmed") {
+        openBtn.hidden = true;
+        showStep2(s);
+        if (s.submitted) {                       /* ответы уже отправлены → сохранённый вид */
+          if (formCard) formCard.hidden = true;
+          if (savedMsg) savedMsg.hidden = false;
+          if (editBtn) editBtn.hidden = false;
+        }
+      }
+    }
+    restoreCnrState();
+
+    /* ---------- 3) каждый блок вопроса: плавный fade-up 0.5s при попадании в область видимости, один раз ---------- */
+    (function initCnrQuestions() {
+      var questions = Array.prototype.slice.call(step2.querySelectorAll(".cnr-q"));
+      if (!questions.length) return;
+      questions.forEach(function (el) { el.classList.add("cnr-q-anim"); });
+      function reveal(el) { el.classList.add("cnr-q-in"); }
+      if (reduceMotionNow() || !("IntersectionObserver" in window)) { questions.forEach(reveal); return; }
+      var qrev = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          reveal(entry.target);
+          qrev.unobserve(entry.target);                 /* один раз */
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
+      questions.forEach(function (el) { qrev.observe(el); });
+    })();
+
+    /* ---------- большое долгое конфетти на canvas поверх экрана (салют с левого и правого краёв) ---------- */
+    function fireConfetti() {
+      if (reduceMotionNow()) return;
+
+      var canvas = document.createElement("canvas");
+      canvas.className = "cnr-confetti-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;";
+      document.body.appendChild(canvas);
+
+      var ctx = canvas.getContext("2d");
+      if (!ctx) { if (canvas.parentNode) canvas.parentNode.removeChild(canvas); return; }
+
+      var dpr = window.devicePixelRatio || 1;
+      var W = window.innerWidth || document.documentElement.clientWidth || 360;
+      var H = window.innerHeight || document.documentElement.clientHeight || 600;
+      canvas.width = Math.floor(W * dpr); canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      /* нейтральные оттенки палитры свадьбы: золотистый, бежевый, серый, белый, тёмно-графитовый */
+      var colors = ["#d4af37", "#e8d5a3", "#c9a227", "#ede7e1", "#c9c4bc", "#8a837b", "#ffffff", "#47433e", "#f5f0e6"];
+      var particles = [];
+      var STREAM = 130;                                   /* большой поток с каждой стороны */
+      for (var side = 0; side < 2; side++) {
+        var fromLeft = (side === 0);
+        for (var i = 0; i < STREAM; i++) {
+          particles.push({
+            x: fromLeft ? -12 : W + 12,
+            y: Math.random() * H,                         /* по бокам всей высоты */
+            vx: (fromLeft ? 1 : -1) * (3 + Math.random() * 7),
+            vy: -4 - Math.random() * 7 + Math.random() * 4,
+            ax: (fromLeft ? 1 : -1) * 0.02,
+            g: 0.09 + Math.random() * 0.05,
+            drag: 0.985 + Math.random() * 0.01,
+            size: 5 + Math.random() * 9,
+            w: 0.5 + Math.random(),
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.32,             /* плавное кручение */
+            color: colors[(Math.random() * colors.length) | 0],
+            shape: Math.random() < 0.5 ? "rect" : "circle"
+          });
+        }
+      }
+
+      var DURATION = 4800;                                /* ~4–5 секунд */
+      var start = (window.performance && performance.now) ? performance.now() : Date.now();
+
+      function frame(now) {
+        var t = now - start;
+        ctx.clearRect(0, 0, W, H);
+
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.vx = (p.vx + p.ax) * p.drag;
+          p.vy = p.vy + p.g;
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+
+          var alpha = 1;
+          if (t > DURATION - 900) alpha = Math.max(0, 1 - (t - (DURATION - 900)) / 900);   /* мягкое осыпание */
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+          if (p.shape === "circle") { ctx.beginPath(); ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2); ctx.fill(); }
+          else { ctx.fillRect(-p.size * 0.5, -p.size * 0.5 * p.w, p.size, p.size * p.w); }
+          ctx.restore();
+        }
+
+        if (t < DURATION) { window.requestAnimationFrame(frame); }
+        else { ctx.clearRect(0, 0, W, H); if (canvas.parentNode) canvas.parentNode.removeChild(canvas); }
+      }
+      window.requestAnimationFrame(frame);
+    }
+
+    /* ---------- понятные полезные нагрузки ---------- */
+    function buildConfirmPayload(state) {
+      return {
+        type: "rsvp_confirm",
+        status: "confirmed",
+        name: state.name || "",
+        surname: state.surname || "",
+        fullName: ((state.name || "") + " " + (state.surname || "")).trim(),
+        phone: state.phone ? {
+          country: state.phone.country || null,
+          operator: state.phone.operator || null,
+          full: state.phone.full || null,
+          national: state.phone.national || null
+        } : null,
+        confirmedAt: state.confirmedAt || null
+      };
+    }
+
+    function buildAnswersPayload(state) {
+      return {
+        type: "guest_questionnaire",
+        status: "confirmed",
+        name: state.name || "",
+        surname: state.surname || "",
+        fullName: ((state.name || "") + " " + (state.surname || "")).trim(),
+        phone: state.phone || null,
+        answers: state.answers || {},
+        submitted: !!state.submitted,
+        answersAt: state.answersAt || null
+      };
+    }
+
+    /* человекочитаемый текст для будущей отправки (Telegram-сообщение / Google Таблица) */
+    function formatCnrPayload(payload) {
+      try { return JSON.stringify(payload, null, 2); } catch (e) { return String(payload); }
+    }
+
+    /* =======================================================
+       sendToTelegramOrSheet(payload) — ПОНЯТНАЯ ТОЧКА ПОДКЛЮЧЕНИЯ.
+       Сейчас НИЧЕГО не отправляет (no-op, resolve(payload)).
+       Потом подключить сюда отправку (примеры в комментариях).
+
+       1) TELEGRAM-БОТ:
+          var TG_TOKEN = "<ВСТАВЬТЕ_ТОКЕН_БОТА>";                 // токен от @BotFather
+          var TG_CHAT_ID = "<ВСТАВЬТЕ_CHAT_ID>";                 // id чата/канала
+          fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TG_CHAT_ID,
+              text: formatCnrPayload(payload),
+              disable_web_page_preview: true
+            })
+          }).catch(function () {});
+
+       2) GOOGLE ТАБЛИЦА (через Google Apps Script -> веб-приложение):
+          var SHEET_URL = "<ВСТАВЬТЕ_URL_GOOGLE_APPS_SCRIPT>";    // .../exec
+          fetch(SHEET_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(function () {});
+       ======================================================= */
+    function sendToTelegramOrSheet(payload) {
+      /* TODO: подключить отправку в Telegram-бот и/или Google Таблицу (см. комментарии выше). */
+      /* данные уже сохранены в localStorage ключом "cnrRsvp". */
+      return Promise.resolve(payload);
+    }
+  })();
 })();

@@ -387,6 +387,87 @@
       <span class="cnr__btn-text">Подтвердить</span>
     </button>
 
+    <!-- ================= ШАГ 2: зелёная плашка + анкета гостя (показывается после Шага 1) =================
+         на месте кнопки / плавно раскрывается под ней; лёгкое конфетти по краям; пока скрыто (hidden) -->
+    <div class="cnr-step2" id="cnrStep2" hidden>
+
+      <!-- зелёная плашка подтверждения -->
+      <div class="cnr-ok" role="status">
+        <span class="cnr-ok-icon" aria-hidden="true">🙌</span>
+        <div class="cnr-ok-body">
+          <p class="cnr-ok-text">Спасибо, что подтвердили свое присутствие! Юрий и Валерия уже оповещены об этом ;)</p>
+          <button type="button" class="cnr-ok-cancel" id="cnrCancelBtn">Отменить подтверждение</button>
+
+          <!-- после отправки анкеты: сообщение + кнопка «Изменить анкету» -->
+          <p class="cnr-ok-saved" id="cnrSavedMsg" hidden>Ваши ответы сохранены!</p>
+          <button type="button" class="cnr-ok-edit" id="cnrEditBtn" hidden>Изменить анкету</button>
+        </div>
+      </div>
+
+      <!-- белая карточка-анкета -->
+      <div class="cnr-form-card" id="cnrFormCard">
+
+        <div class="cnr-form-intro">Пожалуйста, ответьте на вопросы, которые для вас подготовили Юрий и Валерия:</div>
+
+        <form class="cnr-form" id="cnrForm" novalidate>
+
+          <!-- Вопрос 1 -->
+          <fieldset class="cnr-q">
+            <legend class="cnr-q-title">Потребуется ли вам трансфер?</legend>
+            <label class="cnr-radio"><input type="radio" name="transfer" value="Нет"><span>Нет</span></label>
+            <label class="cnr-radio"><input type="radio" name="transfer" value="Только до торжества"><span>Только до торжества</span></label>
+            <label class="cnr-radio"><input type="radio" name="transfer" value="Только после торжества"><span>Только после торжества</span></label>
+            <label class="cnr-radio"><input type="radio" name="transfer" value="До и после торжества"><span>До и после торжества</span></label>
+          </fieldset>
+
+          <!-- Вопрос 2 -->
+          <fieldset class="cnr-q">
+            <legend class="cnr-q-title">Есть ли у вас особые предпочтения по еде</legend>
+            <label class="cnr-radio"><input type="radio" name="food" value="нет"><span>нет</span></label>
+            <label class="cnr-radio"><input type="radio" name="food" value="не ем мясо"><span>не ем мясо</span></label>
+            <label class="cnr-radio"><input type="radio" name="food" value="не ем рыбу"><span>не ем рыбу</span></label>
+            <label class="cnr-radio"><input type="radio" name="food" value="вегетарианец"><span>вегетарианец</span></label>
+          </fieldset>
+
+          <!-- Вопрос 3 -->
+          <fieldset class="cnr-q">
+            <legend class="cnr-q-title">Какой алкоголь вы предпочитаете?</legend>
+            <!-- множественный выбор (checkbox): можно отметить несколько напитков -->
+            <label class="cnr-radio cnr-check"><input type="checkbox" name="alcohol" value="Красное вино"><span>Красное вино</span></label>
+            <label class="cnr-radio cnr-check"><input type="checkbox" name="alcohol" value="Белое вино"><span>Белое вино</span></label>
+            <label class="cnr-radio cnr-check"><input type="checkbox" name="alcohol" value="Шампанское"><span>Шампанское</span></label>
+            <label class="cnr-radio cnr-check"><input type="checkbox" name="alcohol" value="Виски/коньяк"><span>Виски/коньяк</span></label>
+            <label class="cnr-radio cnr-check"><input type="checkbox" name="alcohol" value="Водка"><span>Водка</span></label>
+            <label class="cnr-radio cnr-check"><input type="checkbox" name="alcohol" value="Не буду пить алкоголь"><span>Не буду пить алкоголь</span></label>
+          </fieldset>
+
+          <!-- Вопрос 4 (+ логика раскрытия +1) -->
+          <fieldset class="cnr-q">
+            <legend class="cnr-q-title">Будет ли с вами +1?</legend>
+            <label class="cnr-radio"><input type="radio" name="plus1" value="Да"><span>Да</span></label>
+            <label class="cnr-radio"><input type="radio" name="plus1" value="Нет"><span>Нет</span></label>
+
+            <!-- появляется при выборе «Да» -->
+            <div class="cnr-plus1" id="cnrPlus1Fields" hidden>
+              <div class="cnr-field">
+                <label class="cnr-label" for="cnrPlus1Name">Имя (+1)</label>
+                <input type="text" class="cnr-input" id="cnrPlus1Name" name="plus1Name" placeholder="Имя (+1)" autocomplete="off">
+              </div>
+              <div class="cnr-field">
+                <label class="cnr-label" for="cnrPlus1Surname">Фамилия (+1)</label>
+                <input type="text" class="cnr-input" id="cnrPlus1Surname" name="plus1Surname" placeholder="Фамилия (+1)" autocomplete="off">
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="cnr-form-submit" id="cnrFormSubmit">Отправить ответы</button>
+          <p class="cnr-form-msg" id="cnrFormMsg" hidden role="status">Спасибо! Ваши ответы сохранены.</p>
+
+        </form>
+      </div>
+
+    </div>
+
     <!-- ===== доп. строка-кнопка строго под «Подтвердить» (#openRsvpBtn) =====
          сверху тонкая светло-серая разделительная линия 1px solid #e5e5e5, ширина ~90% до 440px, по центру, margin-top 28px;
          под линией по центру кликабельная кнопка-ссылка без рамки и фона, одна строка:
@@ -625,6 +706,61 @@
     <p class="footer__date">28 · 08 · 2027</p>
   </footer>
 
+</div>
+
+<!-- ================= ШАГ 1: модальное окно подтверждения (вне .page, чтобы не обрезалось) =================
+     открывается по клику на #openRsvpBtn «Подтвердить»; белая карточка по центру, border-radius 20px, затемнённый фон, ✕ сверху справа -->
+<div class="cnr-modal" id="cnrModal" hidden role="dialog" aria-modal="true" aria-labelledby="cnrModalTitle">
+  <div class="cnr-modal__backdrop" data-cnr-close aria-hidden="true"></div>
+  <div class="cnr-modal__card" role="document">
+
+    <button type="button" class="cnr-modal__close" id="cnrModalClose" data-cnr-close aria-label="Закрыть">✕</button>
+
+    <form class="cnr-modal__form" id="cnrModalForm" novalidate>
+
+      <h3 class="cnr-modal__title" id="cnrModalTitle">Для подтверждения приглашения<br>введите Имя и Фамилию:</h3>
+
+      <!-- Имя (обязательное) -->
+      <div class="cnr-field">
+        <label class="cnr-label" for="cnrName">Имя</label>
+        <input type="text" class="cnr-input" id="cnrName" name="name" required placeholder="Имя" autocomplete="given-name">
+      </div>
+
+      <!-- Фамилия (обязательное) -->
+      <div class="cnr-field">
+        <label class="cnr-label" for="cnrSurname">Фамилия</label>
+        <input type="text" class="cnr-input" id="cnrSurname" name="surname" required placeholder="Фамилия" autocomplete="family-name">
+      </div>
+
+      <!-- Номер телефона + удобный выбор кода страны/оператора -->
+      <div class="cnr-field">
+        <label class="cnr-label" for="cnrPhone">Введите ваш номер телефона</label>
+        <div class="cnr-phone-row">
+          <!-- переключатель страны: Беларусь +375 по умолчанию / Россия +7 -->
+          <select class="cnr-phone-country" id="cnrPhoneCountry" name="country" aria-label="Код страны">
+            <option value="BY" selected>Беларусь +375</option>
+            <option value="RU">Россия +7</option>
+          </select>
+          <!-- код оператора Беларуси: +375 (29/33/44/25), показывается только для Беларуси -->
+          <select class="cnr-phone-op" id="cnrPhoneOp" name="operator" aria-label="Код оператора Беларуси">
+            <option value="29" selected>29</option>
+            <option value="33">33</option>
+            <option value="44">44</option>
+            <option value="25">25</option>
+          </select>
+          <input type="tel" class="cnr-input cnr-input--phone" id="cnrPhone" name="phone" required inputmode="numeric" autocomplete="tel" placeholder="XXX-XX-XX">
+        </div>
+        <span class="cnr-phone-hint" id="cnrPhoneHint">Беларусь +375 (29/33/44/25) XXX-XX-XX</span>
+      </div>
+
+      <!-- тёмно-коричневая овальная кнопка #3b1e0e, border-radius 999px, белая галочка ✓ + Cormorant -->
+      <button type="submit" class="cnr-modal__submit" id="cnrModalSubmit">
+        <span class="cnr-modal__check" aria-hidden="true">✓</span>
+        <span class="cnr-modal__submit-text">Подтвердить</span>
+      </button>
+
+    </form>
+  </div>
 </div>
 
 <script src="../js/script.js" defer></script>
