@@ -1363,24 +1363,14 @@
     var section = document.getElementById("schedNew");
     if (!section) return;
 
-    /* ---------- 1) scroll-reveal пунктов ---------- */
-    var items = Array.prototype.slice.call(section.querySelectorAll(".schednew-anim"));
+    /* ---------- 1) появление пунктов ПРИВЯЗАНО к движению сердечка #schedNewHeart ----------
+       (вместо отдельного IntersectionObserver; логика в том же обработчике скролла, где двигается сердечко)
+       изначально .schednew__item скрыты; как только progress >= dotProgress[i] - 0.02 -> .is-visible
+       (одновременно текст + картинка); при скролле вверх и progress < dotProgress[i] - 0.02 класс снимается. */
+    var schedItems = Array.prototype.slice.call(section.querySelectorAll(".schednew__item"));
     document.documentElement.classList.add("schednew-js");
-    function reveal(el) { el.classList.add("schednew-in"); }
-    function showAll() { items.forEach(reveal); }
-
-    if (reduceMotionNow() || !("IntersectionObserver" in window)) {
-      showAll();
-    } else {
-      var rev = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          reveal(entry.target);
-          rev.unobserve(entry.target);   /* один раз */
-        });
-      }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
-      items.forEach(function (el) { rev.observe(el); });
-    }
+    /* `items` больше не используется отдельным наблюдателем */
+    var items = schedItems;
 
     /* ---------- 2) сердечко по S-линии по scroll-progress ---------- */
     var track = section.querySelector(".schednew__timeline");
@@ -1427,9 +1417,25 @@
 
       heart.style.left = xPct.toFixed(2) + "%";
       heart.style.top = yPct.toFixed(2) + "%";
-      heart.style.transform = "translate(-50%,-50%)";
 
-      progress.style.strokeDashoffset = (1 - p).toFixed(4);   /* пройденная часть → чёрная */
+      /* анимация увеличения сердечка при прохождении через любую из 5 точек-маркеров:
+         в радиусе ±2% прогресса от вершины -> scale(1.45) (transition .2s ease), иначе scale(1);
+         (дополнительно: можно считать расстояние в px до точки в радиусе 15–20px) */
+      var nearDot = false;
+      var dps = window.__schedNewDotProgress || [];
+      for (var dk = 0; dk < dps.length; dk++) {
+        if (Math.abs(p - dps[dk]) < 0.02) { nearDot = true; break; }   /* ±2% прогресса */
+      }
+      heart.style.transform = "translate(-50%,-50%) scale(" + (nearDot ? 1.45 : 1) + ")";
+
+      /* появление пунктов по мере продвижения сердечка до каждой точки (progress >= dotProgress[i] - 0.02) */
+      for (var it = 0; it < schedItems.length; it++) {
+        var dotP = (it < dps.length) ? dps[it] : (it / schedItems.length);   /* позиция точки вдоль линии */
+        var showItem = p >= dotP - 0.02;
+        schedItems[it].classList.toggle("is-visible", showItem);             /* обратимо при скролле вверх */
+      }
+
+      progress.style.strokeDashoffset = (1 - p).toFixed(4);   /* пройденная часть → чёрная, синхронно с сердечком */
 
       if (Math.abs(targetProgress - currentProgress) > 0.0008) schedule();
     }
@@ -1488,6 +1494,21 @@
       var samples = []; var N = 600;
       for (var i = 0; i <= N; i++) { samples.push(line.getPointAtLength(total * i / N)); }
 
+      /* 5 вершин (peaks) синусоиды: локальные экстремумы по X через getPointAtLength; чередование справа/слева */
+      var peaks = []; var dotProgress = [];
+      for (var s = 1; s < samples.length - 1; s++) {
+        var prev = samples[s - 1], cur = samples[s], nxt = samples[s + 1];
+        var isR = cur.x >= prev.x && cur.x >= nxt.x && (cur.x - VB / 2) > 2;   /* правый изгиб */
+        var isL = cur.x <= prev.x && cur.x <= nxt.x && (VB / 2 - cur.x) > 2;   /* левый изгиб */
+        if (isR || isL) { peaks.push({ p: cur, len: total * s / (samples.length - 1) }); }
+      }
+      /* оставить ровно 5, чередование; порядок сверху вниз */
+      if (peaks.length > 5) { /* сжать до 5 равномерно по длине */ 
+        var reduced = [];
+        for (var q = 0; q < 5; q++) { reduced.push(peaks[Math.round(q * (peaks.length - 1) / 4)]); }
+        peaks = reduced;
+      }
+
       var items = Array.prototype.slice.call(section.querySelectorAll(".schednew__item"));
 
       dots.forEach(function (dot, idx) {
@@ -1499,10 +1520,15 @@
         }
 
         var chosen;
-        if (targetY == null) {
+        if (peaks.length === 5) {
+          /* строго НА вершину изгиба через getPointAtLength; чередование справа/слева */
+          chosen = peaks[idx % 5].p;
+          dotProgress.push(peaks[idx % 5].len / total);
+        } else if (targetY == null) {
           /* fallback: 5 вершин по длине кривой */
           var peakT = [0.10, 0.30, 0.50, 0.70, 0.90][idx % 5];
           chosen = line.getPointAtLength(total * peakT);
+          dotProgress.push(peakT);
         } else {
           /* на кривой: точка с минимальным |p.y - targetY| (и, при равенстве, ближайшая к пику по X) */
           chosen = samples[0]; var bestD = Infinity;
@@ -1520,8 +1546,12 @@
         var yPct = clamp(chosen.y / VB * 100, 0, 100);
         dot.style.left = xPct.toFixed(2) + "%";
         dot.style.top = yPct.toFixed(2) + "%";
-        dot.style.transform = "translate(-50%,-50%)";
+        dot.style.transform = "translate(-50%,-50%) scale(1)";
       });
+
+      /* запомнить прогресс вершин для анимации пульсации сердечка */
+      dotProgress.sort(function (a, b) { return a - b; });
+      window.__schedNewDotProgress = dotProgress.slice(0, 5);
     }
 
     /* позиции зависят от высоты пунктов и ширины блока -> пересчитываем */
@@ -1530,5 +1560,190 @@
     window.addEventListener("resize", place, { passive: true });
     /* после появления пунктов/шрифтов */
     window.setTimeout(place, 120);
+  })();
+
+  /* =======================================================
+     НОВЫЙ БЛОК «КОЛЛАЖ-МУДБОРД» (#moodboard): scroll-reveal ONCE
+     изначально 5 фото скрыты (opacity:0;translateY(25px)); при скролле вниз выезжают снизу вверх
+     (transition opacity/transform .6s ease) + каскадная задержка (0s/.1s/.2s/.3s/.4s через CSS transition-delay);
+     собственный IntersectionObserver, `.is-in`, `unobserve`, один раз. (добавлено в конец; существующий код не изменён)
+     ======================================================= */
+  (function initMoodboard() {
+    var board = document.getElementById("moodboard");
+    if (!board) return;
+    var imgs = Array.prototype.slice.call(board.querySelectorAll(".moodboard__img"));
+    if (!imgs.length) return;
+
+    function showAll() { imgs.forEach(function (el) { el.classList.add("is-in"); }); }
+
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) { showAll(); return; }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        io.unobserve(entry.target);   /* один раз */
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    imgs.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* =======================================================
+     НОВЫЙ ФИНАЛЬНЫЙ БЛОК «ЛОКАЦИЯ» (#locationNew)
+     1) scroll-reveal: скрыты (opacity:0;translateY(30px)) -> .is-in (.7s ease, снизу вверх) через IntersectionObserver, один раз;
+     2) «Стопка карточек»: CSS 3D transforms + JS; активная сверху (z-index:10,brightness(1),scale(1)rotate(0)),
+        предыдущая уходит назад (z-index↓,scale(.92),лёгкий сдвиг вниз/вбок,brightness(.65)),
+        следующая влетает слева направо (translateX(-110%) rotate(-12deg) scale(.9)->translateX(0) rotate(0) scale(1), cubic-bezier(.22,1,.36,1));
+        свайп touch + drag мышкой + клик по карточке + стрелки + точки; ЗАЦИКЛИВАНИЕ (i+1)%n.
+     (добавлено в конец; существующий код не изменён; без тяжёлых библиотек)
+     ======================================================= */
+  (function initLocation() {
+    var section = document.getElementById("locationNew");
+    if (!section) return;
+    var reduce = reduceMotionNow();
+
+    /* ---------- 1) scroll-reveal ---------- */
+    var revealEls = Array.prototype.slice.call(section.querySelectorAll(".loc-reveal"));
+    document.documentElement.classList.add("loc-js");
+    function revealAll() { revealEls.forEach(function (el) { el.classList.add("is-in"); }); }
+    if (reduce || !("IntersectionObserver" in window)) { revealAll(); }
+    else {
+      var ro = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          ro.unobserve(entry.target);   /* один раз */
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+      revealEls.forEach(function (el) { ro.observe(el); });
+    }
+
+    /* ---------- 2) Стопка карточек ---------- */
+    var stack = document.getElementById("locStack");
+    var cards = stack ? Array.prototype.slice.call(stack.querySelectorAll(".loc__card")) : [];
+    if (!stack || !cards.length) return;
+
+    var dotsWrap = document.getElementById("locDots");
+    var prevBtn = document.getElementById("locPrev");
+    var nextBtn = document.getElementById("locNext");
+
+    var n = cards.length;
+    var active = 0;      /* текущая активная */
+    var prev = -1;       /* предыдущая (ушедшая назад) */
+    var EASE = "cubic-bezier(.22,1,.36,1)";
+    var TRANS = "transform .55s " + EASE + ",opacity .55s ease,filter .55s ease";
+
+    cards.forEach(function (card) {
+      card.style.willChange = "transform,opacity,filter";
+      card.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    });
+
+    /* точки-индикаторы */
+    var dots = [];
+    if (dotsWrap) {
+      dotsWrap.innerHTML = "";
+      cards.forEach(function (_, i) {
+        var dot = document.createElement("button");
+        dot.type = "button"; dot.className = "loc__dot"; dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", "Фото " + (i + 1));
+        dot.addEventListener("click", function (e) { e.stopPropagation(); goTo(i); });
+        dotsWrap.appendChild(dot); dots.push(dot);
+      });
+    }
+    function syncDots() {
+      dots.forEach(function (d, i) { d.classList.toggle("is-active", i === active); d.setAttribute("aria-selected", i === active ? "true" : "false"); });
+    }
+
+    function applyBase() {
+      cards.forEach(function (card, i) {
+        card.style.transition = reduce ? "none" : TRANS;
+        if (i === active) {
+          card.style.zIndex = "10";                                   /* активное сверху */
+          card.style.opacity = "1";
+          card.style.filter = "brightness(1)";                        /* яркое */
+          card.style.transform = "translateX(0) rotate(0deg) scale(1)";/* ровно */
+        } else {
+          var isPrev = (i === prev);
+          card.style.zIndex = isPrev ? "5" : "1";                     /* понижается z-index */
+          card.style.opacity = "1";
+          card.style.filter = "brightness(.65)";                      /* затемняется */
+          card.style.transform = "translateY(8px) translateX(4px) scale(.92)";  /* сдвиг вниз/вбок + scale(.92) */
+        }
+      });
+      syncDots();
+    }
+
+    function goTo(index) {
+      index = ((index % n) + n) % n;                                  /* зацикливание */
+      if (index === active) return;
+      var leaving = cards[prev] || null;
+      prev = active; active = index;
+      var incoming = cards[active];
+
+      if (!reduce && incoming) {
+        /* влетает слева направо с прокручиванием/поворотом */
+        incoming.style.transition = "none";
+        incoming.style.transform = "translateX(-110%) rotate(-12deg) scale(.9)";
+        incoming.style.filter = "brightness(.85)";
+        incoming.style.opacity = "1";
+        incoming.style.zIndex = "11";
+        void incoming.offsetWidth;                                    /* reflow */
+        incoming.style.transition = TRANS;
+      }
+      if (leaving) { /* предыдущее плавно уходит назад за текущую */ }
+
+      applyBase();                                                    /* incoming -> active(translateX0 rotate0 scale1 brightness1 z10) */
+    }
+
+    function next() { goTo(active + 1); }
+    function prevCard() { goTo(active - 1); }
+
+    if (nextBtn) nextBtn.addEventListener("click", function (e) { e.stopPropagation(); next(); });
+    if (prevBtn) prevBtn.addEventListener("click", function (e) { e.stopPropagation(); prevCard(); });
+
+    /* клик по карточке */
+    cards.forEach(function (card) { card.addEventListener("click", function () { if (!dragMoved) next(); }); });
+
+    /* ---------- свайп пальцем (touch) ---------- */
+    var tStartX = 0, tStartY = 0, tActive = false, dragMoved = false;
+    stack.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches.length) return;
+      tActive = true; dragMoved = false; tStartX = e.touches[0].clientX; tStartY = e.touches[0].clientY;
+    }, { passive: true });
+    stack.addEventListener("touchmove", function (e) {
+      if (!tActive || !e.touches || !e.touches.length) return;
+      var dx = e.touches[0].clientX - tStartX, dy = e.touches[0].clientY - tStartY;
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) dragMoved = true;
+    }, { passive: true });
+    stack.addEventListener("touchend", function (e) {
+      if (!tActive) return; tActive = false;
+      var endX = (e.changedTouches && e.changedTouches.length) ? e.changedTouches[0].clientX : tStartX;
+      var dx = endX - tStartX;
+      if (Math.abs(dx) > 45) { if (dx < 0) next(); else prevCard(); dragMoved = true; }
+      window.setTimeout(function () { dragMoved = false; }, 0);
+    }, { passive: true });
+
+    /* ---------- перетаскивание мышкой (drag) ---------- */
+    var mDown = false, mStartX = 0;
+    stack.addEventListener("mousedown", function (e) { mDown = true; dragMoved = false; mStartX = e.clientX; stack.classList.add("is-dragging"); });
+    window.addEventListener("mousemove", function (e) { if (!mDown) return; if (Math.abs(e.clientX - mStartX) > 6) dragMoved = true; });
+    window.addEventListener("mouseup", function (e) {
+      if (!mDown) return; mDown = false; stack.classList.remove("is-dragging");
+      var dx = e.clientX - mStartX;
+      if (Math.abs(dx) > 45) { if (dx < 0) next(); else prevCard(); }
+      window.setTimeout(function () { dragMoved = false; }, 0);
+    });
+    /* не дать тексту/изображению «перетаскиваться» браузером + не кликать после драга */
+    stack.addEventListener("click", function (e) { if (dragMoved) { e.stopPropagation(); } });
+
+    /* keyboard */
+    stack.setAttribute("tabindex", "0");
+    stack.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); prevCard(); }
+    });
+
+    applyBase();
   })();
 })();

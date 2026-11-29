@@ -355,6 +355,29 @@
 
     </div>
 
+    <!-- ============ НОВЫЙ БЛОК «КОЛЛАЖ-МУДБОРД» 5 фото (строго после кружочков палитры) ============
+         position:relative + наложение слоёв z-index; object-fit:cover; src="" (пути пропишете сами); без интерфейса редактора
+         скрыты (opacity:0;translateY(25px)) -> при скролле плавно выезжают снизу вверх .6s + каскад 0/.1/.2/.3/.4 (IntersectionObserver, один раз)
+         ничего существующего не меняется; стили — в конец CSS; логика — в конец JS -->
+    <section class="moodboard" id="moodboard" aria-label="Коллаж-мудборд">
+
+      <!-- Фото 1: Верхнее левое — вертикальное фото девушек в вечерних платьях; сверху слева, чуть выше центра, лёгкий нахлёст на левый верхний угол центрального, поверх (z-index выше) -->
+      <img class="moodboard__img moodboard__img--1" src="../photos/pare_bage_1.jpg" alt="Верхнее левое" data-anim-type="none" loading="lazy">
+
+      <!-- Фото 2: Центральное — самое крупное вертикальное фото группы парней и девушек в вечерних нарядах; по центру, базовый слой, края слегка перекрыты соседями -->
+      <img class="moodboard__img moodboard__img--2" src="../photos/red_pare.jpg" alt="Центральное" data-anim-type="none" loading="lazy">
+
+      <!-- Фото 3: Верхнее правое — вертикальное фото мужских аксессуаров (ремень, туфли, галстук, запонки); справа вверху, чуть ниже верхнего края центрального, лёгкий нахлёст на правый край центрального, поверх -->
+      <img class="moodboard__img moodboard__img--3" src="../photos/pare.jpg" alt="Верхнее правое" data-anim-type="none" loading="lazy">
+
+      <!-- Фото 4: Нижнее левое — вертикальное/почти квадратное фото женских аксессуаров (босоножки, клатч, серьги); слева внизу под фото 1, нахлёст на нижний левый угол центрального, поверх -->
+      <img class="moodboard__img moodboard__img--4" src="../photos/bage.jpg" alt="Нижнее левое" data-anim-type="none" loading="lazy">
+
+      <!-- Фото 5: Нижнее правое — вертикальное фото трёх парней в костюмах; справа внизу под фото 3, чуть ниже центрального, нахлёст на правый нижний край центрального, поверх -->
+      <img class="moodboard__img moodboard__img--5" src="../photos/red.jpg" alt="Нижнее правое" data-anim-type="none" loading="lazy">
+
+    </section>
+
     <!-- ===== 2. ЗАГОЛОВОК ТАЙМЕРА =====
          Patriciana/Particiana, чёрный, заглавные, две строки по центру
          анимация: zoom-out 0.5s scale(1.12)->scale(1) + opacity 0->1 -->
@@ -526,7 +549,7 @@
       <ol class="schednew__items">
 
         <!-- Пункт 1 (12:00): текст слева (к линии по правому краю), картинка справа -->
-        <li class="schednew__item schednew__item--text-left schednew-anim">
+        <li class="schednew__item schednew__item--text-left">
                     <div class="schednew__cell schednew__text">
             <span class="schednew__time">12:00</span>
             <b class="schednew__name">Торжественная регистрация</b>
@@ -539,7 +562,7 @@
         </li>
 
         <!-- Пункт 2 (14:00): картинка слева, текст справа (к линии по левому краю) -->
-        <li class="schednew__item schednew__item--img-left schednew-anim">
+        <li class="schednew__item schednew__item--img-left">
                     <div class="schednew__cell schednew__imgcell">
             <!-- Картинка 2: Бокалы -->
             <img class="schednew__img" src="../photos/bocals.png" alt="Бокалы" data-anim-type="none">
@@ -552,7 +575,7 @@
         </li>
 
         <!-- Пункт 3 (15:00): текст слева (по правому краю), картинка справа -->
-        <li class="schednew__item schednew__item--text-left schednew-anim">
+        <li class="schednew__item schednew__item--text-left">
                     <div class="schednew__cell schednew__text">
             <span class="schednew__time">15:00</span>
             <b class="schednew__name">Фотосессия</b>
@@ -565,7 +588,7 @@
         </li>
 
         <!-- Пункт 4 (17:00): картинка слева, текст справа (по левому краю) -->
-        <li class="schednew__item schednew__item--img-left schednew-anim">
+        <li class="schednew__item schednew__item--img-left">
                     <div class="schednew__cell schednew__imgcell">
             <!-- Картинка 4: Банкет -->
             <img class="schednew__img" src="../photos/podnos.png" alt="Поднос / клош" data-anim-type="none">
@@ -578,7 +601,7 @@
         </li>
 
         <!-- Пункт 5 (23:00): текст слева (по правому краю), картинка справа -->
-        <li class="schednew__item schednew__item--text-left schednew-anim">
+        <li class="schednew__item schednew__item--text-left">
                     <div class="schednew__cell schednew__text">
             <span class="schednew__time">23:00</span>
             <b class="schednew__name">Окончание праздничного дня</b>
@@ -592,6 +615,46 @@
 
       </ol>
     </div>
+  </section>
+
+  <!-- ================= НОВЫЙ ФИНАЛЬНЫЙ БЛОК «ЛОКАЦИЯ» (самый низ, последним блоком) =================
+       Ничего существующего не меняется; разметка — только в HTML; стили — в конец CSS; скрипт — в конец JS.
+       Стопка карточек: CSS 3D + JS (свайп touch / drag мышкой / клик / стрелки / точки; зацикливание); скрыты (opacity:0;translateY(30px)) -> .is-in .7s (IntersectionObserver). -->
+  <section class="loc" id="locationNew" aria-labelledby="locTitle">
+
+    <h2 class="loc__title loc-reveal" id="locTitle">ЛОКАЦИЯ</h2>
+
+    <!-- интерактивная стопка фотографий (горизонтальный прямоугольник 4/3, border-radius 20px, мягкая тень) -->
+    <div class="loc__stackwrap loc-reveal">
+      <div class="loc__stack" id="locStack" aria-roledescription="carousel" aria-label="Фото локации">
+
+        <!-- Фото локации 1 -->
+        <img class="loc__card" src="../photos/photo_y3.jpg" alt="Фото локации 1" data-anim-type="none" draggable="false">
+        <!-- Фото локации 2 -->
+        <img class="loc__card" src="../photos/IMG_1156.jpg" alt="Фото локации 2" data-anim-type="none" draggable="false">
+        <!-- Фото локации 3 -->
+        <img class="loc__card" src="../photos/image_2026-11-29_21-25-37.png" alt="Фото локации 3" data-anim-type="none" draggable="false">
+        <!-- Фото локации 4 -->
+        <img class="loc__card" src="../photos/photo_y1.jpg" alt="Фото локации 4" data-anim-type="none" draggable="false">
+
+      </div>
+
+      <!-- полупрозрачные стрелки по бокам -->
+      <button type="button" class="loc__arrow loc__arrow--prev" id="locPrev" aria-label="Предыдущее фото">&#8249;</button>
+      <button type="button" class="loc__arrow loc__arrow--next" id="locNext" aria-label="Следующее фото">&#8250;</button>
+    </div>
+
+    <!-- точки-индикаторы (пагинация) под карточкой -->
+    <div class="loc__dots" id="locDots" role="tablist" aria-label="Пагинация"></div>
+
+    <!-- подпись под фотографиями (по центру) -->
+    <div class="loc__caption loc-reveal">
+      <!-- Название места (полужирный шрифт с засечками); поменяете текст -->
+      <p class="loc__name">Усадьба "Хорошее место"</p>
+      <!-- Адрес (курсивный шрифт с засечками, чуть меньше) -->
+      <p class="loc__address">г. Гомель, д. Осовцы, ул.Приозерная 1А</p>
+    </div>
+
   </section>
 
 </div>
