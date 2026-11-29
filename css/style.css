@@ -1774,3 +1774,119 @@ html.cn-js #contactsNew .cn-anim--text.cn-in{animation:cnZoomOutText .5s cubic-b
   z-index: 2;
 }
   
+
+/* =========================================================
+   НОВАЯ СЕКЦИЯ (#rsvpNew): дресс-код + палитра + таймер + подтверждение — только этот блок
+   (добавлено в конец файла; существующие стили НЕ изменяются)
+   ========================================================= */
+#rsvpNew.cnr{
+  position:relative;
+  width:100%;box-sizing:border-box;
+  margin:0;margin-top:-1px;                /* без зазора стыкуется с нижней белой волной видео */
+  padding:clamp(48px,9vw,84px) 24px clamp(56px,11vw,96px);
+  background:#ffffff;background-image:none; /* чистый белый фон */
+  color:#000000;text-align:center;
+}
+
+/* ---------- 1. блок дресс-кода + палитра ---------- */
+#rsvpNew .cnr__block{max-width:520px;margin:0 auto;}
+#rsvpNew .cnr__text{
+  margin:0 auto clamp(18px,4vw,26px);max-width:38ch;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-weight:400;font-style:normal;
+  font-size:clamp(15px,4.2vw,18px);line-height:1.5;color:#000000;text-align:center;
+}
+/* 5 кружков в один ряд */
+#rsvpNew .cnr__palette{
+  display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;
+  gap:clamp(8px,2.4vw,16px);margin:0 auto;
+}
+#rsvpNew .cnr__swatch{
+  flex:0 0 auto;
+  width:clamp(38px,9vw,42px);height:clamp(38px,9vw,42px);   /* диаметр 38–42px */
+  aspect-ratio:1/1;border-radius:50%;                       /* ровные круги */
+  border:1px solid #999999;box-sizing:border-box;           /* тонкая светло-серая обводка */
+  background:transparent;box-shadow:none;                   /* без свечения */
+}
+#rsvpNew .cnr__swatch:nth-child(1){background:#ede7e1;}     /* молочно-бежевый */
+#rsvpNew .cnr__swatch:nth-child(2){background:#c2bcb4;}     /* светлый тауп / серо-бежевый */
+#rsvpNew .cnr__swatch:nth-child(3){background:#8a837b;}     /* средний серо-коричневый */
+#rsvpNew .cnr__swatch:nth-child(4){background:#47433e;}     /* тёмный графитово-коричневый */
+#rsvpNew .cnr__swatch:nth-child(5){background:#181818;}     /* глубокий чёрный */
+
+/* ---------- 2. заголовок таймера ---------- */
+#rsvpNew .cnr__title{
+  margin:clamp(34px,7vw,56px) 0 clamp(20px,4vw,30px);
+  font-family:'Patriciana';font-weight:300;font-style:normal;
+  font-size:clamp(29.43px,6.5vw,44px);line-height:1.43;letter-spacing:normal;padding-top: 6.2%;
+  text-transform:uppercase;text-align:center;color:rgb(0, 0, 0);
+}
+
+/* ---------- 3. обратный отсчёт: 5 колонок в один ряд ---------- */
+#rsvpNew .cnr__countdown{
+  display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;
+  gap:clamp(8px,3vw,22px);max-width:560px;margin:0 auto;width:100%;
+}
+#rsvpNew .cnr__cell{flex:1 1 0;min-width:0;text-align:center;}
+#rsvpNew .cnr__num{
+  display:block;
+  font-family:'Patriciana','Particiana',serif;font-weight:300;font-style:normal;
+  font-size:clamp(26px,7.5vw,52px);line-height:1;letter-spacing:.01em;
+  color:#000000;font-variant-numeric:tabular-nums;text-align:center;
+}
+#rsvpNew .cnr__label{
+  display:block;margin-top:clamp(8px,2vw,12px);
+  font-family:'Patriciana','Particiana',serif;font-weight:300;font-style:normal;
+  font-size:clamp(11px,2.6vw,15px);line-height:1.3;letter-spacing:.02em;
+  text-transform:none;                    /* строчными буквами */
+  color:#000000;text-align:center;
+}
+
+/* ---------- 4. призыв подтвердить присутствие ---------- */
+#rsvpNew .cnr__rsvp{
+  margin:clamp(34px,7vw,56px) auto clamp(20px,4vw,30px);max-width:34ch;
+  font-family:'CormorantInfant';
+  font-weight:400;padding-bottom: 9.8%;padding-top: 7.2%;
+  font-size:clamp(23.16px,4.6vw,26px);color:rgb(0, 0, 0);text-align:center;
+}
+
+/* ---------- 5. кнопка «Подтвердить» ---------- */
+#rsvpNew .cnr__btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:min(90%,440px);height:clamp(52px,13vw,56px);min-height:52px;padding:0 22px;box-sizing:border-box;
+  margin:0 auto;border:0;border-radius:12px;cursor:pointer;
+  background:linear-gradient(180deg,#9a9a9a 0%,#7a7a7a 100%);   /* серый градиент */
+  box-shadow:0 4px 12px rgba(0,0,0,.18);                        /* лёгкая тень */
+  color:rgb(255, 255, 255);text-align:center;opacity: 0;
+  font-family:'Patriciana';font-weight:400;font-style:normal;
+  font-size:clamp(27.89px,4vw,18px);line-height:1;
+  transition:filter .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+#rsvpNew .cnr__btn:hover{filter:brightness(1.06);box-shadow:0 6px 16px rgba(0,0,0,.22);}
+#rsvpNew .cnr__btn:active{transform:translateY(1px);filter:brightness(.96);}
+#rsvpNew .cnr__btn:focus-visible{outline:2px solid #000000;outline-offset:3px;}
+#rsvpNew .cnr__check{color:#ffffff;font-weight:700;line-height:1;}   /* белая галочка */
+#rsvpNew .cnr__btn-text{color:#ffffff;font-weight:400;}              /* тонкий белый текст */
+
+/* ================= scroll-reveal (только при прокрутке, один раз) =================
+   по умолчанию (без JS) элементы видимы; скрываем только когда активен JS (html.cnr-js) */
+#rsvpNew .cnr-anim{opacity:1;will-change:transform,opacity;transform-origin:center center;}
+html.cnr-js #rsvpNew .cnr-anim{opacity:0;}
+html.cnr-js #rsvpNew .cnr-anim.cnr-in{opacity:1;}
+
+/* дресс-код + палитра: fade 0.5s opacity 0->1 */
+@keyframes cnrFade{from{opacity:0}to{opacity:1}}
+html.cnr-js #rsvpNew .cnr-anim--fade.cnr-in{animation:cnrFade .5s ease both;}
+
+/* заголовок / призыв: zoom-out 0.5s scale(1.12)->scale(1) + opacity 0->1 */
+@keyframes cnrZoomOut{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+html.cnr-js #rsvpNew .cnr-anim--zoom.cnr-in{animation:cnrZoomOut .5s cubic-bezier(.215,.61,.355,1) both;}
+
+/* обратный отсчёт: fade-up 0.5s translateY(24px)->translateY(0) + opacity 0->1 */
+@keyframes cnrFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+html.cnr-js #rsvpNew .cnr-anim--fadeup.cnr-in{animation:cnrFadeUp .5s cubic-bezier(.215,.61,.355,1) both;}
+
+/* кнопка «Подтвердить» использует то же `.cnr-anim--fade` (fade 0.5s opacity 0->1), правило выше */
+
+@media (prefers-reduced-motion:reduce){
+  html.cnr-js #rsvpNew .cnr-anim{opacity:1!important;transform:none!important;animation:none!important;}
+}

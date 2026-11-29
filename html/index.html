@@ -330,6 +330,65 @@
     </div>
   </section>
 
+  <!-- ================= НОВАЯ СЕКЦИЯ (строго после видео #videoWide): дресс-код + палитра + таймер + подтверждение =================
+       Чистый белый фон #ffffff, без зазора стыкуется с нижней белой волной видео.
+       Предыдущие секции / стили / шрифты / код не затрагиваются.
+       Разметка — только в HTML; стили — в конец CSS; скрипты — в конец JS.
+       Все анимации: scroll-reveal строго один раз при прокрутке до каждого элемента (IntersectionObserver). -->
+  <section class="cnr" id="rsvpNew">
+
+    <!-- ===== 1. БЛОК ДРЕСС-КОДА + ПАЛИТРА ЦВЕТОВ =====
+         анимация блока (текст + кружки): fade opacity 0->1 0.5s -->
+    <div class="cnr__block cnr-anim cnr-anim--fade">
+
+      <!-- текст: TildaSans, чёрный, по центру -->
+      <p class="cnr__text">Будем благодарны, если при выборе нарядов на наше торжество вы придержитесь следующей палитры</p>
+
+      <!-- 5 кружков в один ряд под текстом: Ø 38–42px, border-radius 50%, 1px solid #999999, без свечения, слева направо -->
+      <div class="cnr__palette" aria-label="Палитра цветов">
+        <span class="cnr__swatch" aria-label="Молочно-бежевый #ede7e1"></span>
+        <span class="cnr__swatch" aria-label="Светлый тауп / серо-бежевый #c2bcb4"></span>
+        <span class="cnr__swatch" aria-label="Средний серо-коричневый #8a837b"></span>
+        <span class="cnr__swatch" aria-label="Тёмный графитово-коричневый #47433e"></span>
+        <span class="cnr__swatch" aria-label="Глубокий чёрный #181818"></span>
+      </div>
+
+    </div>
+
+    <!-- ===== 2. ЗАГОЛОВОК ТАЙМЕРА =====
+         Patriciana/Particiana, чёрный, заглавные, две строки по центру
+         анимация: zoom-out 0.5s scale(1.12)->scale(1) + opacity 0->1 -->
+    <h2 class="cnr__title cnr-anim cnr-anim--zoom">ДО НАШЕГО ДНЯ<br>ОСТАЛОСЬ:</h2>
+
+    <!-- ===== 3. РАБОЧИЙ ОБРАТНЫЙ ОТСЧЁТ до 28.08.2027 15:00 (+03:00) =====
+         5 колонок в один ряд (недель, дней, часов, минут, секунд), живой отсчёт через JS
+         крупные тонкие цифры Patriciana + подписи строчными под цифрами тем же шрифтом
+         анимация: fade-up 0.5s translateY(24px)->translateY(0) + opacity 0->1 -->
+    <div class="cnr__countdown cnr-anim cnr-anim--fadeup" id="cnrCountdown" data-date="2027-08-28T15:00:00+03:00" aria-label="До свадьбы осталось">
+      <div class="cnr__cell" data-unit="weeks"><span class="cnr__num">00</span><span class="cnr__label">недель</span></div>
+      <div class="cnr__cell" data-unit="days"><span class="cnr__num">00</span><span class="cnr__label">дней</span></div>
+      <div class="cnr__cell" data-unit="hours"><span class="cnr__num">00</span><span class="cnr__label">часов</span></div>
+      <div class="cnr__cell" data-unit="minutes"><span class="cnr__num">00</span><span class="cnr__label">минут</span></div>
+      <div class="cnr__cell" data-unit="seconds"><span class="cnr__num">00</span><span class="cnr__label">секунд</span></div>
+    </div>
+
+    <!-- ===== 4. ПРИЗЫВ ПОДТВЕРДИТЬ ПРИСУТСТВИЕ =====
+         Cormorant / Cormorant Garamond, курсив italic, чёрный, по центру, две строки
+         анимация: zoom-out 0.5s scale(1.12)->scale(1) + opacity 0->1 -->
+    <p class="cnr__rsvp cnr-anim cnr-anim--zoom">Пожалуйста, подтвердите свое<br>присутствие до 01.01.2027</p>
+
+    <!-- ===== 5. КНОПКА «ПОДТВЕРДИТЬ» =====
+         широкая прямоугольная, border-radius 12px, ширина ~90% (до 440px), высота 52–56px,
+         серый градиент #9a9a9a->#7a7a7a, лёгкая тень; белая галочка ✓ + белый текст TildaSans
+         анимация: fade opacity 0->1 0.5s
+         ПРИМЕЧАНИЕ: пока просто визуальная кнопка id="openRsvpBtn"; всплывающую анкету добавим следующим шагом -->
+    <button type="button" class="cnr__btn cnr-anim cnr-anim--fade" id="openRsvpBtn">
+      <span class="cnr__check" aria-hidden="true">✓</span>
+      <span class="cnr__btn-text">Подтвердить</span>
+    </button>
+
+  </section>
+
   <!-- ================= ЭТО ЛЮБОВЬ ================= -->
   <section class="section section--light love" id="love">
     <h2 class="section-title reveal">Это любовь</h2>

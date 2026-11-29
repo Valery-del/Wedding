@@ -862,4 +862,69 @@
 
     tryPlay();
   })();
+
+  /* =======================================================
+     НОВАЯ СЕКЦИЯ (#rsvpNew): scroll-reveal ONCE + рабочий обратный отсчёт
+     все анимации — строго один раз при прокрутке до каждого элемента (IntersectionObserver);
+     отсчёт до 2027-08-28T15:00:00+03:00, 5 колонок (недель/дней/часов/минут/секунд), обновление каждую секунду.
+     (добавлено в конец; существующий код не изменён)
+     ======================================================= */
+  (function initRsvpNew() {
+    var section = document.getElementById("rsvpNew");
+    if (!section) return;
+
+    /* ---- 1) scroll-reveal: один раз на каждый элемент ---- */
+    var items = Array.prototype.slice.call(section.querySelectorAll(".cnr-anim"));
+
+    /* CSS скрывает элементы только когда активен JS (html.cnr-js) */
+    document.documentElement.classList.add("cnr-js");
+
+    function showAll() { items.forEach(function (el) { el.classList.add("cnr-in"); }); }
+
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) {
+      showAll();
+    } else {
+      var rev = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;        /* только при прокрутке до блока */
+          entry.target.classList.add("cnr-in");
+          rev.unobserve(entry.target);              /* один раз */
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (el) { rev.observe(el); });
+    }
+
+    /* ---- 2) рабочий обратный отсчёт (свой, НЕ пересекается с существующим .countdown) ---- */
+    var cd = section.querySelector("#cnrCountdown") || section.querySelector(".cnr__countdown");
+    if (!cd) return;
+
+    var target = new Date(cd.getAttribute("data-date") || "2027-08-28T15:00:00+03:00").getTime();
+    if (isNaN(target)) target = new Date("2027-08-28T15:00:00+03:00").getTime();
+
+    function pad(n) { return String(n).padStart(2, "0"); }
+
+    function setUnit(unit, value) {
+      var cell = cd.querySelector('[data-unit="' + unit + '"]');
+      if (!cell) return;
+      var num = cell.querySelector(".cnr__num");
+      if (num) num.textContent = pad(value);
+    }
+
+    function tick() {
+      var diff = target - Date.now();
+      if (diff < 0) diff = 0;
+      var totalSeconds = Math.floor(diff / 1000);
+      var totalMinutes = Math.floor(totalSeconds / 60);
+      var totalHours = Math.floor(totalMinutes / 60);
+      var totalDays = Math.floor(totalHours / 24);
+      setUnit("weeks", Math.floor(totalDays / 7));
+      setUnit("days", totalDays % 7);
+      setUnit("hours", totalHours % 24);
+      setUnit("minutes", totalMinutes % 60);
+      setUnit("seconds", totalSeconds % 60);
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  })();
 })();
