@@ -1352,7 +1352,7 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
 .loveblock__bg{
   position:absolute;inset:-15% 0;z-index:0;pointer-events:none;will-change:background-position;
   /* ФОН: [путь_к_картинке_фона]  <-- подключите вашу картинку-паттерн (повторяющаяся каллиграфическая «это любовь») */
-  background-image:url("../photos/\ -4.jpg");
+  background-image:url("../photos/\ -6.jpg");
   background-color:#fbfaf8;
   background-repeat:repeat;              /* повторяющийся паттерн */
   /* или вместо repeat: background-size:cover; background-position:center; */
@@ -1365,7 +1365,7 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
   border-radius:0;                         /* ровные прямые углы */
   overflow:hidden;background:#eee;
 }
-.loveblock__photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:0;filter:grayscale(1) contrast(1.02)}
+.loveblock__photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:0;}
 @media (max-width:480px){ .loveblock__photo{width:60%} }
 
 /* ---- 2. два портретных фото рядом с лёгким наклоном и подписями ---- */
@@ -1377,8 +1377,7 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
   border-radius:0;                         /* ровные прямые углы */
   border:4px solid #ffffff;                /* тонкие белые поля/рамка */
   outline:1px solid rgba(0,0,0,.08);
-  box-sizing:border-box;
-  filter:grayscale(1) contrast(1.02);      /* чёрно-белые */
+  box-sizing:border-box;     /* чёрно-белые */
   background:#eee;
 }
 /* лёгкий наклон (на фото, чтобы не конфликтовать с анимацией появления карточки) */
@@ -1413,7 +1412,7 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
 }
 
 #storyNew .storynew__photo{margin:0;aspect-ratio:1/1;overflow:hidden;border-radius:0;background:#eee}
-#storyNew .storynew__photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:0;filter:grayscale(1) contrast(1.02)}
+#storyNew .storynew__photo img{width:100%;height:100%;display:block;object-fit:cover;border-radius:0;}
 
 #storyNew .storynew__text{
   margin:0;align-self:center;justify-self:center;text-align:center;
