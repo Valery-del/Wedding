@@ -1516,15 +1516,11 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
    НОВАЯ СЕКЦИЯ «МЫ ЖДЕМ ВАС» + КАЛЕНДАРЬ (#waitCal) — только этот блок
    ========================================================= */
 /* white arcs top/bottom — наложены абсолютно поверх шёлкового фона, без зазора/чёрной полосы */
-.waitcal__arch{
-  position:absolute;left:0;width:100%;z-index:2;margin:0;
-  background:transparent;color:#ffffff;pointer-events:none;   /* убран тёмный фон */
-}
-.waitcal__arch--top{top:-1px;bottom:auto; top: -2px !important;}
+/*.waitcal__arch--top{top:-1px;bottom:auto; top: -2px !important;}
 .waitcal__arch--bottom {
   position: absolute !important;
   left: 0 !important;
-  bottom: -2px !important; /* накладывается строго поверх нижнего края шёлка без щели */
+  bottom: -2px !important; 
   top: auto !important;
   width: 100% !important;
   margin: 0 !important;
@@ -1533,22 +1529,30 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
   transform: none !important;
   z-index: 2;
   pointer-events: none;
+}*/
+#waitCal.waitcal {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin: -2;
+  padding: 0 !important; /* убираем отступы у самой секции, чтобы волны были вплотную к краям */
+  box-sizing: border-box;
+  text-align: center;
+  background-color: #efe7d8;
+  background-image: url("../photos/0a318e_20261106120551.png"); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #1c1a17;
 }
-
-.waitcal__wave{display:block;width:100%;height:auto;border:0;margin:0}
-
-#waitCal.waitcal{
-  position:relative;overflow:hidden;   /* арки поверх фона */
-  width:100%;margin:0;padding:90px 0 100px;;box-sizing:border-box;text-align:center;
-  /* ФОН: [путь_к_шёлковому_фону]  <-- подставьте свою картинку фона (светлый бежево-жемчужный шёлк) */
-  background-color:#efe7d8;
-  background-image:url("../photos/0a318e_20261106120551.png"); 
-  background-size:cover;                 /* светлый бежево-жемчужный шёлк */
-  background-position:center;background-repeat:no-repeat;
-  color:#1c1a17;
+#waitCal .waitcal__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 90px 20px 100px; /* перенесли ваши отступы шёлка сюда */
+  box-sizing: border-box;
 }
-#waitCal .waitcal__inner{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 20px;box-sizing:border-box}
-
 /* заголовок */
 #waitCal .waitcal__title{
   font-family:'Patriciana',var(--font-serif);font-weight:400;color:#000000;
@@ -1591,6 +1595,21 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
   animation:waitcalHeartbeat 1.2s ease-in-out infinite;
   will-change:transform,opacity;
 }
+/* Убираем старые абсолютные стили, чтобы волны ложились по проверенной схеме */
+#waitCal .arch-sep--top {
+  margin-top: 0 !important;
+  margin-bottom: -30px !important; /* накладывается сверху на шёлк */
+  position: relative;
+  z-index: 2;
+}
+
+#waitCal .arch-sep--bottom {
+  margin-top: -32px !important; /* поднимается вверх и накладывается снизу на шёлк */
+  margin-bottom: 0 !important;
+  position: relative;
+  z-index: 2;
+}
+
 @keyframes waitcalHeartbeat{
   0%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}
   25%{opacity:.85;transform:translate(-50%,-50%) scale(1.18)}
@@ -1643,7 +1662,7 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
 #contactsNew.cn{
   position:relative;overflow:visible;width:100%;box-sizing:border-box;
   margin:0;margin-top:-1px;                 /* плотное стыкование с нижней белой волной календаря, без зазоров */
-  padding:clamp(48px,9vw,84px) 24px clamp(72px,13vw,108px);
+  padding:24px 24px 24px;
   background:rgb(255, 255, 255);background-image:none; /* чистый белый фон */
   color:rgb(0, 0, 0);text-align:center;
 }
@@ -1652,26 +1671,25 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
 /* заголовок «КОНТАКТЫ»: Patriciana, тонкое начертание, чёрный, заглавные, по центру */
 #contactsNew .cn__title{
   margin:0 0 clamp(18px,4vw,28px);
-  font-family:'Patriciana','Particiana',serif;font-weight:300;font-style:normal;
-  font-size:clamp(30px,7vw,46px);line-height:1.1;letter-spacing:.04em;
-  text-transform:uppercase;text-align:center;color:#000000;
+  font-family:'Patriciana';font-weight:300;font-style:normal;
+  font-size:clamp(30px,7vw,46px);line-height:1.43;letter-spacing:normal;
+  text-transform:uppercase;text-align:center;color:rgb(0, 0, 0);
 }
 
 /* основной текст: TildaSans, чёрный, по центру, line-height 1.5 */
 #contactsNew .cn__text{
   margin:0 auto;max-width:34ch;
   font-family:'TildaSans';font-weight:400;font-style:normal;letter-spacing: normal;
-  font-size:clamp(20px,4.2vw,25px);line-height:1.5;color:rgb(0, 0, 0);text-align:center;
+  font-size:clamp(20px,4.2vw,20px);line-height:1.5;color:rgb(0, 0, 0);text-align:center;
 }
 
 /* номер телефона: тот же TildaSans, чёрный, по центру, кликабельная tel-ссылка без синего цвета и подчёркивания */
 #contactsNew .cn__phone{
   display:inline-block;box-sizing:border-box;
   margin-top:clamp(16px,3.4vw,24px);         /* отступ от текста сверху */
-  margin-bottom:clamp(20px,4vw,25px);        /* отступ снизу */
   padding:0;border:0;background:none;
   font-family:'TildaSans';font-weight:400;font-style:normal;letter-spacing: normal;
-  font-size:clamp(16px,4.5vw,25px);line-height:1.5;color:rgb(0, 0, 0);text-align:center;
+  font-size:clamp(16px,4.2vw,20px);line-height:1.8;color:rgb(0, 0, 0);text-align:center;
   text-decoration:none;text-decoration-line:none;cursor:pointer;
 }
 #contactsNew .cn__phone:hover,
@@ -1702,3 +1720,57 @@ html.cn-js #contactsNew .cn-anim--text.cn-in{animation:cnZoomOutText .5s cubic-b
 @media (prefers-reduced-motion:reduce){
   html.cn-js #contactsNew .cn-anim{opacity:1!important;transform:none!important;animation:none!important;}
 }
+
+/* =========================================================
+   НОВАЯ СЕКЦИЯ С ВИДЕО (#videoWide) — только этот блок
+   (добавлено в конец файла; существующие стили НЕ изменяются)
+   ========================================================= */
+#videoWide.vidwrap {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  overflow: hidden;
+}
+  
+#videoWide .vidwrap__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+  
+#videoWide .vidwrap__arch {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  background: transparent;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+  
+#videoWide .vidwrap__arch img {
+  display: block;
+  width: 100%;
+  height: 34px; /* та же высота, что и в первом рабочем блоке */
+  margin: 0;
+  border: 0;
+}
+  
+  /* Верхняя волна накладывается на верхний край гифки на 34px */
+#videoWide .arch-sep--top {
+  margin-bottom: -32px !important; /* накладывается сверху на гифку */
+  position: relative;
+  z-index: 2;
+}
+  
+#videoWide .arch-sep--bottom {
+  margin-top: -32px !important; /* поднимается вверх и накладывается снизу на гифку */
+  position: relative;
+  z-index: 2;
+}
+  

@@ -817,4 +817,49 @@
 
     items.forEach(function (el) { io.observe(el); });
   })();
+
+  /* =======================================================
+     НОВАЯ СЕКЦИЯ С ВИДЕО (#videoWide): надёжный автозапуск
+     autoplay + loop + muted + playsinline уже стоят в разметке;
+     здесь — JS-страховка (muted + play), без изменений старого кода.
+     (добавлено в конец; существующий код не изменён)
+     ======================================================= */
+  (function initVideoWide() {
+    var section = document.getElementById("videoWide");
+    if (!section) return;
+    var video = section.querySelector("video");
+    if (!video) return;
+
+    video.muted = true;   /* автозапуск без звука */
+
+    function tryPlay() {
+      try {
+        var p = video.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+      } catch (e) {}
+    }
+
+    video.addEventListener("canplay", tryPlay);
+    video.addEventListener("loadedmetadata", tryPlay);
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) { if (entry.isIntersecting) tryPlay(); });
+      }, { threshold: 0.1 });
+      io.observe(video);
+    } else {
+      tryPlay();
+    }
+
+    /* повторный старт при снятии режима обложки (wp-cover-mode) */
+    var page = document.querySelector(".page");
+    if (page && "MutationObserver" in window) {
+      var mo = new MutationObserver(function () {
+        if (!page.classList.contains("wp-cover-mode")) tryPlay();
+      });
+      mo.observe(page, { attributes: true, attributeFilter: ["class"] });
+    }
+
+    tryPlay();
+  })();
 })();

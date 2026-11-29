@@ -216,9 +216,9 @@
 
   <section class="waitcal" id="waitCal">
 
-    <div class="arch-sep waitcal__arch waitcal__arch--top" aria-hidden="true" data-anim-type="none">
-      <img class="waitcal__wave" src="../photos/arch.svg" alt="" data-anim-type="none">
-    </div>    
+    <div class="arch-sep arch-sep--top" aria-hidden="true">
+      <img src="../photos/arch.svg" alt="" data-anim-type="none">
+    </div>   
 
     <div class="waitcal__inner">
 
@@ -282,6 +282,9 @@
 
       <p class="waitcal__date wc-anim wc-anim--zoom" data-anim-type="none">28.08.2027</p>
     </div>
+    <div class="arch-sep arch-sep--bottom" aria-hidden="true">
+      <img src="../photos/arch.svg" alt="" data-anim-type="none">
+    </div>
   </section>
 
   <!-- ================= НОВАЯ СЕКЦИЯ «КОНТАКТЫ» (строго после календаря #waitCal) =================
@@ -307,6 +310,24 @@
       <path d="M0,0 L1200,0 L1200,0 C1000,0 1000,35 600,35 C200,35 200,0 0,0 Z" fill="#ffffff"/>
     </svg>
 
+  </section>
+
+  <!-- ================= НОВАЯ СЕКЦИЯ С ВИДЕО (строго после блока «КОНТАКТЫ» #contactsNew) =================
+       Предыдущие секции / стили / шрифты / код не затрагиваются.
+       Разметка — только в HTML; стили — в конец CSS; скрипты (если понадобятся) — в JS. -->
+  <section class="vidwrap" id="videoWide">
+        <!-- Верхняя волна -->
+    <div class="arch-sep arch-sep--top" aria-hidden="true">
+      <img src="../photos/arch.svg" alt="" data-anim-type="none">
+    </div>
+      
+        <!-- Сама гифка -->
+    <img class="vidwrap__video" src="../photos/3de8ff_20261106120551.gif" alt="Свадебное видео" data-anim-type="none">
+      
+        <!-- Нижняя волна — тот же самый файл arch.svg! -->
+    <div class="arch-sep arch-sep--bottom" aria-hidden="true">
+      <img src="../photos/arch.svg" alt="" data-anim-type="none">
+    </div>
   </section>
 
   <!-- ================= ЭТО ЛЮБОВЬ ================= -->
