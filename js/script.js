@@ -787,4 +787,34 @@
 
     items.forEach(function (el) { io.observe(el); });
   })();
+
+  /* =======================================================
+     НОВАЯ СЕКЦИЯ «КОНТАКТЫ» (#contactsNew): scroll-reveal ONCE
+     zoom-out 0.5s; срабатывает только при прокрутке до блока; один раз.
+     (добавлено в конец; существующий код не изменён)
+     ======================================================= */
+  (function initContactsNew() {
+    var section = document.getElementById("contactsNew");
+    if (!section) return;
+    var items = Array.prototype.slice.call(section.querySelectorAll(".cn-anim"));
+    if (!items.length) return;
+
+    /* CSS скрывает элементы только когда активен JS (html.cn-js) */
+    document.documentElement.classList.add("cn-js");
+
+    function showAll() { items.forEach(function (el) { el.classList.add("cn-in"); }); }
+
+    /* анимации НЕ срабатывают при открытии страницы — только когда докрутили до блока; один раз */
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) { showAll(); return; }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("cn-in");
+        io.unobserve(entry.target);   /* once */
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
 })();

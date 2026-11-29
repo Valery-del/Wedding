@@ -284,6 +284,31 @@
     </div>
   </section>
 
+  <!-- ================= НОВАЯ СЕКЦИЯ «КОНТАКТЫ» (строго после календаря #waitCal) =================
+       Предыдущие секции / стили / шрифты / код не затрагиваются. Фон — чистый белый #ffffff.
+       Сверху: плавное стыкование с нижней белой волной календаря (без зазоров);
+       снизу: плавная белая волнистая дуга, накладывающаяся поверх следующего фотоблока.
+       Scroll-reveal: zoom-out 0.5s один раз при прокрутке до блока (IntersectionObserver). -->
+  <section class="cn" id="contactsNew" aria-labelledby="cnTitle">
+
+    <div class="cn__inner">
+
+      <h2 class="cn__title cn-anim cn-anim--title" id="cnTitle">КОНТАКТЫ</h2>
+
+      <p class="cn__text cn-anim cn-anim--text">Если у вас возникнут вопросы, пожалуйста, свяжитесь с нами по номеру ниже:</p>
+
+      <!-- 📞 Впишите свой номер здесь: измените видимый текст +7-900-000-00-00 и href="tel:+79000000000" -->
+      <a class="cn__phone cn-anim cn-anim--text" href="tel:+375333132224">+375 (33) 313-22-24</a>
+
+    </div>
+
+    <!-- нижняя белая волнистая дуга (как внизу календаря), накладывается поверх следующего фотоблока -->
+    <svg class="cn__wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0,0 L1200,0 L1200,0 C1000,0 1000,35 600,35 C200,35 200,0 0,0 Z" fill="#ffffff"/>
+    </svg>
+
+  </section>
+
   <!-- ================= ЭТО ЛЮБОВЬ ================= -->
   <section class="section section--light love" id="love">
     <h2 class="section-title reveal">Это любовь</h2>
