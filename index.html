@@ -22,13 +22,16 @@
   <!-- ================= ОБЛОЖКА ================= -->
   <header class="hero" id="top" data-trailer-src="" data-trailer-duration="5.2">
     <div class="hero__bg">
-      <img src="../photos//photo_main.JPG" alt="Валерия и Юрий" fetchpriority="high">
+      <img src="../photos/photo_main.JPG" alt="Валерия и Юрий" fetchpriority="high">
     </div>
     <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
     <div class="hero__bottom">
       <div class="hero__button-wrap" id="buttonWrapper">
         <button type="button" class="hero__open" id="openContent_ss">Открыть приглашение</button>
+        <!-- 🎵 Фоновая музыка: впишите путь к mp3-файлу в src. Путь к музыке -->
+        <!-- Путь к музыке -->
+        <audio id="bgMusic" src="../music/25.mp3" loop preload="auto" hidden></audio>
       </div>
       <p class="hero__note">Мы решили пожениться и приглашаем на свадьбу</p>
     </div>
@@ -37,10 +40,49 @@
   <!-- ================= ВЕРХНЯЯ ПАНЕЛЬ ================= -->
   <div class="topbar reveal">
     <div class="topbar__left">
-      <button class="icon-btn" id="menuBtn" type="button" aria-label="Меню"><span></span><span></span><span></span></button>
-      <button class="icon-btn" id="playBtn" type="button" aria-label="Музыка">&#9654;</button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="topnav"><span></span><span></span><span></span></button>
+      <button class="icon-btn" id="playBtn" type="button" aria-label="Музыка" aria-pressed="false"><span class="playbtn__icon" aria-hidden="true">&#9654;</span></button>
     </div>
     <button class="btn btn--pill reveal" id="addToCalendar" type="button">Добавить в календарь</button>
+
+    <!-- ================= ВЫПАДАЮЩЕЕ МЕНЮ НАВИГАЦИИ (открывается по #menuBtn) =================
+         чистая светлая панель с мягкой тенью поверх страницы; 8 пунктов; минималистичные серые SVG-иконки слева; scrollIntoView smooth;
+         ничего существующего не меняется; стили — в конец CSS; логика — в конец JS -->
+    <nav class="topnav" id="topnav" hidden aria-label="Навигация по разделам">
+
+      <button type="button" class="topnav__item" data-target="#top">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 8"/><path d="M3 11l9-8"/><path d="M5 11v9h14v-9"/><path d="M12 20v-6"/></svg>
+        <span>Главная</span></button>
+
+      <button type="button" class="topnav__item" data-target="#invitation">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 8l8 5 8-5"/></svg>
+        <span>Приглашение</span></button>
+
+      <button type="button" class="topnav__item" data-target="#rsvpNew">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>
+        <span>Опрос</span></button>
+
+      <button type="button" class="topnav__item" data-target="#schedNew">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <span>Расписание</span></button>
+
+      <button type="button" class="topnav__item" data-target="#locationNew">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Локация</span></button>
+
+      <button type="button" class="topnav__item" data-target="#openMessageBtn">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-9 8.4L3 21l1.1-4A8.4 8.4 0 1121 11.5z"/></svg>
+        <span>Написать сообщение</span></button>
+
+      <button type="button" class="topnav__item" data-target="#openRsvpBtn">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+        <span>Подтвердить</span></button>
+
+      <button type="button" class="topnav__item" data-target="#waitCal">
+        <svg class="topnav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M12 13v4"/><path d="M10 15h4"/></svg>
+        <span>Добавить в календарь</span></button>
+
+    </nav>
   </div>
 
   <!-- ================= SAVE THE DATE + 3 ФОТО ================= -->

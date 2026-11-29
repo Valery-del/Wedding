@@ -2520,3 +2520,126 @@ html.loc-js #locationNew .loc-reveal.is-in{opacity:1;transform:translateY(0);}
   html.loc-js #locationNew .loc-reveal{opacity:1!important;transform:none!important;transition:none!important;}
   #locationNew .loc__card{transition:none!important;}
 }
+
+/* =========================================================
+   ОБЛОЖКА: Ken Burns + фоновая музыка (НОВОЕ, ничего существующего не меняется)
+   ========================================================= */
+
+/* 1) эффект плавного «дыхания» / Ken Burns на фоновом фото обложки.
+   Применяется НА ОБЁРТКУ `.hero__bg` (существующий `heroZoom` на `.hero__bg img` НЕ изменён);
+   transform scale(1)->scale(1.08)->scale(1), цикл ~16s, ease-in-out infinite.
+   `.hero__bg overflow:hidden`, `.hero overflow:hidden`, `.page overflow:hidden` — фото не вылезает, нет горизонтальной прокрутки;
+   текст `.hero__bottom`/кнопка/`.hero__veil` поверх фото НЕ двигаются и остаются чёткими. */
+@keyframes heroBreathe{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+#top.hero .hero__bg{
+  overflow:hidden;                         /* не выходить за границы экрана */
+  animation:heroBreathe 16s ease-in-out infinite;   /* 14s–18s */
+}
+/* доступность: без движения при prefers-reduced-motion (существующее правило уже гасит; усиливаем для обёртки) */
+@media (prefers-reduced-motion:reduce){
+  #top.hero .hero__bg{animation:none!important;}
+}
+
+/* 2) маленькая плавающая кнопка-иконка звука (вкл/выкл пауза) */
+.music-toggle{
+  position:fixed;z-index:100;             /* в углу экрана */
+  right:18px;bottom:18px;
+  width:44px;height:44px;border-radius:50%;
+  border:0;cursor:pointer;
+  background:rgba(255,255,255,.85);color:#000000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;line-height:1;
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .25s ease,transform .25s ease;
+}
+.music-toggle:hover{background:#ffffff;transform:translateY(-1px);}
+.music-toggle:active{transform:translateY(0);}
+.music-toggle:focus-visible{outline:2px solid #000000;outline-offset:2px;}
+.music-toggle.is-muted{opacity:.85;}
+
+/* скрытый аудио-плеер */
+#bgMusic{display:none!important;}
+
+/* =========================================================
+   ВЕРХНЯЯ ПАНЕЛЬ: #menuBtn гамбургер->✕ + #playBtn звук + выпадающее меню #topnav
+   (НОВОЕ, ничего существующего не меняется; правки scoped по #menuBtn/#playBtn/#topnav/#topbar-context)
+   ========================================================= */
+
+/* ---------- 1. кнопка звука #playBtn: чистая минималистичная SVG-иконка #808080 ~20-22px, без лишней рамки ---------- */
+#playBtn.icon-btn{
+  border:0;background:transparent;background-color:transparent;border-radius:50%;
+  width:38px;height:38px;color:#808080;
+}
+#playBtn.icon-btn:hover{background:#f4f1ec;}
+#playBtn .playbtn__icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;color:#808080;font-size:18px;line-height:1;
+}
+#playBtn .playbtn__icon svg{width:22px;height:22px;display:block;}
+#playBtn .playbtn__icon svg path{stroke:#808080;fill:none;}
+#playBtn .playbtn__icon svg.play-fill path{fill:#808080;stroke:none;}
+
+/* ---------- 2. кнопка меню #menuBtn: без обводки-кружка; 3 ровные полоски 22x16 #808080; плавный морф -> крестик ---------- */
+#menuBtn.icon-btn{
+  border:0;background:transparent;background-color:transparent;border-radius:50%;
+  width:38px;height:38px;color:#808080;position:relative;
+}
+#menuBtn.icon-btn:hover{background:#f4f1ec;}
+
+#menuBtn span{
+  position:absolute;left:50%;top:50%;
+  display:block;width:22px;height:2px;border-radius:2px;background:#808080;   /* 3 ровные полоски, ~22px x ~16px */
+  transform-origin:center;transition:transform .3s ease,opacity .3s ease,top .3s ease,width .3s ease;
+}
+/* нормальный аккуратный размер + центрирование, общий уровень с кнопкой музыки */
+#menuBtn span:nth-child(1){transform:translate(-50%,-50%) translateY(-6px);}
+#menuBtn span:nth-child(2){transform:translate(-50%,-50%);}
+#menuBtn span:nth-child(3){transform:translate(-50%,-50%) translateY(6px);}
+
+/* открыто -> крестик ✕ */
+#menuBtn.is-open span:nth-child(1){transform:translate(-50%,-50%) rotate(45deg);}
+#menuBtn.is-open span:nth-child(2){opacity:0;transform:translate(-50%,-50%) scaleX(0);}
+#menuBtn.is-open span:nth-child(3){transform:translate(-50%,-50%) rotate(-45deg);}
+
+/* ---------- 3. выпадающее меню #topnav: чистая светлая панель с мягкой тенью поверх страницы ---------- */
+.topbar{position:relative;}   /* контекст позиционирования для меню (не меняет вид существующей панели) */
+#topnav.topnav[hidden]{display:none!important;}
+#topnav.topnav{
+  position:absolute;top:calc(100% + 8px);left:14px;z-index:200;
+  min-width:240px;max-width:min(92vw,320px);box-sizing:border-box;
+  padding:8px;margin:0;
+  background:#ffffff;color:#000000;
+  border:1px solid rgba(0,0,0,.06);border-radius:14px;
+  box-shadow:0 14px 40px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.08);
+  display:flex;flex-direction:column;gap:2px;
+  animation:topnavIn .2s ease both;
+}
+@keyframes topnavIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+#topnav .topnav__item{
+  display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;
+  padding:11px 12px;margin:0;border:0;border-radius:10px;background:transparent;background-color:transparent;
+  color:#000000;text-align:left;cursor:pointer;
+  font-family:'TildaSans',var(--font-sans,sans-serif);font-size:15px;line-height:1.2;letter-spacing:normal;
+  transition:background .2s ease;
+}
+#topnav .topnav__item:hover{background:rgb(0, 0, 0);}
+#topnav .topnav__item:focus-visible{outline:2px solid #808080;outline-offset:1px;}
+#topnav .topnav__icon{flex:0 0 auto;width:18px;height:18px;color:#808080;}
+#topnav .topnav__icon path,#topnav .topnav__icon rect,#topnav .topnav__icon circle{stroke:rgb(0, 0, 0);}
+#topnav .topnav__item span{color:#000000;}
+
+@media (prefers-reduced-motion:reduce){
+  #topnav.topnav{animation:none!important;}
+  #menuBtn span{transition:none!important;}
+}
+
+/* FIX: выпадающее меню не обрезается `.page{overflow:hidden}` + не перекрывается — поверх страницы */
+#topnav.topnav{
+  position:fixed!important;
+  top:70px!important;left:14px!important;right:auto!important;bottom:auto!important;
+  z-index:9998!important;max-width:min(92vw,320px)!important;
+  background:#ffffff!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;
+}

@@ -1746,4 +1746,177 @@
 
     applyBase();
   })();
+
+  /* =======================================================
+     ОБЛОЖКА: фоновая музыка (НОВОЕ; существующий код не изменён)
+     - клик по «Открыть приглашение» (#openContent_ss): помимо открытия приглашения сразу запускает аудио audio.play();
+       (appended-обработчик; существующий openInvitation/scrollHint не модифицируется)
+     - скрытый <audio id="bgMusic" src="" loop preload="auto">
+     - плавающая маленькая кнопка-иконка звука (position:fixed; z-index:100): пауза/включить обратно.
+     ======================================================= */
+  (function initCoverMusic() {
+    var audio = document.getElementById("bgMusic");
+    var openBtn = document.getElementById("openContent_ss");      /* «Открыть приглашение» */
+    if (!audio) return;
+
+    /* маленькая плавающая кнопка звука (добавляется один раз) */
+    var toggle = document.getElementById("musicToggle");
+    if (!toggle) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.id = "musicToggle";
+      toggle.className = "music-toggle";
+      toggle.setAttribute("aria-label", "Включить/выключить музыку");
+      toggle.setAttribute("aria-pressed", "false");
+      toggle.innerHTML = "<span class=\"music-toggle__icon\" aria-hidden=\"true\">&#9834;</span>";
+      document.body.appendChild(toggle);
+    }
+
+    function syncToggle() {
+      var playing = !audio.paused && !audio.ended;
+      toggle.classList.toggle("is-muted", !playing);
+      toggle.setAttribute("aria-pressed", playing ? "true" : "false");
+      var icon = toggle.querySelector(".music-toggle__icon");
+      if (icon) icon.innerHTML = playing ? "&#9835;" : "&#9834;";   /* ♪ / ♫ (визуально); пауза/вкл */
+      toggle.setAttribute("aria-label", playing ? "Поставить музыку на паузу" : "Включить музыку");
+    }
+
+    function safePlay() {
+      try {
+        var p = audio.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});   /* автоплей может быть ограничен браузером */
+      } catch (e) {}
+      syncToggle();
+    }
+    function safePause() { try { audio.pause(); } catch (e) {} syncToggle(); }
+
+    /* клик по «Открыть приглашение» -> сразу запустить музыку (в дополнение к открытию приглашения) */
+    if (openBtn) openBtn.addEventListener("click", function () { safePlay(); });
+
+    /* плавающая кнопка: пауза / включить обратно */
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (audio.paused) safePlay(); else safePause();
+    });
+
+    audio.addEventListener("play", syncToggle);
+    audio.addEventListener("pause", syncToggle);
+    audio.addEventListener("ended", syncToggle);
+
+    syncToggle();
+  })();
+
+  /* =======================================================
+     ВЕРХНЯЯ ПАНЕЛЬ (НОВОЕ; существующий код не изменён)
+     1) #playBtn: минималистичная SVG-иконка звука #808080 ~20-22px; `!audio.paused` -> ♫ (двойная нота),
+        `audio.paused` -> ▶ (Play); клик переключает start/pause (#bgMusic); иконка мгновенно меняется.
+        (appended-обработчик; мой initCoverMusic/#musicToggle не модифицируется; `#bgMusic` используется.)
+     2) #menuBtn: без обводки-кружка; 3 полоски ~22x16 #808080; плавный морф -> крестик ✕; открытие #topnav.
+     3) #topnav: выпадающее меню, 8 пунктов с серыми SVG-иконками («Локация» вместо «Карта»);
+        клик -> закрыть меню + крестик->3 полоски + scrollIntoView({behavior:'smooth'}) к реальному id;
+        повторный клик по ✕ / клик вне меню -> закрыть.
+     ======================================================= */
+  (function initTopbar() {
+    /* ---------- sound icons ---------- */
+    var NOTE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#808080" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>' +
+      /* вторая линия для «двойной ноты» ♫ */
+      '<path d="M9 9l12-2"/></svg>';
+    var PLAY_SVG = '<svg class="play-fill" viewBox="0 0 24 24" fill="#808080" stroke="none" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+    var audio = document.getElementById("bgMusic");
+    var playBtn = document.getElementById("playBtn");
+
+    function playing() { return !!(audio && !audio.paused && !audio.ended); }
+
+    function syncPlayIcon() {
+      if (!playBtn) return;
+      var icon = playBtn.querySelector(".playbtn__icon");
+      if (!icon) return;
+      if (playing()) {
+        icon.innerHTML = NOTE_SVG;                 /* музыка играет -> двойная музыкальная нота ♫ */
+        playBtn.setAttribute("aria-pressed", "true");
+        playBtn.setAttribute("aria-label", "Поставить музыку на паузу");
+      } else {
+        icon.innerHTML = PLAY_SVG;                 /* пауза/не играет -> треугольник Play ▶ */
+        playBtn.setAttribute("aria-pressed", "false");
+        playBtn.setAttribute("aria-label", "Включить музыку");
+      }
+    }
+
+    function safePlay() { try { var p = audio && audio.play(); if (p && typeof p.catch === "function") p.catch(function () {}); } catch (e) {} syncPlayIcon(); }
+    function safePause() { try { if (audio) audio.pause(); } catch (e) {} syncPlayIcon(); }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        if (!audio) return;
+        if (audio.paused) safePlay(); else safePause();   /* переключение старт/пауза */
+      });
+    }
+    if (audio) {
+      audio.addEventListener("play", syncPlayIcon);
+      audio.addEventListener("pause", syncPlayIcon);
+      audio.addEventListener("ended", syncPlayIcon);
+    }
+
+    /* ---------- hamburger menu ---------- */
+    var menuBtn = document.getElementById("menuBtn");
+    var nav = document.getElementById("topnav");
+
+    /* выносим меню на body: не обрезается `.page{overflow:hidden}`, не перекрывается, не зависит от `.page` stacking + `.wp-cover-mode` */
+    if (nav && nav.parentNode !== document.body) { document.body.appendChild(nav); }
+
+    function isMenuOpen() { return !!(nav && !nav.hidden); }
+
+    function openMenu() {
+      if (!nav) return;
+      nav.hidden = false;
+      if (menuBtn) { menuBtn.classList.add("is-open"); menuBtn.setAttribute("aria-expanded", "true"); menuBtn.setAttribute("aria-label", "Закрыть меню"); }
+    }
+    function closeMenu() {
+      if (!nav) return;
+      nav.hidden = true;
+      if (menuBtn) { menuBtn.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); menuBtn.setAttribute("aria-label", "Меню"); }
+    }
+    function toggleMenu(event) {
+      if (event) event.stopPropagation();
+      if (isMenuOpen()) closeMenu(); else openMenu();
+    }
+
+    if (menuBtn) menuBtn.addEventListener("click", toggleMenu);
+
+    /* клик по пункту -> закрыть меню + плавный скролл к секции */
+    if (nav) {
+      nav.addEventListener("click", function (event) { event.stopPropagation(); });
+      Array.prototype.slice.call(nav.querySelectorAll(".topnav__item")).forEach(function (item) {
+        item.addEventListener("click", function () {
+          var targetSel = item.getAttribute("data-target");
+          closeMenu();                                  /* закрыть меню; крестик -> 3 полоски */
+          if (!targetSel) return;
+          var targetEl = document.querySelector(targetSel);
+          if (targetEl && typeof targetEl.scrollIntoView === "function") {
+            targetEl.scrollIntoView({ behavior: "smooth" });   /* плавный скролл к реальному id */
+          } else if (targetSel === "#top") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+    }
+
+    /* клик вне меню -> закрыть */
+    document.addEventListener("click", function (event) {
+      if (!isMenuOpen()) return;
+      var t = event.target;
+      if (nav.contains(t)) return;
+      if (menuBtn && (t === menuBtn || menuBtn.contains(t))) return;
+      closeMenu();
+    });
+    /* Esc -> закрыть */
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape" && isMenuOpen()) closeMenu(); });
+
+    /* начальное состояние */
+    closeMenu();
+    syncPlayIcon();
+  })();
 })();
