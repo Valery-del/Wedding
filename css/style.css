@@ -1890,3 +1890,55 @@ html.cnr-js #rsvpNew .cnr-anim--fadeup.cnr-in{animation:cnrFadeUp .5s cubic-bezi
 @media (prefers-reduced-motion:reduce){
   html.cnr-js #rsvpNew .cnr-anim{opacity:1!important;transform:none!important;animation:none!important;}
 }
+
+/* =========================================================
+   НОВАЯ СТРОКА-КНОПКА под «Подтвердить» (#openRsvpBtn), внутри #rsvpNew — только этот блок
+   (добавлено в конец файла; существующие стили НЕ изменяются; анимация через существующий IntersectionObserver)
+   ========================================================= */
+#rsvpNew .cnr-msg{
+  margin-top:28px;                         /* аккуратный отступ от кнопки «Подтвердить» */
+  text-align:center;
+}
+
+/* тонкая светло-серая горизонтальная разделительная линия сверху */
+#rsvpNew .cnr-msg-hr{
+  border:0;
+  border-top:1px solid #e5e5e5;
+  width:min(90%,440px);                    /* ширина около 90% до 440px */
+  margin:0 auto clamp(14px,3vw,20px);      /* по центру; отступ до кнопки под линией */
+  padding:0;
+  height:0;
+}
+
+/* кликабельная кнопка-ссылка: без рамки и фона, одна строка, по центру */
+#rsvpNew .cnr-msg-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  justify-content:center;
+  padding:0;margin:0;border:0;background:none;background-color:transparent;
+  box-shadow:none;border-radius:0;cursor:pointer;
+  color:#808080;
+  font-family:'Cormorant','Cormorant Garamond','CormorantInfant',Georgia,serif;
+  font-style:italic;font-weight:400;
+  font-size:clamp(18px,4.6vw,20px);line-height:1.3;text-align:center;
+}
+#rsvpNew .cnr-msg-btn:hover{color:#808080;}
+#rsvpNew .cnr-msg-btn:focus-visible{outline:1px solid #808080;outline-offset:3px;}
+
+/* серая иконка речевого облачка/сообщения, 20x20px, слева */
+#rsvpNew .cnr-msg-icon{
+  flex:0 0 auto;width:20px;height:20px;display:block;color:#808080;
+}
+#rsvpNew .cnr-msg-icon path{stroke:#808080;}
+
+/* текст справа: Cormorant, курсив, серый #808080 */
+#rsvpNew .cnr-msg-text{
+  color:rgb(128, 128, 128);
+  font-family:'CormorantInfant';
+  font-weight:400;
+  font-size: 22.99px;
+}
+
+/* fade 0.5s opacity 0->1 строго один раз при прокрутке (класс .cnr-anim + .cnr-anim--fade, .cnr-in через IntersectionObserver) */
+/* используется уже добавленное правило `html.cnr-js #rsvpNew .cnr-anim--fade.cnr-in{animation:cnrFade .5s ease both;}` */
