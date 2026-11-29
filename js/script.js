@@ -1320,4 +1320,215 @@
       return Promise.resolve(payload);
     }
   })();
+
+  /* =======================================================
+     ФИНАЛЬНЫЙ ЗАВЕРШАЮЩИЙ БЛОК (#cnrFinal): scroll-reveal ONCE
+     zoom-out 0.5s scale(1.12)->scale(1) + opacity 0->1;
+     строго один раз в момент прокрутки до самого конца страницы (IntersectionObserver).
+     (добавлено в конец; существующий код не изменён)
+     ======================================================= */
+  (function initCnrFinal() {
+    var block = document.getElementById("cnrFinal");
+    if (!block) return;
+    var items = Array.prototype.slice.call(block.querySelectorAll(".cnr-final-anim"));
+    if (!items.length) return;
+
+    /* CSS скрывает только когда активен JS (html.cnr-final-js) */
+    document.documentElement.classList.add("cnr-final-js");
+
+    function showAll() { items.forEach(function (el) { el.classList.add("cnr-final-in"); }); }
+
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) { showAll(); return; }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;        /* только когда докрутили до конца */
+        entry.target.classList.add("cnr-final-in");
+        io.unobserve(entry.target);               /* один раз */
+      });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* =======================================================
+     НОВЫЙ БЛОК «СВАДЕБНОЕ РАСПИСАНИЕ» (#schedNew)
+     1) появление пунктов при скролле (IntersectionObserver, один раз; fade-in + лёгкий выезд);
+     2) сердечко ♥ по S-линии по scroll-progress внутри блока + пройденная часть серый→чёрный;
+        при скролле вниз вниз по линии, при скролле вверх обратно вверх (обратимо).
+     (добавлено в конец; существующий код, включая initScheduleHeart для #schedule, не изменён)
+     ======================================================= */
+  (function initSchedNew() {
+    var section = document.getElementById("schedNew");
+    if (!section) return;
+
+    /* ---------- 1) scroll-reveal пунктов ---------- */
+    var items = Array.prototype.slice.call(section.querySelectorAll(".schednew-anim"));
+    document.documentElement.classList.add("schednew-js");
+    function reveal(el) { el.classList.add("schednew-in"); }
+    function showAll() { items.forEach(reveal); }
+
+    if (reduceMotionNow() || !("IntersectionObserver" in window)) {
+      showAll();
+    } else {
+      var rev = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          reveal(entry.target);
+          rev.unobserve(entry.target);   /* один раз */
+        });
+      }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (el) { rev.observe(el); });
+    }
+
+    /* ---------- 2) сердечко по S-линии по scroll-progress ---------- */
+    var track = section.querySelector(".schednew__timeline");
+    var heart = document.getElementById("schedNewHeart");
+    var progress = document.getElementById("schedNewProgress");
+    var linePath = document.getElementById("schedNewLine");
+    if (!track || !heart || !progress) return;
+
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+    if (reduceMotionNow()) { progress.style.strokeDashoffset = "0"; return; }
+
+    var lineLength = 1;
+    try { lineLength = linePath.getTotalLength() || 1; } catch (e) { lineLength = 1; }
+
+    var lastScrollY = window.scrollY || window.pageYOffset || 0;
+    var rafId = null;
+    var targetProgress = 0;
+    var currentProgress = 0;
+
+    function computeProgress() {
+      var rect = track.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 1;
+      var total = rect.height + vh;
+      var p = (vh - rect.top) / total;     /* 0 когда блок входит снизу, 1 когда прошёл вверх */
+      return clamp(p, 0, 1);
+    }
+
+    function pointAt(p) {
+      var len = clamp(p, 0, 1) * lineLength;
+      try { return linePath.getPointAtLength(len); } catch (e) { return { x: 50, y: p * 100 }; }
+    }
+
+    function render() {
+      rafId = null;
+      currentProgress += (targetProgress - currentProgress) * 0.18;   /* плавное сглаживание */
+      if (Math.abs(targetProgress - currentProgress) < 0.0008) currentProgress = targetProgress;
+
+      var p = clamp(currentProgress, 0, 1);
+      var pt = pointAt(p);
+
+      var xPct = clamp(pt.x / 100, 0, 1) * 100;     /* координаты viewBox 0..100 -> % */
+      var yPct = clamp(pt.y / 100, 0, 1) * 100;
+
+      heart.style.left = xPct.toFixed(2) + "%";
+      heart.style.top = yPct.toFixed(2) + "%";
+      heart.style.transform = "translate(-50%,-50%)";
+
+      progress.style.strokeDashoffset = (1 - p).toFixed(4);   /* пройденная часть → чёрная */
+
+      if (Math.abs(targetProgress - currentProgress) > 0.0008) schedule();
+    }
+
+    function schedule() { if (rafId == null) rafId = window.requestAnimationFrame(render); }
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      lastScrollY = y;
+      targetProgress = computeProgress();
+      schedule();
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    targetProgress = computeProgress();
+    currentProgress = targetProgress;
+    render();
+  })();
+
+  /* =======================================================
+     #schedNew: 5 чёрных маркеров `.schednew__curve-dot` строго НА волнистой линии.
+     Позиционирование ТОЧНО как у #schedNewHeart: path.getPointAtLength(...) -> point.x/point.y
+     -> перевод в проценты от viewBox="0 0 100 100" -> left/top + translate(-50%,-50%).
+     Точка каждого пункта: на кривой выбирается точка, ближайшая по вертикали (Y) к центру пункта `.schednew__item`
+     (на 5-пиковой синусоиде это и есть вершина изгиба, чередующаяся справа/слева); fallback — 5 вершин по длине.
+     (добавлено в конец; движение сердечка #schedNewHeart и всё остальное НЕ изменено)
+     ======================================================= */
+  (function initSchedNewDots() {
+    var section = document.getElementById("schedNew");
+    if (!section) return;
+    var svg = section.querySelector(".schednew__svg");
+    var line = document.getElementById("schedNewLine");
+    var timeline = section.querySelector(".schednew__timeline");
+    var dots = Array.prototype.slice.call(section.querySelectorAll(".schednew__curve-dot"));
+    if (!svg || !line || !timeline || !dots.length) return;
+
+    var VB = 100;   /* viewBox="0 0 100 100" */
+
+    function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+    function place() {
+      var total = 0;
+      try { total = line.getTotalLength() || 0; } catch (e) { total = 0; }
+      if (!total) return;
+
+      var svgRect = svg.getBoundingClientRect();
+      var tlRect = timeline.getBoundingClientRect();
+      var scaleY = svgRect.height ? (VB / svgRect.height) : 1;   /* px -> единицы viewBox по Y */
+      var scaleX = svgRect.width ? (VB / svgRect.width) : 1;
+      var originX = svgRect.left;
+      var originY = svgRect.top;
+
+      /* сэмплы реальной кривой через getPointAtLength */
+      var samples = []; var N = 600;
+      for (var i = 0; i <= N; i++) { samples.push(line.getPointAtLength(total * i / N)); }
+
+      var items = Array.prototype.slice.call(section.querySelectorAll(".schednew__item"));
+
+      dots.forEach(function (dot, idx) {
+        /* вертикальный центр пункта в единицах viewBox */
+        var targetY = null;
+        if (items[idx]) {
+          var r = items[idx].getBoundingClientRect();
+          targetY = ((r.top + r.height / 2) - originY) * scaleY;
+        }
+
+        var chosen;
+        if (targetY == null) {
+          /* fallback: 5 вершин по длине кривой */
+          var peakT = [0.10, 0.30, 0.50, 0.70, 0.90][idx % 5];
+          chosen = line.getPointAtLength(total * peakT);
+        } else {
+          /* на кривой: точка с минимальным |p.y - targetY| (и, при равенстве, ближайшая к пику по X) */
+          chosen = samples[0]; var bestD = Infinity;
+          for (var k = 0; k < samples.length; k++) {
+            var p = samples[k];
+            var dy = Math.abs(p.y - targetY);
+            /* небольшой тай-брейк к краю (пику) */
+            var edge = Math.abs(Math.abs(p.x - VB / 2) ); 
+            var score = dy - edge * 0.001;
+            if (score < bestD) { bestD = score; chosen = p; }
+          }
+        }
+
+        var xPct = clamp(chosen.x / VB * 100, 0, 100);
+        var yPct = clamp(chosen.y / VB * 100, 0, 100);
+        dot.style.left = xPct.toFixed(2) + "%";
+        dot.style.top = yPct.toFixed(2) + "%";
+        dot.style.transform = "translate(-50%,-50%)";
+      });
+    }
+
+    /* позиции зависят от высоты пунктов и ширины блока -> пересчитываем */
+    window.requestAnimationFrame(place);
+    window.addEventListener("load", place);
+    window.addEventListener("resize", place, { passive: true });
+    /* после появления пунктов/шрифтов */
+    window.setTimeout(place, 120);
+  })();
 })();

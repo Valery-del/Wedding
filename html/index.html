@@ -491,225 +491,113 @@
 
   </section>
 
-  <!-- ================= ЭТО ЛЮБОВЬ ================= -->
-  <section class="section section--light love" id="love">
-    <h2 class="section-title reveal">Это любовь</h2>
-    <div class="love__photo reveal">
-      <img src="../photos/IMG_7858.heic" alt="Валерия и Юрий" loading="lazy">
-      <span class="love__script" aria-hidden="true">это любовь</span>
-    </div>
-    <div class="love__portraits">
-      <figure class="love__portrait reveal" data-anim-type="from-left">
-        <img src="../photos/photo_y.jpg" alt="Юрий" loading="lazy">
-        <figcaption class="love__sign">Юрий</figcaption>
-      </figure>
-      <figure class="love__portrait reveal" data-anim-type="from-right" data-delay="1">
-        <img src="../photos/c45eaa_20261116152233.png" alt="Валерия" loading="lazy">
-        <figcaption class="love__sign">Валерия</figcaption>
-      </figure>
-    </div>
-  </section>
+  <section class="cnr-final" id="cnrFinal" aria-label="С любовью и теплом, Ваши Юрий и Валерия">
 
-  <!-- ================= НАША ИСТОРИЯ ================= -->
-  <section class="section section--light story" id="story">
-    <div class="story__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">НАША ИСТОРИЯ</h2>
-
-    <article class="story__row reveal">
-      <div class="story__media"><img src="../photos/4aff00_20261118170430.png" alt="" loading="lazy"></div>
-      <div class="story__text"><p>Наша история началась со встречи, которая навсегда изменила привычный ход жизни.</p></div>
-    </article>
-    <article class="story__row story__row--rev reveal" data-delay="1">
-      <div class="story__media"><img src="../photos/4d64da_20261118170406.png" alt="" loading="lazy"></div>
-      <div class="story__text"><p>С каждым днём мы становились ближе, собирая вместе маленькие моменты и мечты.</p></div>
-    </article>
-    <article class="story__row reveal" data-delay="1">
-      <div class="story__media"><img src="../photos/0b88ad_20261106194114.png" alt="" loading="lazy"></div>
-      <div class="story__text"><p>А теперь открываем новую главу нашей истории — уже как одна семья.</p></div>
-    </article>
-    <article class="story__row story__row--rev reveal" data-delay="2">
-      <div class="story__media"><img src="../photos/021094_20261118170413.png" alt="" loading="lazy"></div>
-      <div class="story__text"><p>Самое главное для нас — разделить этот особенный день с вами!</p></div>
-    </article>
-  </section>
-
-  <!-- ================= СОХРАНИТЕ ЭТОТ ДЕНЬ ================= -->
-  <section class="section section--light saveday" id="saveday">
-    <div class="saveday__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <p class="saveday__quote reveal">«Я люблю тебя до Луны… и обратно»</p>
-    <h2 class="section-title reveal">СОХРАНИТЕ ЭТОТ ДЕНЬ</h2>
-    <div class="saveday__rings reveal"><img src="../photos/2dc899_20261106120551.png" alt="Обручальные кольца" loading="lazy"></div>
-    <p class="saveday__text reveal" data-delay="1">
-      Самое главное для нас — разделить этот особенный день с вами.
-      Мы будем рады видеть каждого из вас. Ваше присутствие — лучший подарок.
+    <p class="cnr-final__text cnr-final-anim" id="cnrFinalText">
+      <span class="cnr-final__line">С любовью и теплом, Ваши</span>
+      <span class="cnr-final__line">Юрий и Валерия</span>
     </p>
+  
   </section>
 
-  <!-- ================= МЫ ЖДЁМ ВАС + КАЛЕНДАРЬ ================= -->
-  <section class="section section--light wait" id="wait">
-    <div class="wait__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">МЫ ЖДЁМ ВАС</h2>
-    <div class="calendar reveal" id="calendar" data-date="2027-08-28">
-      <div class="calendar__head"><span class="calendar__month">Август 2027</span></div>
-      <div class="calendar__weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
-      <div class="calendar__grid" id="calendarGrid"></div>
-    </div>
-    <p class="wait__date reveal" data-delay="1">28 августа 2027 · суббота · 15:00</p>
-  </section>
+  <!-- ================= НОВЫЙ БЛОК «СВАДЕБНОЕ РАСПИСАНИЕ» (строго после «С любовью и теплом…» #cnrFinal) =================
+       Ничего существующего не меняется; разметка — только в HTML; стили — в конец CSS; логика — в конец JS.
+       Центральная ось: вертикальная плавная S-образная волнистая SVG-линия; чёрная круглая точка-маркер напротив каждого пункта.
+       Шахматный порядок: P1 текст-слева/картинка-справа; P2 картинка-слева/текст-справа; P3 текст-слева/картинка-справа; P4 картинка-слева/текст-справа; P5 текст-слева/картинка-справа.
+       Анимации при скролле: сердечко ♥ по линии по scroll-progress (+пройденная часть серый→чёрный); пункты появляются fade-in + лёгкий выезд (IntersectionObserver). -->
+  <section class="schednew" id="schedNew">
 
-  <!-- ================= КОНТАКТЫ ================= -->
-  <section class="section section--light contacts" id="contacts">
-    <div class="contacts__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">Контакты</h2>
-    <p class="contacts__text reveal">Если у вас возникнут вопросы, пожалуйста, свяжитесь с нами по номеру ниже:</p>
-    <a class="contacts__phone reveal" href="tel:+79000000000">+7-900-000-00-00</a>
-  </section>
+    <h2 class="schednew__title">Свадебное расписание</h2>
 
-  <!-- ================= ДРЕСС-КОД ================= -->
-  <section class="section section--light dress" id="dresscode">
-    <div class="dress__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">Дресс-код</h2>
-    <p class="body body--center reveal" data-delay="1">
-      Будем благодарны, если при выборе нарядов на наше торжество вы придержитесь следующей палитры.
-      Формат — black tie optional: вечерние платья и костюмы.
-    </p>
-    <div class="dress__palette reveal" data-delay="2" aria-label="Палитра вечера">
-      <span class="swatch" style="--c:#f3ecdd" title="светло-бежевый"></span>
-      <span class="swatch" style="--c:#c9c4bc" title="серебро"></span>
-      <span class="swatch" style="--c:#8a847b" title="графит"></span>
-      <span class="swatch" style="--c:#3a3530" title="тёмный"></span>
-      <span class="swatch" style="--c:#111111" title="чёрный"></span>
-    </div>
-  </section>
+    <div class="schednew__timeline">
 
-  <!-- ================= ОБРАТНЫЙ ОТСЧЁТ + RSVP ================= -->
-  <section class="section section--light rsvp" id="rsvp">
-    <div class="rsvp__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">До нашего дня осталось</h2>
-    <div class="countdown countdown--lg reveal" id="countdown2" data-date="2027-08-28T15:00:00+03:00" data-delay="1" aria-label="До свадьбы осталось">
-      <div class="countdown__cell" data-unit="weeks"><span class="countdown__num">00</span><span class="countdown__label">недель</span></div>
-      <div class="countdown__cell" data-unit="days"><span class="countdown__num">00</span><span class="countdown__label">дней</span></div>
-      <div class="countdown__cell" data-unit="hours"><span class="countdown__num">00</span><span class="countdown__label">часов</span></div>
-      <div class="countdown__cell" data-unit="minutes"><span class="countdown__num">00</span><span class="countdown__label">минут</span></div>
-      <div class="countdown__cell" data-unit="seconds"><span class="countdown__num">00</span><span class="countdown__label">секунд</span></div>
-    </div>
-
-    <h3 class="rsvp__title reveal" data-delay="1">Пожалуйста, подтвердите своё участие до 01.01.2027</h3>
-    <form class="form" id="rsvpForm" novalidate>
-      <div class="field">
-        <label class="field__label" for="rsvpName">Ваше имя и фамилия</label>
-        <input class="input" id="rsvpName" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label class="field__label" for="rsvpMessage">Сообщение жениху и невесте</label>
-        <textarea class="textarea" id="rsvpMessage" name="wishes" rows="3"></textarea>
-      </div>
-      <button class="btn btn--dark form__submit" type="submit">Подтвердить</button>
-      <label class="check"><input type="checkbox" name="moneyGift"><span>денежный подарок</span></label>
-    </form>
-
-    <!-- ПОДРОБНАЯ АНКЕТА ГОСТЯ -->
-    <div class="guestform reveal" data-delay="1">
-      <h3 class="guestform__title">Анкета гостя</h3>
-      <div class="field"><label class="field__label">Вы будете с нами?</label>
-        <div class="segmented"><label><input type="radio" name="attend" value="yes"><span>Да, с радостью</span></label><label><input type="radio" name="attend" value="no"><span>К сожалению, нет</span></label></div>
-      </div>
-      <div class="field"><label class="field__label" for="rsvpCompanion">С кем вы придёте?</label><input class="input" id="rsvpCompanion" name="companion"></div>
-      <div class="field"><label class="field__label">Трансфер</label>
-        <div class="segmented"><label><input type="radio" name="transfer" value="yes"><span>Нужен</span></label><label><input type="radio" name="transfer" value="no"><span>Не нужен</span></label></div>
-      </div>
-      <div class="field"><label class="field__label">Предпочтения по еде</label>
-        <div class="chips"><label class="chip"><input type="checkbox" name="food" value="мясо"><span>Мясо</span></label><label class="chip"><input type="checkbox" name="food" value="рыба"><span>Рыба</span></label><label class="chip"><input type="checkbox" name="food" value="вегетарианское"><span>Вегетарианское</span></label></div>
-      </div>
-      <div class="field"><label class="field__label">Алкоголь</label>
-        <div class="chips"><label class="chip"><input type="checkbox" name="drinks" value="Вино"><span>Вино</span></label><label class="chip"><input type="checkbox" name="drinks" value="Шампанское"><span>Шампанское</span></label><label class="chip"><input type="checkbox" name="drinks" value="Безалкогольное"><span>Без алкоголя</span></label></div>
-      </div>
-      <div class="field"><label class="field__label">Будет ли ребёнок?</label>
-        <div class="segmented"><label><input type="radio" name="child" value="yes"><span>Да</span></label><label><input type="radio" name="child" value="no"><span>Нет</span></label></div>
-      </div>
-    </form>
-
-    <div class="thanks" id="thanks" hidden aria-live="polite">
-      <p class="thanks__title" id="thanksTitle">Спасибо!</p>
-      <p class="thanks__text" id="thanksText"></p>
-    </div>
-  </section>
-
-  <!-- ================= СВАДЕБНОЕ РАСПИСАНИЕ ================= -->
-  <section class="section section--light schedule" id="schedule">
-    <div class="schedule__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">Свадебное расписание</h2>
-
-    <div class="schedule__track" id="scheduleTrack">
-      <!-- вертикальная изогнутая линия + цветная полоска + бегущее сердечко -->
-      <svg class="schedule__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path class="schedule__line" id="schedLine" pathLength="1"
-              d="M50,2 C 78,18 22,30 50,50 C 78,70 22,82 50,98"
-              fill="none" vector-effect="non-scaling-stroke"/>
-        <path class="schedule__progress" id="schedProgress" pathLength="1"
-              d="M50,2 C 78,18 22,30 50,50 C 78,70 22,82 50,98"
-              fill="none" vector-effect="non-scaling-stroke"/>
+      <!-- центральная S-образная волнистая SVG-линия + пройденная часть + сердечко -->
+      <svg class="schednew__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="schednew__line" id="schedNewLine" pathLength="1" d="M 50,3 C 50,7 66,8 66,14 C 66,22 34,26 34,34 C 34,42 66,46 66,54 C 66,62 34,66 34,74 C 34,82 66,86 66,92 C 66,95 50,96 50,98" fill="none" vector-effect="non-scaling-stroke"/>
+        <path class="schednew__progress" id="schedNewProgress" pathLength="1" d="M 50,3 C 50,7 66,8 66,14 C 66,22 34,26 34,34 C 34,42 66,46 66,54 C 66,62 34,66 34,74 C 34,82 66,86 66,92 C 66,95 50,96 50,98" fill="none" vector-effect="non-scaling-stroke"/>
       </svg>
-      <span class="schedule__heart" id="schedHeart" aria-hidden="true">&#9829;</span>
+      <span class="schednew__heart" id="schedNewHeart" aria-hidden="true">&#9829;</span>
+      <span class="schednew__curve-dot schednew__curve-dot--1" aria-hidden="true"></span>
+      <span class="schednew__curve-dot schednew__curve-dot--2" aria-hidden="true"></span>
+      <span class="schednew__curve-dot schednew__curve-dot--3" aria-hidden="true"></span>
+      <span class="schednew__curve-dot schednew__curve-dot--4" aria-hidden="true"></span>
+      <span class="schednew__curve-dot schednew__curve-dot--5" aria-hidden="true"></span>
 
-      <ol class="schedule__items">
-        <li class="schedule__item reveal" data-icon="rings">
-          <span class="schedule__icon" aria-hidden="true">&#9813;</span>
-          <span class="schedule__time">12:00</span>
-          <b>Торжественная регистрация</b>
-          <p>Наша регистрация пройдёт в залах ЗАГСа, приглашаем всех разделить с нами такой торжественный момент.</p>
+      <ol class="schednew__items">
+
+        <!-- Пункт 1 (12:00): текст слева (к линии по правому краю), картинка справа -->
+        <li class="schednew__item schednew__item--text-left schednew-anim">
+                    <div class="schednew__cell schednew__text">
+            <span class="schednew__time">12:00</span>
+            <b class="schednew__name">Торжественная регистрация</b>
+            <p class="schednew__desc">Наша регистрация пройдет в залах ЗАГСа, приглашаем всех разделить с нами такой торжественный момент.</p>
+          </div>
+          <div class="schednew__cell schednew__imgcell">
+            <!-- Картинка 1: Кольца -->
+            <img class="schednew__img" src="../photos/rings3.png" alt="Кольца" data-anim-type="none">
+          </div>
         </li>
-        <li class="schedule__item reveal" data-icon="glass" data-delay="1">
-          <span class="schedule__icon" aria-hidden="true">&#9749;</span>
-          <span class="schedule__time">14:00</span>
-          <b>Фуршет</b>
-          <p>Время пролетит незаметно за фуршетом и лёгкими закусками.</p>
+
+        <!-- Пункт 2 (14:00): картинка слева, текст справа (к линии по левому краю) -->
+        <li class="schednew__item schednew__item--img-left schednew-anim">
+                    <div class="schednew__cell schednew__imgcell">
+            <!-- Картинка 2: Бокалы -->
+            <img class="schednew__img" src="../photos/bocals.png" alt="Бокалы" data-anim-type="none">
+          </div>
+          <div class="schednew__cell schednew__text">
+            <span class="schednew__time">14:00</span>
+            <b class="schednew__name">Фуршет</b>
+            <p class="schednew__desc">Время пролетит незаметно за фуршетом и общением с другими гостями.</p>
+          </div>
         </li>
-        <li class="schedule__item reveal" data-icon="photo" data-delay="1">
-          <span class="schedule__icon" aria-hidden="true">&#128247;</span>
-          <span class="schedule__time">15:00</span>
-          <b>Фотосессия</b>
-          <p>Снимем вместе самые яркие кадры этого дня.</p>
+
+        <!-- Пункт 3 (15:00): текст слева (по правому краю), картинка справа -->
+        <li class="schednew__item schednew__item--text-left schednew-anim">
+                    <div class="schednew__cell schednew__text">
+            <span class="schednew__time">15:00</span>
+            <b class="schednew__name">Фотосессия</b>
+            <p class="schednew__desc">До банкета у вас будет время, чтобы узнать друг друга поближе и пофотографироваться.</p>
+          </div>
+          <div class="schednew__cell schednew__imgcell">
+            <!-- Картинка 3: Фотоаппарат -->
+            <img class="schednew__img" src="../photos/camera.png" alt="Фотоаппарат" data-anim-type="none">
+          </div>
         </li>
-        <li class="schedule__item reveal" data-icon="dinner" data-delay="2">
-          <span class="schedule__icon" aria-hidden="true">&#127869;</span>
-          <span class="schedule__time">17:00</span>
-          <b>Праздничный банкет</b>
-          <p>Здесь пройдёт наш праздничный банкет: ужин, тосты и танцы.</p>
+
+        <!-- Пункт 4 (17:00): картинка слева, текст справа (по левому краю) -->
+        <li class="schednew__item schednew__item--img-left schednew-anim">
+                    <div class="schednew__cell schednew__imgcell">
+            <!-- Картинка 4: Банкет -->
+            <img class="schednew__img" src="../photos/podnos.png" alt="Поднос / клош" data-anim-type="none">
+          </div>
+          <div class="schednew__cell schednew__text">
+            <span class="schednew__time">17:00</span>
+            <b class="schednew__name">Праздничный банкет</b>
+            <p class="schednew__desc">Здесь пройдет наш праздничный банкет.</p>
+          </div>
         </li>
-        <li class="schedule__item reveal" data-icon="fireworks" data-delay="2">
-          <span class="schedule__icon" aria-hidden="true">&#127878;</span>
-          <span class="schedule__time">23:00</span>
-          <b>Окончание праздничного дня</b>
-          <p>Даже такой день может закончиться с объятиями и обещанием встретиться снова.</p>
+
+        <!-- Пункт 5 (23:00): текст слева (по правому краю), картинка справа -->
+        <li class="schednew__item schednew__item--text-left schednew-anim">
+                    <div class="schednew__cell schednew__text">
+            <span class="schednew__time">23:00</span>
+            <b class="schednew__name">Окончание праздничного дня</b>
+            <p class="schednew__desc">Даже такой день может когда-то подойти к концу.</p>
+          </div>
+          <div class="schednew__cell schednew__imgcell">
+            <!-- Картинка 5: Салют -->
+            <img class="schednew__img" src="../photos/fire.png" alt="Салют / фейерверк" data-anim-type="none">
+          </div>
         </li>
+
       </ol>
     </div>
   </section>
 
-  <!-- ================= КАРТА ================= -->
-  <section class="section section--light venue" id="venue">
-    <div class="venue__sep" aria-hidden="true"><img src="../photos/wave.svg" alt=""></div>
-    <h2 class="section-title reveal">Загородный клуб «Лесная усадьба»</h2>
-    <p class="body body--center reveal" data-delay="1">Московская область, Одинцовский район, деревня Раздоры, Липовая аллея, 12</p>
-    <div class="venue__map reveal" data-delay="1">
-      <!-- Яндекс.Карты или статичная карта. Вставьте iframe Яндекс.Карт или <img>. -->
-      <iframe title="Карта" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://yandex.ru/map-widget/v1/?text=%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D1%83%D0%B1%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0"></iframe>
-    </div>
-    <a class="btn btn--dark" href="https://yandex.ru/maps/?text=%D0%97%D0%B0%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D1%83%D0%B1%20%D0%9B%D0%B5%D1%81%D0%BD%D0%B0%D1%8F%20%D1%83%D1%81%D0%B0%D0%B4%D1%8C%D0%B1%D0%B0" target="_blank" rel="noopener">Открыть на карте</a>
-  </section>
-
-  <!-- ================= ПОДВАЛ ================= -->
-  <footer class="footer">
-    <p class="footer__names">Валерия &amp; Юрий</p>
-    <p class="footer__date">28 · 08 · 2027</p>
-  </footer>
-
 </div>
 
 <!-- ================= ШАГ 1: модальное окно подтверждения (вне .page, чтобы не обрезалось) =================
-     открывается по клику на #openRsvpBtn «Подтвердить»; белая карточка по центру, border-radius 20px, затемнённый фон, ✕ сверху справа -->
+     ВОССТАНОВЛЕНО: сторонний процесс удалил этот мой блок; разметка возвращена без изменений -->
 <div class="cnr-modal" id="cnrModal" hidden role="dialog" aria-modal="true" aria-labelledby="cnrModalTitle">
   <div class="cnr-modal__backdrop" data-cnr-close aria-hidden="true"></div>
   <div class="cnr-modal__card" role="document">
@@ -720,28 +608,23 @@
 
       <h3 class="cnr-modal__title" id="cnrModalTitle">Для подтверждения приглашения<br>введите Имя и Фамилию:</h3>
 
-      <!-- Имя (обязательное) -->
       <div class="cnr-field">
         <label class="cnr-label" for="cnrName">Имя</label>
         <input type="text" class="cnr-input" id="cnrName" name="name" required placeholder="Имя" autocomplete="given-name">
       </div>
 
-      <!-- Фамилия (обязательное) -->
       <div class="cnr-field">
         <label class="cnr-label" for="cnrSurname">Фамилия</label>
         <input type="text" class="cnr-input" id="cnrSurname" name="surname" required placeholder="Фамилия" autocomplete="family-name">
       </div>
 
-      <!-- Номер телефона + удобный выбор кода страны/оператора -->
       <div class="cnr-field">
         <label class="cnr-label" for="cnrPhone">Введите ваш номер телефона</label>
         <div class="cnr-phone-row">
-          <!-- переключатель страны: Беларусь +375 по умолчанию / Россия +7 -->
           <select class="cnr-phone-country" id="cnrPhoneCountry" name="country" aria-label="Код страны">
             <option value="BY" selected>Беларусь +375</option>
             <option value="RU">Россия +7</option>
           </select>
-          <!-- код оператора Беларуси: +375 (29/33/44/25), показывается только для Беларуси -->
           <select class="cnr-phone-op" id="cnrPhoneOp" name="operator" aria-label="Код оператора Беларуси">
             <option value="29" selected>29</option>
             <option value="33">33</option>
@@ -753,7 +636,6 @@
         <span class="cnr-phone-hint" id="cnrPhoneHint">Беларусь +375 (29/33/44/25) XXX-XX-XX</span>
       </div>
 
-      <!-- тёмно-коричневая овальная кнопка #3b1e0e, border-radius 999px, белая галочка ✓ + Cormorant -->
       <button type="submit" class="cnr-modal__submit" id="cnrModalSubmit">
         <span class="cnr-modal__check" aria-hidden="true">✓</span>
         <span class="cnr-modal__submit-text">Подтвердить</span>

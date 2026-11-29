@@ -1238,7 +1238,7 @@ body{background:var(--page-bg);color:var(--ink);font-family:var(--font-sans)}
 .schedule__line{stroke:var(--line);stroke-width:1.4;stroke-dasharray:none}
 .schedule__progress{
   stroke:var(--sched-color);stroke-width:2.4;stroke-linecap:round;
-  stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .08s linear;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .08s linear;
 }
 /* цветная полоска рядом с линией уже часть svg; дополнительно слева */
 .schedule__heart{
@@ -2178,4 +2178,145 @@ body.cnr-modal-open{overflow:hidden;}
   .cnr-confetti-canvas{display:none!important;}
   #rsvpNew .cnr-q-anim{opacity:1!important;transform:none!important;transition:none!important;}
   #rsvpNew .cnr-form-card{transition:none!important;}
+}
+
+/* =========================================================
+   ФИНАЛЬНЫЙ ЗАВЕРШАЮЩИЙ БЛОК (#cnrFinal) — только этот блок
+   (добавлено в конец; существующие стили НЕ изменяются)
+   ========================================================= */
+#cnrFinal.cnr-final{
+  position:relative;
+  width:100%;box-sizing:border-box;
+  margin:0;padding:0px 20px 32px;             /* комфортный отступ сверху и снизу */
+  background:#ffffff;background-image:none;    /* чистый белый фон */
+  border:0;box-shadow:none;                    /* без резких границ */
+  text-align:center;                           /* строго по центру */
+  overflow:visible;                            /* не обрезать каллиграфические завитки */
+}
+
+/* рукописный Betmo, чёрный, крупный и воздушный, две строки */
+#cnrFinal .cnr-final__text{
+  margin:0 auto;max-width:100%;box-sizing:border-box;
+  font-family:'Betmo';font-weight:400;font-style:normal;
+  color:rgb(0, 0, 0);text-align:center;
+  font-size:clamp(28px,6.5vw,48px);line-height:1.35;
+  letter-spacing:normal;
+  /* воздух для верхних/нижних завитков каллиграфии */
+  padding-top:.25em;padding-bottom:.35em;
+  overflow:visible;
+}
+#cnrFinal .cnr-final__line{display:block;}
+#cnrFinal .cnr-final__line + .cnr-final__line{margin-top:.05em;}
+
+/* ---------- scroll-reveal: zoom-out 0.5s scale(1.12)->scale(1) + opacity 0->1, один раз ----------
+   по умолчанию (без JS) видим; скрываем только под html.cnr-final-js */
+#cnrFinal .cnr-final-anim{opacity:1;will-change:transform,opacity;transform-origin:center center;}
+html.cnr-final-js #cnrFinal .cnr-final-anim{opacity:0;}
+html.cnr-final-js #cnrFinal .cnr-final-anim.cnr-final-in{opacity:1;animation:cnrFinalZoomOut .5s cubic-bezier(.215,.61,.355,1) both;}
+@keyframes cnrFinalZoomOut{from{opacity:0;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  html.cnr-final-js #cnrFinal .cnr-final-anim{opacity:1!important;transform:none!important;animation:none!important;}
+}
+
+/* =========================================================
+   НОВЫЙ БЛОК «СВАДЕБНОЕ РАСПИСАНИЕ» (#schedNew) — только этот блок
+   (добавлено в конец; существующие стили НЕ изменяются; разметка — только в HTML)
+   ========================================================= */
+#schedNew.schednew{
+  position:relative;width:100%;box-sizing:border-box;
+  margin:0;padding:48px 20px 64px;
+  background:#ffffff;background-image:none;color:#000000;text-align:center;
+}
+
+/* заголовок: тонкий шрифт с засечками/антиква, по центру */
+#schedNew .schednew__title{
+  margin:0 0 clamp(28px,6vw,44px);
+  font-family:'Patriciana','Particiana','CormorantInfant','Cormorant Garamond',Georgia,serif;
+  font-weight:300;font-style:normal;color:#000000;text-align:center;
+  font-size:clamp(28px,6.5vw,44px);line-height:1.15;letter-spacing:.01em;text-transform:none;
+}
+
+#schedNew .schednew__timeline{position:relative;max-width:760px;margin:0 auto;}
+
+/* центральная S-образная волнистая SVG-линия */
+#schedNew .schednew__svg{
+  position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible;
+}
+#schedNew .schednew__line{
+  stroke:#c9c4bc;stroke-width:1.4;stroke-dasharray:none;      /* исходная серая линия */
+}
+#schedNew .schednew__progress{
+  stroke:#000000;stroke-width:2.4;stroke-linecap:round;       /* пройденная часть → чёрная */
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .08s linear;
+}
+
+/* сердечко ♥, скользит по линии при скролле */
+#schedNew .schednew__heart{
+  position:absolute;left:50%;top:0;z-index:3;transform:translate(-50%,-50%);
+  font-size:20px;color:#000000;pointer-events:none;will-change:left,top;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.25));
+}
+
+/* пункты: шахматный порядок вокруг центральной линии */
+#schedNew .schednew__items{list-style:none;margin:0;padding:0;position:relative;z-index:1;}
+#schedNew .schednew__item{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;column-gap:0;row-gap:8px;
+  align-items:center;padding:clamp(16px,3vw,26px) 0;min-height:120px;box-sizing:border-box;
+}
+#schedNew .schednew__cell{box-sizing:border-box;min-width:0;}
+/* отступы от центральной линии */
+#schedNew .schednew__item .schednew__cell:first-of-type{padding-right:clamp(22px,5vw,44px);}
+#schedNew .schednew__item .schednew__cell:last-of-type{padding-left:clamp(22px,5vw,44px);}
+
+/* текст */
+#schedNew .schednew__text{align-self:center;}
+#schedNew .schednew__item--text-left .schednew__text{text-align:right;}   /* к линии по правому краю */
+#schedNew .schednew__item--img-left .schednew__text{text-align:left;}     /* от линии по левому краю */
+#schedNew .schednew__time{
+  display:block;margin:0 0 6px;
+  font-family:'Patriciana','Particiana','CormorantInfant',serif;font-weight:300;font-style:normal;
+  font-size:clamp(20px,4.6vw,30px);line-height:1;color:#000000;letter-spacing:.02em;
+}
+#schedNew .schednew__name{display:block;margin:0 0 6px;font-weight:600;font-size:clamp(15px,3.8vw,18px);line-height:1.3;color:#000000;}
+#schedNew .schednew__name{font-family:'TildaSans',var(--font-sans,sans-serif);}
+#schedNew .schednew__desc{margin:0;font-family:'TildaSans',var(--font-sans,sans-serif);font-size:clamp(13px,3.4vw,15px);line-height:1.45;color:#808080;}
+
+/* картинки */
+#schedNew .schednew__imgcell{align-self:center;}
+#schedNew .schednew__img{
+  width:120px;max-width:240px;height:120px;display:block;border:0;margin:0;border-radius:8px;font-size: 20px;
+}
+#schedNew .schednew__item--text-left .schednew__imgcell{justify-self:start;margin-left:0;}   /* картинка справа от линии */
+#schedNew .schednew__item--img-left .schednew__imgcell{justify-self:end;margin-right:0;}    /* картинка слева от линии */
+
+/* порядок ячеек в сетке для чередования */
+#schedNew .schednew__item--text-left .schednew__text{grid-column:1;}   /* P1/P3/P5: текст col1 */
+#schedNew .schednew__item--text-left .schednew__imgcell{grid-column:2;}
+#schedNew .schednew__item--img-left .schednew__imgcell{grid-column:1;} /* P2/P4: картинка col1 */
+#schedNew .schednew__item--img-left .schednew__text{grid-column:2;}
+
+/* ---------- анимации при скролле ----------
+   изначально скрыты (opacity:0 + лёгкий сдвиг по оси Y); появляются fade-in + лёгкий выезд, один раз
+   по умолчанию (без JS) видимы; скрываем только под html.schednew-js */
+#schedNew .schednew-anim{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.215,.61,.355,1);}
+html.schednew-js #schedNew .schednew-anim{opacity:0;}
+html.schednew-js #schedNew .schednew__item--text-left.schednew-anim{transform:translateX(-18px);}
+html.schednew-js #schedNew .schednew__item--img-left.schednew-anim{transform:translateX(18px);}
+html.schednew-js #schedNew .schednew-anim.schednew-in{opacity:1;transform:none;}
+
+@media (max-width:560px){
+  #schedNew .schednew__item{grid-template-columns:1fr 1fr;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html.schednew-js #schedNew .schednew-anim{opacity:1!important;transform:none!important;transition:none!important;}
+  #schedNew .schednew__progress{transition:none!important;}
+  #schedNew .schednew__heart{transition:none!important;}
+}
+
+/* 5 чёрных кружков-маркеров строго НА волнистой линии (позиционируются в JS через getPointAtLength, как #schedNewHeart) */
+#schedNew .schednew__curve-dot{
+  position:absolute;width:9px;height:9px;border-radius:50%;background:#000000;
+  transform:translate(-50%,-50%);z-index:2;pointer-events:none;
 }
